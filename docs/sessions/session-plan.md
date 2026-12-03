@@ -1331,13 +1331,24 @@ with the next release.
    agree: the Inkscape Music Glyph Toolkit, the Chromatic Notation
    Configurator, this engine, and the Chromatic Notation Trainer (a work
    in progress, which reads the same configuration and drills a student a
-   bar or two at a time). The pipeline diagram stays, with the Trainer
-   beside the engine as a second reader of the configuration. The
+   bar or two at a time). The tools are separate, each usable by itself,
+   and are not a pipeline (operator, 2026-12-03: a processing pipeline was
+   the first idea, and the tools ended up separate). The boxed diagram
+   and the word *pipeline* go, here and wherever else the README uses it
+   (the walkthrough's opening, the status line). In their place, a short
+   account of the files that pass between the tools: the Toolkit's SVG
+   into the Configurator, the Configurator's `.ly` config into this
+   engine, and the same configuration into the Trainer. What each tool
+   knows and does not know, which the diagram's boxes carried, stays as
+   prose or a table. One line points to the container repository, which
+   links to the three tools that build a notation, if it is public by
+   then; it is not counted as a project. The
    operator's blog-post draft, `D:\the-notion-of-a-new-notation.md`, is
    the source for the purpose; the README states facts, and links to the
    post only if it is published by then. *Related Projects* gains the
-   Trainer's row. If Configurator session 86 has landed, its wording is
-   the reference; if not, this plan's is.
+   Trainer's row. If Configurator session 86 has landed, its wording for
+   the purpose and the four descriptions is the reference; if not, this
+   plan's is. On the pipeline, this plan's is the reference either way.
 7. **The README: the examples.** An *Examples* section directly after the
    opening: the first system of *Joy to the World* in each of the four
    notations, one picture of the Liszt and one of *Für Elise*, each with
