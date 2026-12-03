@@ -1247,3 +1247,118 @@ engraves as before.
    session 46 as the release.
 
 ### Session 46: Release 1.10.0 (release: 1.10.0)
+
+### Session 47: The README, with example scores and its place among the four projects
+
+**Why.** The README describes the engine as the last of a three-tool
+pipeline, and says nothing of the purpose the tools share or of the fourth
+project, the Chromatic Notation Trainer. It shows no engraved music at
+all: a reader must install LilyPond to learn what the engine draws. Its
+status line still says 1.2.0, with test counts measured on 2026-11-11,
+while `version.json` says 1.10.0. The operator asked for a session that
+updates it (2026-12-03), as Configurator session 86 does for that
+repository: the context that the engine is one of four projects meant to
+make custom chromatic notations easier to create and to help people learn
+them, and PDFs of public domain scores engraved by the engine with a
+variety of noteheads: *Joy to the World*, an excerpt from *Für Elise*, and
+the operator's Liszt excerpt, brought up to the present engine in the
+colour-blind-safe scheme (rose, sky blue, black). Release version
+proposed: none of its own, since no engine behaviour changes; it goes out
+with the next release.
+
+1. Register.
+2. **The configs.** A new `examples/` folder holds the Configurator's four
+   reference notations as it exports them today, copied byte for byte from
+   its `cnb/fixtures/` (`kite-4-369-export-baseline.ly`,
+   `oval-3-3579-export-baseline.ly`, `oval-3-48-export-baseline.ly`,
+   `oval-4-369-export-baseline.ly`, at
+   `d:\Projects\chromatic-notation-configurator`) under the names
+   `kite-4-369.ly`, `oval-3-3579.ly`, `oval-3-48.ly` and `oval-4-369.ly`.
+   `examples/README.md` names the Configurator commit they come from. The
+   root's `kite-4-369-from-configurator.ly` is an earlier export that the
+   golden specs render, and it stays as it is.
+3. **The music.** Three public domain pieces, each written once as music
+   only (`examples/music/*.ily`: no include, no colour, no staff size, no
+   `\magnifyStaff`, since `cnb/score-defaults.ly` sets those), with a
+   header comment naming the composer, the bars and the source:
+   - *Joy to the World* (Watts and Mason), the melody of the root's
+     `joy-to-the-world.ly`;
+   - *Für Elise* (Beethoven, WoO 59), the opening through bar 8 with its
+     upbeat, on two staves, transcribed in this session from a public
+     domain edition that the header names, not copied from another
+     engraver's LilyPond source unless that source is itself public
+     domain;
+   - Liszt's Hungarian Rhapsody No. 2, bars 345–348, from the operator's
+     `C:\Users\denmi\OneDrive\Documents\Music\LilyPond\HungarianRhapsody2Excerpt.ly`.
+     That file includes a config written by hand before the procedure
+     model (`Kite-4-369-Notation.ly`), sets the engine's label variables
+     before the include and magnifies each staff itself. The notes, the
+     ottava, the dynamics and the bar number stay; the rest goes, and the
+     accidental tweaks go if they change nothing in the engraving.
+4. **The scores.** One thin file for each engraving, which includes one
+   config and one piece and sets the title, the composer and the
+   notation's name: *Joy to the World* in all four notations, so that one
+   melody can be compared across them; the Liszt in Kite 4-369 and
+   Oval-3-3579; *Für Elise* in Oval-3-48 and Oval-4-369. Eight scores,
+   each notation used at least twice. The Kite scores use sky blue, rose
+   and black (`#50b4e9`, `#cc79a7`, black), the Kite export's own palette;
+   if the copied export's primary palette is another, the score sets
+   `cnb:use-accessible-colors` before the include. Each oval score uses
+   its export's palette as exported, and `examples/README.md` says which
+   that is.
+5. **The builder.** `tools/build_examples.py --lilypond-version X.Y`
+   engraves every `examples/*.ly` score with the repository root on
+   LilyPond's include path (the exports include `ChromaticNotationBase.ly`
+   by name), and fails on a non-zero exit or an `error:` or
+   `programming error` line in the log, as `tools/run_musicxml.py` does.
+   By default it writes to the ignored `out/examples/lilypond-X.Y/`.
+   `--write` puts the PDFs in `examples/pdf/` and a cropped PNG of each
+   score's first system in `docs/images/examples/`. Its tests are
+   `tools/test_build_examples.py`. Two suites in `dabbler.yaml`,
+   `engine-examples` (2.24) and `engine-examples-2.26`, run it without
+   `--write`, cover `examples/` and are `expensive` and `whole_at_close`,
+   as the MusicXML tier is, so an example that stops engraving on a later
+   engine fails a session. A PDF carries its creation date, so no suite
+   compares the committed PDFs; they are engraved once in this session
+   with LilyPond 2.24.2, and `examples/README.md` gives the command that
+   makes them again.
+6. **The README: the four projects.** In place of *Three-Tool Pipeline*,
+   a section near the top: why the projects exist (conventional notation
+   is built around the diatonic scale; people have proposed chromatic
+   notations for a long time, and the Music Notation Project collects
+   them), and the four projects, each with what it does and its
+   repository, in the words of Configurator session 86 so the READMEs
+   agree: the Inkscape Music Glyph Toolkit, the Chromatic Notation
+   Configurator, this engine, and the Chromatic Notation Trainer (a work
+   in progress, which reads the same configuration and drills a student a
+   bar or two at a time). The pipeline diagram stays, with the Trainer
+   beside the engine as a second reader of the configuration. The
+   operator's blog-post draft, `D:\the-notion-of-a-new-notation.md`, is
+   the source for the purpose; the README states facts, and links to the
+   post only if it is published by then. *Related Projects* gains the
+   Trainer's row. If Configurator session 86 has landed, its wording is
+   the reference; if not, this plan's is.
+7. **The README: the examples.** An *Examples* section directly after the
+   opening: the first system of *Joy to the World* in each of the four
+   notations, one picture of the Liszt and one of *Für Elise*, each with
+   alt text that says what it shows and a link to its PDF and its source,
+   and a sentence on reading them (what a chromatic staff is, and what
+   the shapes and colours carry in each notation). *Quick Start* and the
+   walkthrough point to `examples/` for a complete score.
+8. **The README: the rest, against the engine at 1.10.0.** The status
+   line (the version, and the unit, integration and MusicXML counts as
+   this session's runs give them, with the date), *What CNB Provides*,
+   Requirements, Quick Start, the settings table against
+   `cnb/config.ly`, Project Structure (with `examples/` and the new tool),
+   Running the tests (the two new suites), Known limitations and Known
+   Issues. Each section is made accurate, and gains detail only where a
+   newcomer would need it. Each stale claim found is listed in the
+   session's notes.
+9. A link check: every relative link and anchor in `README.md` and
+   `examples/README.md` resolves, and every picture's file exists.
+
+**Non-goals.** No change to `cnb/`, to `ChromaticNotationBase.ly`, or to
+any existing score, spec, golden or harvest: every one stays byte for
+byte. No new notation is designed here, and no export is edited by hand.
+No change to the other projects' READMEs. No `CHANGELOG.md` entry and no
+`version.json` change, since nothing is released.
