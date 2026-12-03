@@ -44,6 +44,18 @@ schema_version: 1
 # engraves every file and alone covers tests/musicxml/, and it runs whole
 # at close because a converted score exercises the whole engine.
 #
+# The examples tier, engine-examples (2.24) and engine-examples-2.26, is
+# tools/build_examples.py: it engraves every examples/*.ly score (each a
+# notation from examples/notations/ and a piece from examples/music/) to
+# PDF in the ignored out/examples/lilypond-X.Y/, with the repository root
+# on the include path, and fails on a non-zero exit or an "error:" or
+# "programming error" line, so an example that stops engraving on a later
+# engine fails a session. The suites never --write: the committed
+# examples/pdf/ and docs/images/examples/ are engraved once with LilyPond
+# 2.24.2, and no suite compares them, because a PDF carries its creation
+# date. Expensive because only they cover examples/, and whole at close
+# because the scores exercise the whole engine.
+#
 # The tooling suite is the Python tooling's own tests (stdlib unittest, no
 # LilyPond): tools/test_<name>.py tests tools/<name>.py.
 testing:
@@ -124,6 +136,22 @@ testing:
         - tools/run_musicxml.py
         - ChromaticNotationBase.ly
         - kite-4-369-from-configurator.ly
+    - name: engine-examples
+      command: python tools/build_examples.py --lilypond-version 2.24
+      expensive: true
+      whole_at_close: true
+      runs_whole: true
+      covers:
+        - examples/
+        - tools/build_examples.py
+    - name: engine-examples-2.26
+      command: python tools/build_examples.py --lilypond-version 2.26
+      expensive: true
+      whole_at_close: true
+      runs_whole: true
+      covers:
+        - examples/
+        - tools/build_examples.py
     - name: engine-tooling
       command: python -m unittest discover -s tools -p "test_*.py"
       runs_whole: true

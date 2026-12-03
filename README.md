@@ -1,46 +1,115 @@
 # ChromaticNotationBase (CNB)
 
-> **Status: 1.2.0**
-> The engine is stable and tested (399 unit assertions, 391 integration assertions in 26 specs, and 71 MusicXML smoke files, passing on both LilyPond 2.24 and 2.26, measured 2026-11-11). The release criterion — the Configurator generates a working `.ly` config file that produces correct output end-to-end — was verified on 2026-07-05: a Configurator-exported config renders the golden test score identically to the hand-written baseline (see the [walkthrough](#end-to-end-walkthrough-rendering-an-exported-config) below).
+> **Status: 1.10.0**
+> The engine is stable and tested (577 unit assertions, 473 integration assertions in 39 specs, 71 MusicXML smoke files and 8 example scores, passing on both LilyPond 2.24 and 2.26, measured 2026-12-03). The release criterion — the Configurator generates a working `.ly` config file that produces correct output end-to-end — was verified on 2026-07-05: a Configurator-exported config renders the golden test score identically to the hand-written baseline (see the [walkthrough](#end-to-end-walkthrough-rendering-an-exported-config) below).
 
 A configurable engine for chromatic music notation in LilyPond.
 
-CNB is not a single notation system — it is infrastructure for building chromatic notation systems from declarative configuration, rather than bespoke rendering code. **Kite notation** — an original system devised for this project (see the disambiguation note in [Acknowledgments](#acknowledgments); it is not affiliated with the unrelated xenharmonic/microtonal theorist who separately publishes work under the same name) — is the only notation system with a complete, working configuration in this repo today (`Kite-4-369-Notation-Procedure.ly`). The architecture is also designed with an eye toward supporting systems with characteristics similar to Paul Morris's Clairnote SN and Jan Braunstein's Chromatic Lyre Notation, cited below as examples of what a config-driven chromatic notation can look like — no working configuration for either exists in this repo yet, and neither author has reviewed or endorsed this project. The goal is shared infrastructure so that designing a new notation means writing a config file, not building a rendering engine from scratch.
+CNB is not a single notation system — it is infrastructure for building chromatic notation systems from declarative configuration, rather than bespoke rendering code. **Kite notation** — an original system devised for this project (see the disambiguation note in [Acknowledgments](#acknowledgments); it is not affiliated with the unrelated xenharmonic/microtonal theorist who separately publishes work under the same name) — has a hand-written reference configuration here (`Kite-4-369-Notation-Procedure.ly`), and [`examples/notations/`](examples/notations/) holds four notations the Configurator exported: Kite 4-369 and three oval notations, Oval-3-3579, Oval-3-48 and Oval-4-369. The architecture is also designed with an eye toward supporting systems with characteristics similar to Paul Morris's Clairnote SN and Jan Braunstein's Chromatic Lyre Notation, cited below as examples of what a config-driven chromatic notation can look like — no working configuration for either exists in this repo yet, and neither author has reviewed or endorsed this project. The goal is shared infrastructure so that designing a new notation means writing a config file, not building a rendering engine from scratch.
 
 
-## Three-Tool Pipeline
+## Examples
 
-CNB is one part of a three-tool workflow. Each tool has a focused responsibility, and the tools communicate through well-defined file contracts:
+Public domain music engraved by this engine in the Configurator's four
+reference notations. Each picture is the first system of its score and
+links to the whole score's PDF. The sources are in [`examples/`](examples/),
+described in [`examples/README.md`](examples/README.md).
 
-```
-┌─────────────────────────────────────────────────────┐
-│  INKSCAPE + MUSIC GLYPH TOOLKIT                     │
-│                                                     │
-│  Knows: Geometry, paths, semitone scaling, stems    │
-│  Produces: Clean SVG with data-* attributes         │
-│  Doesn't know: Pitch classes, colors, staff layout  │
-└─────────────────┬───────────────────────────────────┘
-                  │ .svg files (one per shape variant)
-                  ▼
-┌─────────────────────────────────────────────────────┐
-│  CHROMATIC NOTATION CONFIGURATOR                    │
-│                                                     │
-│  Knows: Pitch assignment, colors, staff geometry,   │
-│         duration rules, LilyPond code generation    │
-│  Consumes: SVG data-* attributes (trusts geometry)  │
-│  Produces: .ly config file + .json save file        │
-│  Doesn't know: How to normalize SVGs                │
-└─────────────────┬───────────────────────────────────┘
-                  │ .ly config file
-                  ▼
-┌─────────────────────────────────────────────────────┐
-│  CNB ENGINE (LilyPond/Scheme)          ← YOU ARE HERE│
-│                                                     │
-│  Knows: Rendering, positioning, engraving           │
-│  Consumes: Procedure-model config                   │
-│  Produces: PDF / SVG / PNG                          │
-└─────────────────────────────────────────────────────┘
-```
+On a chromatic staff each of the twelve semitones has its own place, so a
+note's height alone says its pitch: there are no sharps or flats to work
+out, and a melody looks the same in every key. The lines mark a pattern of
+semitones that repeats in every octave, and what each notation adds by
+shape, colour and fill tells apart notes that sit near one another:
+
+- **Kite 4-369**: lines on the semitones 3, 6 and 9 above each C (D♯, F♯
+  and A), three semitones to a staff space. A note's colour cycles every three semitones (sky blue for
+  C, D♯, F♯ and A; rose for C♯, E, G and A♯; black for D, F, G♯ and B), its
+  fill alternates every semitone (C, D, E, F♯, G♯ and A♯ solid; the others
+  hollow), and its kite points down or up in pairs of semitones, so every
+  one of the twelve notes has its own look.
+- **Oval-3-3579**: lines on D♯, F, G and A, two semitones to a staff
+  space; black ovals, solid for C, D, E, F♯, G♯ and A♯ and hollow for the
+  other six.
+- **Oval-3-48**: lines on E and G♯, four semitones to a staff space; black
+  ovals, hollow for C, D, E, F♯, G♯ and A♯ and solid for the other six.
+- **Oval-4-369**: the Kite staff with 45° ovals, coloured by threes (black
+  for C, D♯, F♯ and A; rose for C♯, E, G and A♯; sky blue for D, F, G♯ and
+  B) and hollow for every second semitone.
+
+In every notation a minim is two heads and a semibreve four, side by side.
+
+### Joy to the World, in four notations
+
+[![Joy to the World, first system, in Kite 4-369 notation: kite-shaped noteheads in sky blue, rose and black, solid and hollow, on a six-line staff with no clef](docs/images/examples/joy-to-the-world-kite-4-369.png)](examples/pdf/joy-to-the-world-kite-4-369.pdf)
+
+Kite 4-369 · [PDF](examples/pdf/joy-to-the-world-kite-4-369.pdf) · [source](examples/joy-to-the-world-kite-4-369.ly)
+
+[![Joy to the World, first system, in Oval-3-3579 notation: black oval noteheads, solid and hollow, on an eight-line staff with a gap at its centre and the dozenal clef 50](docs/images/examples/joy-to-the-world-oval-3-3579.png)](examples/pdf/joy-to-the-world-oval-3-3579.pdf)
+
+Oval-3-3579 · [PDF](examples/pdf/joy-to-the-world-oval-3-3579.pdf) · [source](examples/joy-to-the-world-oval-3-3579.ly)
+
+[![Joy to the World, first system, in Oval-3-48 notation: small black oval noteheads, solid and hollow, on a four-line staff with a gap at its centre and the dozenal clef 50](docs/images/examples/joy-to-the-world-oval-3-48.png)](examples/pdf/joy-to-the-world-oval-3-48.pdf)
+
+Oval-3-48 · [PDF](examples/pdf/joy-to-the-world-oval-3-48.pdf) · [source](examples/joy-to-the-world-oval-3-48.ly)
+
+[![Joy to the World, first system, in Oval-4-369 notation: 45-degree oval noteheads in black, rose and sky blue, solid and hollow, on a six-line staff, after a key signature of noteheads on a gold bar](docs/images/examples/joy-to-the-world-oval-4-369.png)](examples/pdf/joy-to-the-world-oval-4-369.pdf)
+
+Oval-4-369 · [PDF](examples/pdf/joy-to-the-world-oval-4-369.pdf) · [source](examples/joy-to-the-world-oval-4-369.ly)
+
+### Liszt and Beethoven
+
+[![Liszt, Hungarian Rhapsody No. 2, bars 345 to 348, in Kite 4-369 notation: a piano staff of staccato octaves and chords in coloured kite noteheads under an ottava line, with the dynamics between the staves](docs/images/examples/hungarian-rhapsody-2-kite-4-369.png)](examples/pdf/hungarian-rhapsody-2-kite-4-369.pdf)
+
+Liszt, Hungarian Rhapsody No. 2, bars 345–348, in Kite 4-369 · [PDF](examples/pdf/hungarian-rhapsody-2-kite-4-369.pdf) · [source](examples/hungarian-rhapsody-2-kite-4-369.ly) · also in [Oval-3-3579](examples/pdf/hungarian-rhapsody-2-oval-3-3579.pdf)
+
+[![Beethoven, Für Elise, the upbeat and bars 1 and 2, in Oval-4-369 notation: a piano staff of 45-degree oval noteheads in black, rose and sky blue, each staff opening with a key signature of noteheads on a gold bar](docs/images/examples/fur-elise-oval-4-369.png)](examples/pdf/fur-elise-oval-4-369.pdf)
+
+Beethoven, *Für Elise*, bars 1–8, in Oval-4-369 · [PDF](examples/pdf/fur-elise-oval-4-369.pdf) · [source](examples/fur-elise-oval-4-369.ly) · also in [Oval-3-48](examples/pdf/fur-elise-oval-3-48.pdf)
+
+
+## Four projects
+
+Conventional notation is built around the diatonic scale. For a musician who
+knows the scales that makes it compact: the key signature says once which
+notes change, and the hands know the rest. For a casual player it makes
+reading hard once the music leaves the key of C, because every sharp and
+flat has to be worked out. A chromatic notation gives each of the twelve
+notes its own place, or its own look, so a note reads the same in every key.
+People have proposed such notations for a long time, and the
+[Music Notation Project](https://musicnotation.org/) collects many of them.
+
+Four projects make such a notation easier to design, to engrave and to
+learn. None is tied to one notation: each works from a description of it.
+
+| Project | What it does |
+|---|---|
+| [Inkscape Music Glyph Toolkit](https://github.com/darndestdabbler/inkscape-music-glyph-toolkit) | An Inkscape extension. You draw a notehead and mark where its stems attach, and it writes the LilyPond path code and the false hollows (cut-outs filled with white, so a small hollow notehead stays visible on a thick staff line). |
+| [Chromatic Notation Configurator](https://github.com/darndestdabbler/chromatic-notation-configurator) | A web page where the notation becomes one configuration: its noteheads, staff, ledger lines, colours, clef and key signature, previewed as LilyPond engraves them and exported for LilyPond. |
+| **LilyPond Chromatic Notation Base** (this repository) | The engine: given an exported configuration, LilyPond renders any score in the notation it describes. |
+| [Chromatic Notation Trainer](https://github.com/darndestdabbler/chromatic-notation-trainer) | A work in progress: an app for the phone and the web that reads the same configuration and drills a student a bar or two at a time, above a piano keyboard or a mandolin fretboard. |
+
+The tools are separate, and each is usable by itself: they are not stages
+that a score has to pass through in turn. This engine needs only a config
+file, whether the Configurator exported it or someone wrote it by hand.
+What connects the tools is the files they pass:
+
+- **Toolkit → Configurator.** The Toolkit writes each notehead as an SVG
+  with its LilyPond path and stem anchors in `data-` attributes, and the
+  Configurator imports it. The Configurator also has built-in noteheads,
+  and imports a notehead drawn by hand in Inkscape.
+- **Configurator → this engine.** The Configurator saves a design as JSON
+  and exports it as a `.ly` config, in the format
+  [CNB-LY-EXPORT-SPEC-v1_2.md](docs/CNB-LY-EXPORT-SPEC-v1_2.md) gives. One
+  `\include` of that config engraves any LilyPond score in the notation.
+- **Configurator → Trainer.** The Trainer reads the same configuration.
+
+Each tool knows only its own part:
+
+| Tool | Knows | Does not know |
+|------|-------|---------------|
+| Music Glyph Toolkit | A notehead's geometry: its paths, its stem attachment points, its false hollows | Pitches, colours, the staff |
+| Configurator | Which notehead, colour and fill each pitch and duration gets; the staff and ledger lines, the clef and the key signature; how to write them as LilyPond code | How to normalise an SVG (it trusts the Toolkit's geometry); how to engrave a score |
+| This engine | How to place and draw noteheads, stems, ledger lines, clefs and key signatures on a chromatic staff, and engrave the score to PDF, SVG or PNG | How the notation was designed: it draws what the config says |
 
 **What was hard before CNB:** Converting SVG paths to Scheme format by hand. Calculating stem attachment points manually. Writing modulus-cycling logic in Scheme. Debugging visual output without structured IDs. All of this required deep Scheme knowledge and tedious trial-and-error.
 
@@ -49,18 +118,20 @@ CNB is one part of a three-tool workflow. Each tool has a focused responsibility
 
 ## What CNB Provides
 
-- **Chromatic staff positioning** — configurable semitones-per-staff-space (any integer)
+- **Chromatic staff positioning** — configurable semitones-per-staff-space (any integer), and a pitch-axis hook (`cnb:get-pitch-staff-position`) for staves whose positions are not evenly spaced
 - **Procedure-oriented configuration** — a single `(semitone, duration, key) → config` procedure with named symbolic references drives all notehead rendering
 - **Custom notehead stencils** — shape, color, and hollow cycling by pitch class, duration, and key
 - **Double/quadruple noteheads** — half notes render as 2 noteheads, whole notes as 4 (configurable)
 - **Breves as tied semibreves** — in repeat mode a breve renders as 2 of the whole note's 4-head groups, 1 staff space apart with one tie below the heads from the first group's centre to the last's, and a longa as 4 (a maxima as 8): one note, drawn as tied semibreves. `cnb:multinote-overlap` sets how much each repeated head overlaps the last, as a share of its own width (1/3: each starts 2/3 of a head after the last)
 - **The breve in shape mode** — with `(repeat . #f)` a breve is one head, unless `cnb:breve-style` is `'double` (two copies of the head, spaced as a repeated minim's heads) or `'tied` (two copies 1 staff space apart with a black tie below them from centre to centre); it stays one note, so dots, spacing and ledgers follow its whole width. `tests/breve-shape-*.ly` prove both
-- **Proximity-based ledger lines** — ledger visibility determined by notehead proximity to staff
+- **Stem attachment anywhere** — a notehead's stem attaches at the points its config registers, its centre included; `cnb:multinote-stem-on-head` stands a repeated minim's stem on one of its heads
+- **Ledger lines** — by notehead proximity to the staff, or from the notation's own table of ledgers for each semitone (`cnb:ledgers-by-semitone`, which a Configurator export writes)
 - **Per-line staff/ledger styling** — individual thickness, color, and dash patterns per line
-- **Dozenal clef symbols** — base-12 clef notation
-- **Notehead-based key signatures** — seventh chord stacks
-- **Off-key note indicators** — 6 display modes for marking out-of-key notes (`none`, `standard`, `dot`, `ring`, `tick`, `custom`)
+- **Clefs** — a dozenal register numeral (the default), a text label, a custom glyph registered by the config, or none, sized and spaced in semitones
+- **Key signatures** — the key as noteheads (two seventh-chord stacks on a gold bar, the default), drawn from a mark table the Configurator writes (noteheads, symbols, or sharps and flats), or none
+- **Off-key note marks** — a config can mark notes outside the key, chosen per note: none, `dot`, `ring`, `tick`, a registered custom mark, or a procedure
 - **Augmentation dot avoidance** — dots on notes that sit on ledger lines move off the line
+- **Score defaults** — every staff is magnified and the first system indented (`cnb/score-defaults.ly`), so a score converted from MusicXML needs only one `\include`
 
 
 ## Requirements
@@ -68,8 +139,8 @@ CNB is one part of a three-tool workflow. Each tool has a focused responsibility
 - **LilyPond 2.24.x or 2.26.x** (tested with 2.24.2 and 2.26.0) — [download](https://lilypond.org/download.html)
 - **Python 3.8+** — for the integration testing tools
 
-**LilyPond 2.26** passes the same unit and integration suites as 2.24
-(measured 2026-10-31 with 2.26.0). Each version has its own harvest
+**LilyPond 2.26** passes the same unit, integration, MusicXML and example
+suites as 2.24 (measured 2026-12-03 with 2.26.0). Each version has its own harvest
 baselines: `tests/*.harvested.json` for 2.24 and
 `tests/lilypond-2.26/*.harvested.json` for 2.26. The two versions place
 things slightly differently. On 2.26 each score's staves sit lower by a
@@ -112,10 +183,17 @@ lilypond my-score.ly
 lilypond -dbackend=svg my-score.ly
 
 # PNG:
-lilypond -dbackend=eps -dno-gs-load-fonts -dinclude-eps-fonts --png my-score.ly
+lilypond --png my-score.ly
 ```
 
-Output files appear in the current directory.
+Output files appear in the current directory. A config includes
+`ChromaticNotationBase.ly` by name, so a score kept outside this
+repository's root needs the root on LilyPond's include path:
+`lilypond -I <repository root> my-score.ly`.
+
+For complete scores, see [`examples/`](examples/): eight scores, each a
+notation the Configurator exported and a piece of public domain music, and
+the command that engraves them ([`examples/README.md`](examples/README.md)).
 
 
 ## Starting from MusicXML
@@ -179,20 +257,19 @@ LilyPond independently. Add the same include line to its output.
 
 ## End-to-End Walkthrough: Rendering an Exported Config
 
-This is the render half of the three-tool pipeline — the same path used to
-verify the ecosystem's shared release gate (a Configurator-designed system
-rendered through this engine, matching the golden baseline exactly). The
-design half (authoring a shape in Inkscape, importing it, designing the
-notation, exporting the `.ly` config) lives in the
-[Configurator repository's README](https://github.com/darndestdabbler/chromatic-notation-configurator#end-to-end-walkthrough-from-shape-to-rendered-score)
-— link, don't duplicate.
+This is how a config the Configurator exports becomes an engraved score: the
+same path that verified the projects' shared release gate (a
+Configurator-designed notation rendered by this engine, matching the golden
+baseline exactly). Designing the notation (authoring a shape in Inkscape,
+importing it, designing the notation, exporting the `.ly` config) is in the
+[Configurator repository's README](https://github.com/darndestdabbler/chromatic-notation-configurator#end-to-end-walkthrough-from-shape-to-rendered-score).
 
 ### 1. Install the engine
 
-Install [LilyPond 2.24.x](https://lilypond.org/download.html) and clone
-this repository. There is no build step — the engine is the `cnb/` module
-tree loaded by `ChromaticNotationBase.ly`. Python 3.8+ is only needed for
-the verification tooling (step 5).
+Install [LilyPond 2.24.x or 2.26.x](https://lilypond.org/download.html)
+and clone this repository. There is no build step — the engine is the
+`cnb/` module tree loaded by `ChromaticNotationBase.ly`. Python 3.8+ is
+only needed for the verification tooling (step 5).
 
 ### 2. Obtain an exported config
 
@@ -219,6 +296,10 @@ from your music file:
 ```
 
 A complete example is [`tests/joy-to-the-world-configurator.ly`](tests/joy-to-the-world-configurator.ly).
+[`examples/`](examples/) holds eight more, in the Configurator's four
+reference notations: each includes an exported config from
+`examples/notations/` exactly as this step describes (see
+[`examples/README.md`](examples/README.md)).
 
 ### 4. Render (with or without accessible colors)
 
@@ -239,8 +320,8 @@ with it, set the flag **before** the `\include` (see
 ### 5. Verify against the golden baseline (optional)
 
 The integration tooling turns a rendered SVG into structured JSON and
-evaluates assertions against it — this is how the pipeline's release gate
-was verified:
+evaluates assertions against it — this is how the shared release gate was
+verified:
 
 ```bash
 python3 tools/run_tests.py --lilypond-version 2.24 tests/joy-to-the-world-configurator.json
@@ -254,7 +335,7 @@ hand-written golden config's harvest
 identical types, pitches, colors, positions, bounding boxes, path and
 shape hashes, staff geometry, and measure boundaries.
 See [docs/INTEGRATION-TESTING.md](docs/INTEGRATION-TESTING.md) for the
-harvest/assertion pipeline itself.
+harvest and assertion tooling itself.
 
 
 ## Configuration Model
@@ -306,6 +387,10 @@ A custom clef definition is an alist: required `(path . <command list>)` (same f
 | `cnb:semitones-per-staff-space` | `2` | Semitones per staff space |
 | `cnb:staff-line-positions` | `'(-4 -2 0 2 4)` | Staff line positions (half-staff-spaces from center) |
 | `cnb:ledger-positions` | `'()` | Ledger candidates (empty = auto-generate from staff pattern) |
+| `cnb:ledgers-by-semitone` | `'()` | The notation's ledgers by pitch: an alist from engine semitone (middle C = 0) to the ledger staff positions a head at that pitch gets (`'()` = none); a Configurator export writes it, and a semitone with no entry keeps the proximity rule |
+| `cnb:staff-and-ledger-lines` | `'()` | Per-line definitions (type, offset, color, thickness, dash; for ledgers, the notehead positions that show them and a length factor); when non-empty it replaces `cnb:staff-line-positions` and `cnb:ledger-positions` |
+| `cnb:default-staff-line-thickness` | `2` | Staff-line thickness with `cnb:staff-line-positions` |
+| `cnb:default-staff-line-color` | `"#000000"` | Staff-line color with `cnb:staff-line-positions` |
 | `cnb:get-pitch-staff-position` | `#f` | Pitch-axis hook: a procedure `(semitone) → staff position` (half-staff-spaces from center, octave anchor baked in, used as-is — not adjusted by `middleCPosition`) replaces the linear formula at every placement site — noteheads, key-signature marks, and custom-clef anchors (fractional anchors interpolate between integer semitones); `#f` = the linear `cnb:semitones-per-staff-space` formula |
 | `cnb:default-magnify` | `7/4` | Global magnification factor |
 | `cnb:false-hollow` | `#f` | Use white-overlay hollows for angular shapes |
@@ -328,6 +413,8 @@ A custom clef definition is an alist: required `(path . <command list>)` (same f
 | `cnb:keysig-bar-extent-semis` | `12` | Separator-bar half-extent in semitones; `12` = today's ±1 octave on any staff |
 | `cnb:keysig-tonic-octave` | `#f` | Tonic-octave anchor: `#f` derives from `middleCPosition` (middle-C anchoring); an integer anchors the tonic notehead at that LilyPond octave (`0` = the middle-C octave); `'centred` picks each key's octave so the tonic's octave span is centred on the staff's centre semitone (the one the pitch-axis hook sends to position 0, or the middle line's), ties going up — the Configurator's automatic rule |
 | `cnb:use-accessible-colors` | `#f` | Use a config's colorblind-safe alternative palette (see below) |
+| `cnb:color-palette` | `(vector cnb:black)` | Colors a configuration procedure may name by index (named colors from `cnb:register-color!` are the usual way) |
+| `cnb:use-procedure-model` | `#t` | A permanent no-op that every export still sets (see the note below) |
 | `cnb:indent` | `0` | First system left indent (staff-spaces) |
 | `cnb:score-defaults` | `#t` | Apply `cnb/score-defaults.ly` (staff magnification, 25 mm indent and 12 mm short-indent); define as `#f` **before** the `\include` to opt out (see [Starting from MusicXML](#starting-from-musicxml)) |
 | `cnb:file-suffix` | `"-Oval-2-024-Notation"` | Appended to output filenames |
@@ -393,7 +480,13 @@ The bars are drawn first, then every head's ledger lines, then the marks in the 
 ├── version.json                      Engine version
 ├── dabbler.yaml                      Test suites and packaging, as the repository declares them
 │
-├── cnb/                              Engine modules (17 files)
+├── examples/                         Example scores (see examples/README.md)
+│   ├── *.ly                          Eight scores: one notation and one piece each
+│   ├── notations/                    The Configurator's four reference exports, byte for byte
+│   ├── music/                        Three public domain pieces, as music only
+│   └── pdf/                          The scores engraved with LilyPond 2.24.2
+│
+├── cnb/                              Engine modules (16, plus test-ids.ly)
 │   ├── utils.ly                      Math, list, color, and caching utilities
 │   ├── colors.ly                     Named color palette (hex strings)
 │   ├── config.ly                     All configurable variables with defaults
@@ -422,12 +515,14 @@ The bars are drawn first, then every head's ledger lines, then the marks in the 
 │   ├── run_unit.py                   Unit test runner (gates test-unit.ly)
 │   ├── run_musicxml.py               MusicXML smoke tier runner
 │   ├── run_corpus.py                 Corpus gate over a directory of real scores
+│   ├── build_examples.py             Engraves examples/*.ly (--write: the committed PDFs and pictures)
 │   └── test_*.py                     The tools' own tests
 │
 └── docs/
     ├── CNB-LY-EXPORT-SPEC-v1_2.md    Config file format specification
     ├── CNB-PROJECT-PLAN-20260224.md  Architecture plan and roadmap
-    ├── INTEGRATION-TESTING.md        Integration test pipeline documentation
+    ├── INTEGRATION-TESTING.md        How the integration tests render, harvest and assert
+    ├── images/examples/              First system of each example score (README pictures)
     ├── planning/                     Project plan, brief, and audits
     ├── runs/                         Corpus gate tables (corpus-<date>.md)
     ├── session-sets/                 Records of earlier development sessions
@@ -459,6 +554,8 @@ The repository declares its test suites in `dabbler.yaml`:
 | `engine-unit-2.26` | `python tools/run_unit.py --lilypond-version 2.26` | The unit suite on LilyPond 2.26 |
 | `engine-musicxml` | `python tools/run_musicxml.py --lilypond-version 2.24` | Converts each `tests/musicxml/` file with LilyPond 2.24's musicxml2ly, adds the Kite include and engraves it (see [MusicXML smoke tier](#musicxml-smoke-tier)) |
 | `engine-musicxml-2.26` | `python tools/run_musicxml.py --lilypond-version 2.26` | The smoke tier on LilyPond 2.26 |
+| `engine-examples` | `python tools/build_examples.py --lilypond-version 2.24` | Engraves every `examples/*.ly` score through LilyPond 2.24 into the ignored `out/examples/lilypond-2.24/` (see [Example scores](#example-scores)) |
+| `engine-examples-2.26` | `python tools/build_examples.py --lilypond-version 2.26` | The example scores on LilyPond 2.26 |
 | `engine-tooling` | `python -m unittest discover -s tools -p "test_*.py"` | The Python tooling's own tests (no LilyPond) |
 
 ### Choosing a LilyPond version
@@ -472,8 +569,8 @@ with a message naming the variable to set. Without the option, the
 version's baselines and render folder.
 
 You do not need both versions installed. With only one, run that
-version's suites (for example `engine-integration` and `engine-unit` for
-2.24), plus `engine-tooling`.
+version's suites (for example `engine-integration`, `engine-unit`,
+`engine-musicxml` and `engine-examples` for 2.24), plus `engine-tooling`.
 
 ### Unit Tests
 
@@ -488,7 +585,7 @@ Assertions covering: utility functions, path geometry, ledger line generation, k
 
 ### Integration Tests
 
-The integration pipeline renders music with LilyPond, extracts structured data from the SVG output, and evaluates assertions against expected values:
+The integration tests render music with LilyPond, extract structured data from the SVG output, and evaluate assertions against expected values:
 
 ```bash
 # Run all integration tests on LilyPond 2.24 (or 2.26):
@@ -504,9 +601,9 @@ python tools/run_tests.py --lilypond-version 2.24 --verbose
 
 A regenerated harvest that differs from the version's tracked baseline (`tests/*.harvested.json` for 2.24, `tests/lilypond-2.26/*.harvested.json` for 2.26) fails the run; `--update-baselines` accepts an intended change.
 
-The pipeline consists of three components: an ID engraver (`cnb/test-ids.ly`) that tags SVG output with structured metadata, an SVG harvester (`tools/harvest_svg.py`) that extracts element positions and properties, and a test runner (`tools/run_tests.py`) that orchestrates the full render → harvest → assert cycle.
+They have three components: an ID engraver (`cnb/test-ids.ly`) that tags SVG output with structured metadata, an SVG harvester (`tools/harvest_svg.py`) that extracts element positions and properties, and a test runner (`tools/run_tests.py`) that orchestrates the full render → harvest → assert cycle.
 
-See [docs/INTEGRATION-TESTING.md](docs/INTEGRATION-TESTING.md) for full documentation of the testing pipeline, assertion format, coordinate systems, and how to create new tests.
+See [docs/INTEGRATION-TESTING.md](docs/INTEGRATION-TESTING.md) for full documentation of the integration tests, assertion format, coordinate systems, and how to create new tests.
 
 ### MusicXML smoke tier
 
@@ -522,7 +619,7 @@ and lyrics. Each is converted with the musicxml2ly that ships with the
 chosen LilyPond (Frescobaldi's import defaults), given the Kite include
 and engraved. A file passes when both exit 0 and the LilyPond log has no
 `error:` or `programming error` line. All 71 pass on 2.24 and on 2.26
-(November 2026).
+(measured 2026-12-03).
 
 `tests/musicxml/expect.json` lists the exceptions. Three grace-note files
 (24c, 24d, 24e) may log `No viable beam quanting found`. Two lyrics files
@@ -530,7 +627,7 @@ and engraved. A file passes when both exit 0 and the LilyPond log has no
 to convert; one that passes is reported as an error, so the list cannot
 go stale. musicxml2ly's own warnings never fail a file.
 
-**Corpus gate.** Before every release session, the same pipeline runs over
+**Corpus gate.** Before every release session, the same conversion and engraving run over
 a directory of real scores:
 
 ```bash
@@ -541,6 +638,21 @@ It writes the table `docs/runs/corpus-<date>.md` and fails when a file
 that passed in the newest earlier table fails now. The corpus itself is
 not committed: most of its scores carry no licence, and several are tens
 of megabytes. See [docs/INTEGRATION-TESTING.md](docs/INTEGRATION-TESTING.md#musicxml-corpus-gate).
+
+### Example scores
+
+```bash
+python tools/build_examples.py --lilypond-version 2.24
+python tools/build_examples.py --lilypond-version 2.26
+```
+
+Each of the eight [`examples/`](examples/) scores is engraved to PDF with
+the repository root on the include path. A score passes when LilyPond
+exits 0 and its log has no `error:` or `programming error` line, so an
+example that stops engraving on a later engine fails the suite. The suites
+compare nothing with the committed PDFs, which carry their creation date:
+after a change that alters an engraving, make them and the README's
+pictures again with `--write` (see [`examples/README.md`](examples/README.md#engraving)).
 
 
 ## Known limitations
@@ -567,6 +679,7 @@ of megabytes. See [docs/INTEGRATION-TESTING.md](docs/INTEGRATION-TESTING.md#musi
 | [inkscape-music-glyph-toolkit](https://github.com/darndestdabbler/inkscape-music-glyph-toolkit) | Inkscape extension for converting SVG notehead shapes to LilyPond paths and standardized SVGs for import into the Configurator |
 | [chromatic-notation-configurator](https://github.com/darndestdabbler/chromatic-notation-configurator) | JavaScript tool for designing chromatic notation systems and generating `.ly` config files for this engine |
 | [lilypond-chromatic-notation-base](https://github.com/darndestdabbler/lilypond-chromatic-notation-base) | This project — the LilyPond rendering engine |
+| [chromatic-notation-trainer](https://github.com/darndestdabbler/chromatic-notation-trainer) | A work in progress: a phone and web app that reads the same configuration and drills a student a bar or two at a time |
 
 
 ## Acknowledgments
