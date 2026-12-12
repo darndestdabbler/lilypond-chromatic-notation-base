@@ -1373,3 +1373,89 @@ any existing score, spec, golden or harvest: every one stays byte for
 byte. No new notation is designed here, and no export is edited by hand.
 No change to the other projects' READMEs. No `CHANGELOG.md` entry and no
 `version.json` change, since nothing is released.
+
+### Session 48: The staff extensions, continued lines beyond the staff
+
+**Why.** On a staff whose lines come in one group per octave (4-369's
+3 6 9, 3-48's 4 8, 3-3579's 3 5 7 9), a note beyond the staff is read by
+where it falls in the next group. The Configurator's design (its
+`docs/planning/lines-beyond-the-staff-design.md`, approved 2026-12-12)
+continues the staff's own lines beyond it, as the staff itself shown where
+it is needed: the staff line's thickness and colour, square ends, and one
+line across the neighbouring notes that need it, as Dodeka and Muto draw
+them. Today the export hands those lines to LilyPond as ledgers through
+`cnb:ledgers-by-semitone`, one per head, 0.2 staff spaces thick and 1.5
+head widths long, never joined, and `LedgerLineSpanner` cannot draw them
+otherwise. The brief is the Configurator's
+`docs/planning/ledger-group-lines-brief.md` (completed in its session 93,
+marked ready to send); this session follows it. Configurator session 96
+exports the new table and settings and holds the engraving to its preview;
+it waits on this session's release: on engine 1.10.0 the variables are
+unbound and LilyPond stops. Release version proposed: **1.11.0**, a minor
+version, since settings are added and nothing that sets none of them
+changes.
+
+1. Register.
+2. **The settings** (`cnb/config.ly`), as the brief's table gives them:
+   `cnb:continued-lines-by-semitone`, `'()` by default, keyed by engine
+   semitone as `cnb:ledgers-by-semitone` is, each entry a list of staff
+   positions (half staff spaces from the middle line);
+   `cnb:continued-line-thickness` and `cnb:continued-line-color`, `#f` by
+   default (the staff line's, live); `cnb:continued-line-length`, 2 (an
+   isolated line's length in notehead widths); `cnb:continued-line-join`,
+   `#t`. A malformed value warns naming the variable and falls back to the
+   default, as the engine's other settings do.
+3. **What the engine draws.** The `LedgerLineSpanner` stencil is replaced,
+   as the brief's *How* says: on each system's piece, the heads grouped by
+   note column, the columns in order; at each height, a run of
+   neighbouring columns that all take the line drawn as one line, from
+   half a head width before the first head's left edge to half after the
+   last's right edge (2 head widths for a column alone, a chord's heads
+   either side of the stem included); heights joined independently. A run
+   breaks at a column with no note in any voice, at a column that does not
+   take the line, at a clef or key change, a double or final bar and a
+   system break; it does not break at an ordinary bar line, an accidental
+   or between voices; no distance cap. Each line takes the staff line's
+   thickness (the `StaffSymbol`'s, so `\magnifyStaff` and
+   `StaffSymbol.thickness` follow) and colour unless set, with square
+   ends. With join off, each column's own line of the isolated length,
+   shortened where neighbours would touch as LilyPond shortens
+   neighbouring ledgers. The lines' vertical extent is reserved in layout.
+   The gap ledgers (`cnb:ledgers-by-semitone`) are drawn as today, and the
+   key signature's marks keep their ledgers as today. If the native
+   collector does not hand the spanner every head the rules need, a
+   staff-level grob of the engine's own takes its place (the brief).
+4. **Nothing else changes.** With `'()` and the four style settings at
+   their defaults every score engraves byte for byte as engine 1.10.0
+   does: every existing golden and harvest stays byte-identical on 2.24
+   and 2.26. Under a pitch axis nothing changes.
+5. **Specs.** Unit specs (`test-unit.ly`) for each setting's default,
+   validation and fallback. Integration specs on LilyPond 2.24 and 2.26,
+   the tables built from the Configurator's
+   `cnb/fixtures/lines-beyond-the-staff.json` (its per-pitch `continued`
+   and `gapLedgers`, at its default settings) for Kite 4-369, Oval-3-48
+   and Oval-3-3579: a single note on every engine semitone from −39 to 48,
+   each line's height, thickness and length, continued lines and gap
+   ledgers (3-48's C, 3-3579's B and C♯) where the tables put them; 3-48's
+   B at −1 with its gap ledger and a continued line together (the
+   fixture's `gapLedgersHold` false); chords in the next group; a run of
+   eighths and sixteenths; each break and non-break of item 3; a styled
+   staff line copied; the vertical extent reserved against a staff close
+   below; join off, and a custom thickness, colour and length. The
+   figures at `cnb:default-magnify` 1, 7/4 and 5/2 and under
+   `\magnifyStaff`.
+6. A README row for each setting in the settings table and a line on the
+   staff extensions, a `CHANGELOG.md` 1.11.0 section, and `version.json`
+   to `1.11.0`. Write
+   `docs/session-sets/048-continued-lines/configurator-handoff.md`, in the
+   form of the earlier handoffs: what was measured, on 2.24.2 and 2.26.0,
+   beside the brief's *figures to measure* table (head width, isolated
+   line, ledger, staff positions), where the engraving differs from them,
+   and session 49 as the release.
+
+**Non-goals.** No rule of the engine's own for which lines a note takes:
+the tables say so. No dash pattern (staff lines have none today). No change
+to the key signature's marks, stems, the ledgers' own thickness and length,
+or the examples.
+
+### Session 49: Release 1.11.0 (release: 1.11.0)
