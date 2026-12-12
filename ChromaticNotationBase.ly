@@ -91,6 +91,7 @@
 \include "cnb/stems.ly"
 \include "cnb/clefs.ly"
 \include "cnb/ledgers.ly"
+\include "cnb/continued-lines.ly"
 \include "cnb/staff.ly"
 \include "cnb/keysig.ly"
 \include "cnb/dots.ly"

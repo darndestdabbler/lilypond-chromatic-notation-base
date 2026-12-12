@@ -93,6 +93,34 @@
 %% the engine's own ledger rule.
 #(define cnb:ledgers-by-semitone '())
 
+%% The staff extensions: the staff's own lines continued beyond it, by
+%% pitch. An alist from engine semitone (middle C = 0), as
+%% cnb:ledgers-by-semitone, to the list of staff positions, in
+%% half-staff-spaces from the middle line, of the continued lines a head
+%% at that pitch takes. The engine draws them itself (cnb/continued-lines.ly)
+%% in the staff line's style, one line across the neighbouring notes that
+%% take it; the gap ledgers stay in cnb:ledgers-by-semitone. '() (the
+%% default) draws none. A Configurator export writes it.
+#(define cnb:continued-lines-by-semitone '())
+
+%% A continued line's thickness, in staff spaces. #f (the default) is the
+%% staff line's own thickness, read live from the StaffSymbol, so
+%% \magnifyStaff and StaffSymbol.thickness follow.
+#(define cnb:continued-line-thickness #f)
+
+%% A continued line's colour, a "#RRGGBB" string. #f (the default) is the
+%% staff line's own colour, read live from the StaffSymbol.
+#(define cnb:continued-line-color #f)
+
+%% An isolated continued line's length, in notehead widths, centred on its
+%% head; a joined line overhangs its first and last heads by the same
+%% (length - 1)/2 head widths. Default 2: half a head width each side.
+#(define cnb:continued-line-length 2)
+
+%% Whether neighbouring notes' continued lines at one height join into one
+%% line (#t, the default) or each column draws its own (#f).
+#(define cnb:continued-line-join #t)
+
 %% Pitch-axis hook: an arbitrary (possibly many-to-one, non-uniform)
 %% semitone -> staff-position map for compact staves (the Twinline
 %% family), replacing the linear cnb:semitones-per-staff-space formula

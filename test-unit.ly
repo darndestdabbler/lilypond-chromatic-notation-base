@@ -35,6 +35,7 @@
 \include "cnb/stencils.ly"
 \include "cnb/stems.ly"
 \include "cnb/ledgers.ly"
+\include "cnb/continued-lines.ly"
 \include "cnb/off-key.ly"
 \include "cnb/clefs.ly"
 \include "cnb/staff.ly"
@@ -2789,6 +2790,160 @@
      (car (cnb:keysig-pitches '() (ly:make-pitch 0 0 0) -6 'centred)))
    (ly:pitch-semitones
      (car (cnb:keysig-pitches '() (ly:make-pitch 0 0 0) -6 #f))))
+
+
+%% =========================================================================
+%%  TEST: cnb/continued-lines.ly — the continued-line settings (session 48)
+%%
+%%  Each reader returns its variable's value when well formed, else the
+%%  default (with a warning naming the variable).
+%% =========================================================================
+
+#(cnb:test-group "continued-lines.ly — the settings' defaults and readers")
+
+#(cnb:assert-equal "cnb:continued-lines-by-semitone defaults to '()"
+   cnb:continued-lines-by-semitone '())
+#(cnb:assert-equal "cnb:continued-line-thickness defaults to #f"
+   cnb:continued-line-thickness #f)
+#(cnb:assert-equal "cnb:continued-line-color defaults to #f"
+   cnb:continued-line-color #f)
+#(cnb:assert-equal "cnb:continued-line-length defaults to 2"
+   cnb:continued-line-length 2)
+#(cnb:assert-equal "cnb:continued-line-join defaults to #t"
+   cnb:continued-line-join #t)
+
+#(cnb:assert-equal "the readers at the defaults"
+   (list (cnb:continued-lines-table) (cnb:continued-line-thickness-setting)
+         (cnb:continued-line-color-setting) (cnb:continued-line-length-setting)
+         (cnb:continued-line-join-setting))
+   '(() #f #f 2 #t))
+
+%% The reader's value with VARIABLE set to VALUE, the variable restored.
+#(define-macro (cnb:with-continued-setting variable value reader)
+   `(let ((saved ,variable))
+      (set! ,variable ,value)
+      (let ((r (,reader)))
+        (set! ,variable saved)
+        r)))
+
+#(cnb:assert-equal "a table of two entries reads as set"
+   (cnb:with-continued-setting cnb:continued-lines-by-semitone
+     '((0 . (-14 -12 -10)) (24 . (10 12 14))) cnb:continued-lines-table)
+   '((0 . (-14 -12 -10)) (24 . (10 12 14))))
+#(cnb:assert-equal "a table with an empty entry reads as set"
+   (cnb:with-continued-setting cnb:continued-lines-by-semitone
+     '((1 . ()) (-2 . (-8 -4))) cnb:continued-lines-table)
+   '((1 . ()) (-2 . (-8 -4))))
+#(cnb:assert-equal "thickness 0.15 reads as set"
+   (cnb:with-continued-setting cnb:continued-line-thickness 0.15
+     cnb:continued-line-thickness-setting) 0.15)
+#(cnb:assert-equal "colour \"#1a1a1a\" reads as set"
+   (cnb:with-continued-setting cnb:continued-line-color "#1a1a1a"
+     cnb:continued-line-color-setting) "#1a1a1a")
+#(cnb:assert-equal "length 2.5 reads as set"
+   (cnb:with-continued-setting cnb:continued-line-length 2.5
+     cnb:continued-line-length-setting) 2.5)
+#(cnb:assert-equal "join #f reads as set"
+   (cnb:with-continued-setting cnb:continued-line-join #f
+     cnb:continued-line-join-setting) #f)
+
+#(cnb:test-group "continued-lines.ly — malformed settings fall back")
+
+#(cnb:assert-equal "a table that is not a list reads as '()"
+   (cnb:with-continued-setting cnb:continued-lines-by-semitone 'kite
+     cnb:continued-lines-table) '())
+#(cnb:assert-equal "an entry whose key is not an integer: the table reads as '()"
+   (cnb:with-continued-setting cnb:continued-lines-by-semitone
+     '((0 . (-14)) (1.5 . (-12))) cnb:continued-lines-table) '())
+#(cnb:assert-equal "an entry whose positions are not numbers: the table reads as '()"
+   (cnb:with-continued-setting cnb:continued-lines-by-semitone
+     '((0 . (-14 high))) cnb:continued-lines-table) '())
+#(cnb:assert-equal "thickness 0 reads as #f"
+   (cnb:with-continued-setting cnb:continued-line-thickness 0
+     cnb:continued-line-thickness-setting) #f)
+#(cnb:assert-equal "thickness -1 reads as #f"
+   (cnb:with-continued-setting cnb:continued-line-thickness -1
+     cnb:continued-line-thickness-setting) #f)
+#(cnb:assert-equal "thickness \"0.1\" reads as #f"
+   (cnb:with-continued-setting cnb:continued-line-thickness "0.1"
+     cnb:continued-line-thickness-setting) #f)
+#(cnb:assert-equal "colour \"red\" reads as #f"
+   (cnb:with-continued-setting cnb:continued-line-color "red"
+     cnb:continued-line-color-setting) #f)
+#(cnb:assert-equal "colour \"#12345\" reads as #f"
+   (cnb:with-continued-setting cnb:continued-line-color "#12345"
+     cnb:continued-line-color-setting) #f)
+#(cnb:assert-equal "colour 255 reads as #f"
+   (cnb:with-continued-setting cnb:continued-line-color 255
+     cnb:continued-line-color-setting) #f)
+#(cnb:assert-equal "length 0 reads as 2"
+   (cnb:with-continued-setting cnb:continued-line-length 0
+     cnb:continued-line-length-setting) 2)
+#(cnb:assert-equal "length 'long reads as 2"
+   (cnb:with-continued-setting cnb:continued-line-length 'long
+     cnb:continued-line-length-setting) 2)
+#(cnb:assert-equal "join 'yes reads as #t"
+   (cnb:with-continued-setting cnb:continued-line-join 'yes
+     cnb:continued-line-join-setting) #t)
+#(cnb:assert-true "a malformed value is remembered as warned"
+   (member '(cnb:continued-line-join . yes) cnb:continued-lines-warned))
+#(cnb:assert-equal "every variable is restored"
+   (list cnb:continued-lines-by-semitone cnb:continued-line-thickness
+         cnb:continued-line-color cnb:continued-line-length
+         cnb:continued-line-join)
+   '(() #f #f 2 #t))
+
+%% Columns are (left right heights break-before width), heads 1 wide;
+%% lines are (height left right). Length 2, so half a head each side.
+#(cnb:test-group "continued-lines.ly — cnb:continued-line-runs")
+
+#(define (cnb:test-runs columns . rest)
+   (cnb:continued-line-runs columns
+     (if (pair? rest) (car rest) 2)
+     (if (and (pair? rest) (pair? (cdr rest))) (cadr rest) #t)
+     1/10 1/4))
+
+#(cnb:assert-equal "one column alone: 2 head widths, centred on the head"
+   (cnb:test-runs '((0 1 (10) #f 1)))
+   '((10 -1/2 3/2)))
+#(cnb:assert-equal "length 3: one head width beyond the head each side"
+   (cnb:test-runs '((0 1 (10) #f 1)) 3)
+   '((10 -1 2)))
+#(cnb:assert-equal "a chord's column: the line spans all its heads"
+   (cnb:test-runs '((0 2 (10 12) #f 1)))
+   '((10 -1/2 5/2) (12 -1/2 5/2)))
+#(cnb:assert-equal "three columns join at a shared height and stop at an unshared one"
+   (cnb:test-runs '((0 1 (10 12) #f 1) (3 4 (10 12) #f 1) (6 7 (10) #f 1)))
+   '((10 -1/2 15/2) (12 -1/2 9/2)))
+#(cnb:assert-equal "a break flag starts a new line at every height"
+   (cnb:test-runs '((0 1 (10 12) #f 1) (3 4 (10 12) #t 1)))
+   '((10 -1/2 3/2) (10 5/2 9/2) (12 -1/2 3/2) (12 5/2 9/2)))
+#(cnb:assert-equal "heights join independently"
+   (cnb:test-runs '((0 1 (10) #f 1) (3 4 (10 12) #f 1) (6 7 (12) #f 1)))
+   '((10 -1/2 9/2) (12 5/2 15/2)))
+#(cnb:assert-equal "a column taking no line breaks the run"
+   (cnb:test-runs '((0 1 (10) #f 1) (3 4 () #f 1) (6 7 (10) #f 1)))
+   '((10 -1/2 3/2) (10 11/2 15/2)))
+#(cnb:assert-equal "no distance cap: far columns join"
+   (cnb:test-runs '((0 1 (10) #f 1) (40 41 (10) #f 1)))
+   '((10 -1/2 83/2)))
+#(cnb:assert-equal "the overhang is the end column's head width"
+   (cnb:test-runs '((0 2 (10) #f 2) (5 6 (10) #f 1)))
+   '((10 -1 13/2)))
+#(cnb:assert-equal "no columns, no lines"
+   (cnb:test-runs '()) '())
+#(cnb:assert-equal "join off: far neighbours keep their own full lines"
+   (cnb:test-runs '((0 1 (10) #f 1) (5 6 (10) #f 1)) 2 #f)
+   '((10 -1/2 3/2) (10 9/2 13/2)))
+#(cnb:assert-equal "join off: touching neighbours are cut back to leave the gap"
+   (cnb:test-runs '((0 1 (10) #f 1) (2 3 (10) #f 1)) 2 #f)
+   '((10 -1/2 29/20) (10 31/20 7/2)))
+#(cnb:assert-equal "join off: never shorter than the minimum fraction beyond the head"
+   (cnb:test-runs '((0 1 (10) #f 1) (6/5 11/5 (10) #f 1)) 2 #f)
+   '((10 -1/2 5/4) (10 19/20 27/10)))
+#(cnb:assert-equal "join off: a chord's heights are cut back independently"
+   (cnb:test-runs '((0 1 (10 12) #f 1) (2 3 (10) #f 1)) 2 #f)
+   '((10 -1/2 29/20) (10 31/20 7/2) (12 -1/2 3/2)))
 
 
 %% =========================================================================

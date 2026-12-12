@@ -468,6 +468,100 @@
 
 
 %% ---------------------------------------------------------------------------
+%%  CONTINUED LINE IDS
+%%
+%%  Each continued line (cnb/continued-lines.ly) is wrapped in its own
+%%  output-attributes, so it harvests as an element of its own:
+%%  ll-cl-<system piece>-<staff position>-<index>, the index counting
+%%  the piece's lines at that height from the left, from 0.
+%% ---------------------------------------------------------------------------
+
+%% The index of a LedgerLineSpanner piece among its original's pieces.
+#(define (cnb:test-ledger-piece grob)
+   (let* ((original (ly:grob-original grob))
+          (pieces (if (ly:grob? original) (ly:spanner-broken-into original) '())))
+     (or (list-index (lambda (p) (eq? p grob)) pieces) 0)))
+
+%% EXPR wrapped in output-attributes: id PREFIX-<piece>-<height>-<index>,
+%% data-type TYPE.
+#(define (cnb:test-tag-line expr x-ext y-ext prefix type piece height index)
+   (ly:make-stencil
+     (list 'output-attributes
+           `((id . ,(format #f "~a-~a-~a-~a" prefix piece height index))
+             (data-type . ,type)
+             (data-system . ,(number->string piece))
+             (data-height . ,(number->string height))
+             (data-index . ,(number->string index)))
+           expr)
+     x-ext y-ext))
+
+#(set! cnb:tag-continued-line
+   (lambda (grob stencil height index)
+     (cnb:test-tag-line (ly:stencil-expr stencil)
+                        (ly:stencil-extent stencil X)
+                        (ly:stencil-extent stencil Y)
+                        "ll-cl" "continued-line"
+                        (cnb:test-ledger-piece grob) height index)))
+
+%% GAP LEDGER IDS
+%%
+%%  Where the continued-lines table is set, LilyPond's own ledgers (the
+%%  gap ledgers) are split into one element each:
+%%  ll-gl-<system piece>-<staff position>-<index>, the index counting the
+%%  piece's ledgers at that height from the left, from 0. The native
+%%  stencil is (translate-stencil (dx . dy) (combine-stencil
+%%  (translate-stencil (0 . y) (round-filled-box ...)) ...)) on LilyPond
+%%  2.24 and 2.26; any other form is left as it is.
+
+%% The ledgers of a native ledger expression, each (x y box), or #f when
+%% the expression has a form not listed above.
+#(define (cnb:test-ledger-boxes expr dx dy)
+   (cond
+     ((and (pair? expr) (eq? (car expr) 'round-filled-box))
+      (list (list dx dy expr)))
+     ((and (pair? expr) (eq? (car expr) 'translate-stencil))
+      (cnb:test-ledger-boxes (caddr expr)
+                             (+ dx (car (cadr expr))) (+ dy (cdr (cadr expr)))))
+     ((and (pair? expr) (eq? (car expr) 'combine-stencil))
+      (let ((parts (map (lambda (e) (cnb:test-ledger-boxes e dx dy)) (cdr expr))))
+        (and (every identity parts) (apply append parts))))
+     (else #f)))
+
+#(set! cnb:tag-gap-ledgers
+   (lambda (grob stencil)
+     (let* ((boxes (cnb:test-ledger-boxes (ly:stencil-expr stencil) 0 0))
+            (space (ly:staff-symbol-staff-space grob))
+            (piece (cnb:test-ledger-piece grob))
+            (height-of (lambda (b)
+                         (let ((h (inexact->exact (/ (round (* 4 (/ (second b) space))) 2))))
+                           (if (integer? h) h (exact->inexact h)))))
+            (left-of (lambda (b) (+ (first b) (- (second (third b))))))
+            (sorted (and boxes
+                         (sort boxes
+                               (lambda (a b)
+                                 (or (< (height-of a) (height-of b))
+                                     (and (= (height-of a) (height-of b))
+                                          (< (left-of a) (left-of b)))))))))
+       (and (pair? sorted)
+            (let loop ((bs sorted) (h #f) (i 0) (out '()))
+              (if (null? bs)
+                  (apply ly:stencil-add (reverse out))
+                  (let* ((b (car bs))
+                         (box (third b))
+                         (height (height-of b))
+                         (index (if (eqv? height h) i 0)))
+                    (loop (cdr bs) height (+ index 1)
+                          (cons (cnb:test-tag-line
+                                  (list 'translate-stencil (cons (first b) (second b)) box)
+                                  (cons (+ (first b) (- (second box)))
+                                        (+ (first b) (third box)))
+                                  (cons (+ (second b) (- (fourth box)))
+                                        (+ (second b) (fifth box)))
+                                  "ll-gl" "gap-ledger" piece height index)
+                                out)))))))))
+
+
+%% ---------------------------------------------------------------------------
 %%  THE TEST-ID ENGRAVER
 %%
 %%  Uses acknowledgers to tag grobs as they are created.

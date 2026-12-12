@@ -1,5 +1,47 @@
 # Changelog
 
+## 1.11.0
+
+- The staff extensions: new setting `cnb:continued-lines-by-semitone`,
+  `'()` by default, keyed by engine semitone as `cnb:ledgers-by-semitone`
+  is, each entry the staff positions of the continued lines (the staff's
+  own lines continued beyond it) that a head at that pitch takes. The
+  engine draws them itself (`cnb/continued-lines.ly`): a Staff engraver
+  records each time step's heads, and the `LedgerLineSpanner`'s stencil
+  draws LilyPond's own ledgers (the gap ledgers, unchanged) with the
+  continued lines under them. At each height a run of neighbouring note
+  columns that take the line is one line, from half a head width before
+  the first column's heads to half a head width after the last's (2 head
+  widths for a column alone, a chord's heads either side of the stem
+  included); heights join independently. A run breaks at a rest in every
+  voice, a column that does not take the line, a clef or key change, a
+  double or final bar and a system break, and does not break at an
+  ordinary bar line, an accidental, between voices or for distance. All
+  the voices' heads at one time step are one column.
+- Four style settings: `cnb:continued-line-thickness` (staff spaces) and
+  `cnb:continued-line-color` (`"#RRGGBB"`), `#f` by default, the staff
+  line's own, read live from the `StaffSymbol` (so `\magnifyStaff` and
+  `StaffSymbol.thickness` follow); `cnb:continued-line-length`, 2, an
+  isolated line's length in notehead widths; `cnb:continued-line-join`,
+  `#t`, and with `#f` each column draws its own line, cut back where two
+  neighbours would come closer than LilyPond's ledger gap. A malformed
+  value of any of the five warns once, naming the variable and the value,
+  and reads as the default.
+- The lines are part of the spanner's stencil, so its skylines, and with
+  them the layout, reserve their extent: a staff close under them is
+  pushed down.
+- `cnb/test-ids.ly` tags each continued line (`ll-cl-<system>-<position>-<n>`)
+  and, where the table is set, each gap ledger (`ll-gl-…`), so specs
+  measure them one by one.
+- New specs: `tests/continued-lines-kite-4-369`, `-oval-3-48` and
+  `-oval-3-3579` (a note on every semitone from −39 to 48 with the
+  Configurator's tables), `-runs`, `-gap`, `-style`, `-join-off`,
+  `-custom`, `-magnify-1`, `-magnify-5-2` and `-magnify-staff`.
+- With the table `'()` nothing is recorded and LilyPond's own ledger
+  stencil is returned untouched: no golden or harvest changed.
+  `docs/session-sets/048-continued-lines/configurator-handoff.md` gives
+  the measured figures beside the brief's.
+
 ## 1.10.0
 
 - New setting `cnb:breve-style`, default `'single`, read only for a breve

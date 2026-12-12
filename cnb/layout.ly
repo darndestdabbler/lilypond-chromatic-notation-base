@@ -84,6 +84,12 @@
     %% Draw ledger lines just below noteheads.
     \override LedgerLineSpanner.layer = #998
 
+    %% The staff extensions' continued lines (cnb/continued-lines.ly):
+    %% the engraver records the heads, the stencil draws the lines under
+    %% LilyPond's own ledgers, which it leaves untouched.
+    \consists \cnb-continued-lines-engraver
+    \override LedgerLineSpanner.stencil = #cnb:ledger-line-spanner-print
+
 
     %% --- STEM PROPERTIES ---
 
