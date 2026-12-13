@@ -60,7 +60,7 @@ The numbered sessions are declared from `session-plan.md`; each one's task is wh
 | 46 | Release 1.10.0 (release: 1.10.0) | yes | 2026-11-18 |
 | 47 | The README, with example scores and its place among the four projects | no | 2026-12-03 |
 | 48 | The staff extensions, continued lines beyond the staff | no | 2026-12-12 |
-| 49 | Release 1.11.0 (release: 1.11.0) | — | not declared |
+| 49 | Release 1.11.0 (release: 1.11.0) | yes | 2026-12-12 |
 
 ### Session 1 — Author or import the solution plan
 
@@ -376,3 +376,9 @@ Add the staff extensions' continued lines to the engine and prepare it as engine
 - 2026-12-12 — step 'sweep-specs': its files: LilyPond draws all of a staff's ledgers as one tagged element, so the gap ledgers cannot be located per note; a second test hook (cnb:tag-gap-ledgers, set by cnb/test-ids.ly, called only where the continued-lines table is set) splits the native ledger stencil into one ll-gl- element per ledger, so the sweep can assert each gap ledger's height and head (claude-code (anthropic, claude-opus-5-5))
 - 2026-12-12 — step 'run-specs': its files: The runs spec found a defect in the drawing step: LilyPond creates a Clef and a KeySignature at every bar line (shown only at a line start), so the engraver broke every run at every bar. A real clef or key change is the grob with non-default #t (checked on 2.24 and 2.26); cnb/continued-lines.ly breaks only on those (claude-code (anthropic, claude-opus-5-5))
 - 2026-12-12 — step 'style-specs': its files: The style settings are global variables read when the lines are drawn, after every score of a file is interpreted, so join off and the custom thickness, colour and length cannot be a second score of tests/continued-lines-style: they get files of their own, tests/continued-lines-join-off and tests/continued-lines-custom (claude-code (anthropic, claude-opus-5-5))
+
+### Session 49 — Release 1.11.0 (release: 1.11.0)
+
+**Releasable: yes.**
+
+Release 1.11.0: the framework packs and publishes what is on the trunk.

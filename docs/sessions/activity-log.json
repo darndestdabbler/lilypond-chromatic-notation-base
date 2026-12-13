@@ -409,6 +409,13 @@
       "what": "step 'style-specs': its files",
       "reason": "The style settings are global variables read when the lines are drawn, after every score of a file is interpreted, so join off and the custom thickness, colour and length cannot be a second score of tests/continued-lines-style: they get files of their own, tests/continued-lines-join-off and tests/continued-lines-custom",
       "by": "claude-code (anthropic, claude-opus-5-5)"
+    },
+    {
+      "kind": "task-declaration",
+      "sessionNumber": 49,
+      "dateTime": "2026-12-12T19:50:19.838000-05:00",
+      "task": "Release 1.11.0: the framework packs and publishes what is on the trunk.",
+      "releasable": true
     }
   ]
 }
