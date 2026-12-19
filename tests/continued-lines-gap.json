@@ -1,0 +1,182 @@
+{
+  "test_name": "A gap ledger and continued lines on one note, Oval-3-48 at gapLedgersHold false (session 48)",
+  "input_file": "continued-lines-gap.ly",
+  "description": "Oval-3-48 with the Configurator's tables from cnb/fixtures/lines-beyond-the-staff.json at gapLedgersHold false: B (semitone -1) and C (0) take the gap ledger at -6, LilyPond's own, and the continued lines at -10 -8, the engine's. B alone has both; in b c' b c' the continued lines join into one line at each height while each head keeps its own gap ledger. A head's width is LilyPond's, 0.75 staff spaces x 7/4 (the brief's figure), centred on the harvest's hull.",
+  "assertions": [
+    {
+      "id": "nh-1-0.000-59-0",
+      "description": "4 continued lines in all and 5 gap ledgers: no line but these",
+      "expect": {
+        "type": [
+          "count('continued-line') == 4",
+          "count('gap-ledger') == 5"
+        ]
+      }
+    },
+    {
+      "_comment": "=== THE LINES, RUN BY RUN ==="
+    },
+    {
+      "id": "ll-cl-0--10-0",
+      "description": "m1: b alone: the line at -10, from half a head before nh-1-0.000-59-0 to half a head after nh-1-0.000-59-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "staff_relative.staff_spaces_from_center": [
+          "abs((v * staff['staff_height'] / (staff['line_count'] - 1) - prop('ll-cl-0--10-0', 'visual.bbox.h') / 2) / (staff['staff_height'] / 8) - (-10)) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-1-0.000-59-0', 'visual.bbox.x') + prop('nh-1-0.000-59-0', 'visual.bbox.w') / 2 - 0.75 * 7 / 4)) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--10-0', 'visual.bbox.x') + v - (prop('nh-1-0.000-59-0', 'visual.bbox.x') + prop('nh-1-0.000-59-0', 'visual.bbox.w') / 2 + 0.75 * 7 / 4)) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--8-0",
+      "description": "m1: b alone: the line at -8, from half a head before nh-1-0.000-59-0 to half a head after nh-1-0.000-59-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "staff_relative.staff_spaces_from_center": [
+          "abs((v * staff['staff_height'] / (staff['line_count'] - 1) - prop('ll-cl-0--8-0', 'visual.bbox.h') / 2) / (staff['staff_height'] / 8) - (-8)) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-1-0.000-59-0', 'visual.bbox.x') + prop('nh-1-0.000-59-0', 'visual.bbox.w') / 2 - 0.75 * 7 / 4)) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--8-0', 'visual.bbox.x') + v - (prop('nh-1-0.000-59-0', 'visual.bbox.x') + prop('nh-1-0.000-59-0', 'visual.bbox.w') / 2 + 0.75 * 7 / 4)) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--10-1",
+      "description": "m2: b c' b c', one line: the line at -10, from half a head before nh-2-0.000-59-0 to half a head after nh-2-0.750-60-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "staff_relative.staff_spaces_from_center": [
+          "abs((v * staff['staff_height'] / (staff['line_count'] - 1) - prop('ll-cl-0--10-1', 'visual.bbox.h') / 2) / (staff['staff_height'] / 8) - (-10)) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-2-0.000-59-0', 'visual.bbox.x') + prop('nh-2-0.000-59-0', 'visual.bbox.w') / 2 - 0.75 * 7 / 4)) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--10-1', 'visual.bbox.x') + v - (prop('nh-2-0.750-60-0', 'visual.bbox.x') + prop('nh-2-0.750-60-0', 'visual.bbox.w') / 2 + 0.75 * 7 / 4)) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--8-1",
+      "description": "m2: b c' b c', one line: the line at -8, from half a head before nh-2-0.000-59-0 to half a head after nh-2-0.750-60-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "staff_relative.staff_spaces_from_center": [
+          "abs((v * staff['staff_height'] / (staff['line_count'] - 1) - prop('ll-cl-0--8-1', 'visual.bbox.h') / 2) / (staff['staff_height'] / 8) - (-8)) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-2-0.000-59-0', 'visual.bbox.x') + prop('nh-2-0.000-59-0', 'visual.bbox.w') / 2 - 0.75 * 7 / 4)) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--8-1', 'visual.bbox.x') + v - (prop('nh-2-0.750-60-0', 'visual.bbox.x') + prop('nh-2-0.750-60-0', 'visual.bbox.w') / 2 + 0.75 * 7 / 4)) < 0.002"
+        ]
+      }
+    },
+    {
+      "_comment": "=== THE GAP LEDGERS, LILYPOND'S OWN, ONE A HEAD ==="
+    },
+    {
+      "id": "ll-gl-0--6-0",
+      "description": "nh-1-0.000-59-0's C ledger at -6, centred on its head",
+      "expect": {
+        "type": [
+          "== 'gap-ledger'"
+        ],
+        "staff_relative.staff_spaces_from_center": [
+          "abs((v * staff['staff_height'] / (staff['line_count'] - 1) - prop('ll-gl-0--6-0', 'visual.bbox.h') / 2) / (staff['staff_height'] / 8) - (-6)) < 0.01"
+        ],
+        "visual.bbox.x": [
+          "abs(v + prop('ll-gl-0--6-0', 'visual.bbox.w') / 2 - (prop('nh-1-0.000-59-0', 'visual.bbox.x') + prop('nh-1-0.000-59-0', 'visual.bbox.w') / 2)) < 0.01"
+        ]
+      }
+    },
+    {
+      "id": "ll-gl-0--6-1",
+      "description": "nh-2-0.000-59-0's C ledger at -6, centred on its head",
+      "expect": {
+        "type": [
+          "== 'gap-ledger'"
+        ],
+        "staff_relative.staff_spaces_from_center": [
+          "abs((v * staff['staff_height'] / (staff['line_count'] - 1) - prop('ll-gl-0--6-1', 'visual.bbox.h') / 2) / (staff['staff_height'] / 8) - (-6)) < 0.01"
+        ],
+        "visual.bbox.x": [
+          "abs(v + prop('ll-gl-0--6-1', 'visual.bbox.w') / 2 - (prop('nh-2-0.000-59-0', 'visual.bbox.x') + prop('nh-2-0.000-59-0', 'visual.bbox.w') / 2)) < 0.01"
+        ]
+      }
+    },
+    {
+      "id": "ll-gl-0--6-2",
+      "description": "nh-2-0.250-60-0's C ledger at -6, centred on its head",
+      "expect": {
+        "type": [
+          "== 'gap-ledger'"
+        ],
+        "staff_relative.staff_spaces_from_center": [
+          "abs((v * staff['staff_height'] / (staff['line_count'] - 1) - prop('ll-gl-0--6-2', 'visual.bbox.h') / 2) / (staff['staff_height'] / 8) - (-6)) < 0.01"
+        ],
+        "visual.bbox.x": [
+          "abs(v + prop('ll-gl-0--6-2', 'visual.bbox.w') / 2 - (prop('nh-2-0.250-60-0', 'visual.bbox.x') + prop('nh-2-0.250-60-0', 'visual.bbox.w') / 2)) < 0.01"
+        ]
+      }
+    },
+    {
+      "id": "ll-gl-0--6-3",
+      "description": "nh-2-0.500-59-0's C ledger at -6, centred on its head",
+      "expect": {
+        "type": [
+          "== 'gap-ledger'"
+        ],
+        "staff_relative.staff_spaces_from_center": [
+          "abs((v * staff['staff_height'] / (staff['line_count'] - 1) - prop('ll-gl-0--6-3', 'visual.bbox.h') / 2) / (staff['staff_height'] / 8) - (-6)) < 0.01"
+        ],
+        "visual.bbox.x": [
+          "abs(v + prop('ll-gl-0--6-3', 'visual.bbox.w') / 2 - (prop('nh-2-0.500-59-0', 'visual.bbox.x') + prop('nh-2-0.500-59-0', 'visual.bbox.w') / 2)) < 0.01"
+        ]
+      }
+    },
+    {
+      "id": "ll-gl-0--6-4",
+      "description": "nh-2-0.750-60-0's C ledger at -6, centred on its head",
+      "expect": {
+        "type": [
+          "== 'gap-ledger'"
+        ],
+        "staff_relative.staff_spaces_from_center": [
+          "abs((v * staff['staff_height'] / (staff['line_count'] - 1) - prop('ll-gl-0--6-4', 'visual.bbox.h') / 2) / (staff['staff_height'] / 8) - (-6)) < 0.01"
+        ],
+        "visual.bbox.x": [
+          "abs(v + prop('ll-gl-0--6-4', 'visual.bbox.w') / 2 - (prop('nh-2-0.750-60-0', 'visual.bbox.x') + prop('nh-2-0.750-60-0', 'visual.bbox.w') / 2)) < 0.01"
+        ]
+      }
+    }
+  ]
+}

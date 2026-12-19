@@ -1,0 +1,229 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.2" width="210.00mm" height="297.00mm" viewBox="0.0000 -0.0000 119.5016 169.0094">
+<style type="text/css">
+<![CDATA[
+tspan { white-space: pre; }
+]]>
+</style>
+<g id="staff-symbol" data-type="staff-symbol">
+<g transform="translate(17.0717, 13.9703)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.2500" stroke="currentColor" x1="0.1250" y1="0" x2="63.5996" y2="0"/>
+</g>
+<g transform="translate(17.0717, 16.4703)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.2500" stroke="currentColor" x1="0.1250" y1="0" x2="63.5996" y2="0"/>
+</g>
+<g transform="translate(17.0717, 18.9703)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.2500" stroke="currentColor" x1="0.1250" y1="0" x2="63.5996" y2="0"/>
+</g>
+<g transform="translate(17.0717, 23.9703)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.2500" stroke="currentColor" x1="0.1250" y1="0" x2="63.5996" y2="0"/>
+</g>
+<g transform="translate(17.0717, 26.4703)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.2500" stroke="currentColor" x1="0.1250" y1="0" x2="63.5996" y2="0"/>
+</g>
+<g transform="translate(17.0717, 28.9703)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.2500" stroke="currentColor" x1="0.1250" y1="0" x2="63.5996" y2="0"/>
+</g>
+</g>
+<g id="bl-2" data-type="barline" data-measure="2">
+<g transform="translate(53.3187, 21.4703)">
+<rect x="0.0000" y="-7.5000" width="0.4750" height="15.0000" ry="0.0000" fill="currentColor"/>
+</g>
+</g>
+<g id="bl-3" data-type="barline" data-measure="3">
+<g transform="translate(80.3212, 21.4703)">
+<rect x="0.0000" y="-7.5000" width="0.4750" height="15.0000" ry="0.0000" fill="currentColor"/>
+</g>
+</g>
+<g id="rs-2-0.250-0" data-type="rest" data-measure="2" data-beat="0.250" data-voice="0" data-duration="2">
+<g transform="translate(62.0557, 21.4703)">
+<path transform="scale(0.0100, -0.0100)" d="M-23 -113c0 26 10 40 36 40c34 0 85 -15 130 -37l-137 164c-7 8 -10 17 -10 25c0 33 49 64 86 96c26 22 39 54 39 85c0 24 -8 47 -24 67l-39 46c-2 3 -3 6 -3 9c0 7 7 14 14 14c3 0 7 -1 10 -5l152 -182c7 -8 10 -17 10 -25c0 -33 -49 -64 -86 -96
+c-26 -22 -39 -54 -39 -85c0 -24 8 -47 24 -67l87 -104c2 -3 3 -5 3 -8c0 -7 -7 -14 -14 -14c-3 0 -7 1 -10 5c-19 22 -66 43 -102 43c-40 0 -52 -29 -52 -70c0 -35 11 -75 28 -96c6 -7 -4 -16 -10 -9c-46 55 -93 150 -93 204z" fill="currentColor"/>
+</g>
+</g>
+<g id="rs-1-0.250-0" data-type="rest" data-measure="1" data-beat="0.250" data-voice="0" data-duration="2">
+<g transform="translate(34.7675, 21.4703)">
+<path transform="scale(0.0100, -0.0100)" d="M-23 -113c0 26 10 40 36 40c34 0 85 -15 130 -37l-137 164c-7 8 -10 17 -10 25c0 33 49 64 86 96c26 22 39 54 39 85c0 24 -8 47 -24 67l-39 46c-2 3 -3 6 -3 9c0 7 7 14 14 14c3 0 7 -1 10 -5l152 -182c7 -8 10 -17 10 -25c0 -33 -49 -64 -86 -96
+c-26 -22 -39 -54 -39 -85c0 -24 8 -47 24 -67l87 -104c2 -3 3 -5 3 -8c0 -7 -7 -14 -14 -14c-3 0 -7 1 -10 5c-19 22 -66 43 -102 43c-40 0 -52 -29 -52 -70c0 -35 11 -75 28 -96c6 -7 -4 -16 -10 -9c-46 55 -93 150 -93 204z" fill="currentColor"/>
+</g>
+</g>
+<g id="ts-1" data-type="time-signature" data-measure="1">
+<g transform="translate(19.5717, 21.4703)">
+<path transform="scale(0.0100, -0.0100)" d="M360 25c-51 0 -76 43 -76 77c0 39 28 78 74 78c6 0 13 0 18 -1c-29 37 -76 60 -126 60c-106 0 -113 -73 -113 -185v-54v-54c0 -112 7 -185 113 -185c82 0 145 68 164 151c1 6 6 9 10 9c6 0 11 -4 11 -11c0 -94 -107 -171 -185 -171c-68 0 -137 20 -184 69
+c-49 51 -66 122 -66 192s17 141 66 192c47 49 116 69 184 69c88 0 163 -62 178 -148c1 -5 2 -9 2 -14c0 -40 -32 -74 -70 -74z" fill="currentColor"/>
+</g>
+</g>
+<g transform="translate(17.0117, 21.4703)">
+<rect x="0.0000" y="-7.6250" width="0.1600" height="15.2500" ry="0.0500" fill="currentColor"/>
+</g>
+<g id="ll-1-0.000-0" data-type="ledger-line" data-measure="1" data-beat="0.000" data-voice="0">
+<g id="ll-cl-0--14-0" data-type="continued-line" data-system="0" data-height="-14" data-index="0">
+<g transform="translate(17.0717, 21.4703)">
+<rect x="8.4501" y="17.3750" width="6.6675" height="0.2500" ry="0.0000" fill="currentColor"/>
+</g>
+</g>
+<g id="ll-cl-0--14-1" data-type="continued-line" data-system="0" data-height="-14" data-index="1">
+<g transform="translate(17.0717, 21.4703)">
+<rect x="20.9822" y="17.3750" width="12.5795" height="0.2500" ry="0.0000" fill="currentColor"/>
+</g>
+</g>
+<g id="ll-cl-0--12-0" data-type="continued-line" data-system="0" data-height="-12" data-index="0">
+<g transform="translate(17.0717, 21.4703)">
+<rect x="8.4501" y="14.8750" width="6.6675" height="0.2500" ry="0.0000" fill="currentColor"/>
+</g>
+</g>
+<g id="ll-cl-0--12-1" data-type="continued-line" data-system="0" data-height="-12" data-index="1">
+<g transform="translate(17.0717, 21.4703)">
+<rect x="20.9822" y="14.8750" width="12.5795" height="0.2500" ry="0.0000" fill="currentColor"/>
+</g>
+</g>
+<g id="ll-cl-0--10-0" data-type="continued-line" data-system="0" data-height="-10" data-index="0">
+<g transform="translate(17.0717, 21.4703)">
+<rect x="8.4501" y="12.3750" width="6.6675" height="0.2500" ry="0.0000" fill="currentColor"/>
+</g>
+</g>
+<g id="ll-cl-0--10-1" data-type="continued-line" data-system="0" data-height="-10" data-index="1">
+<g transform="translate(17.0717, 21.4703)">
+<rect x="20.9822" y="12.3750" width="12.5795" height="0.2500" ry="0.0000" fill="currentColor"/>
+</g>
+</g>
+<g id="ll-cl-0-10-0" data-type="continued-line" data-system="0" data-height="10" data-index="0">
+<g transform="translate(17.0717, 21.4703)">
+<rect x="35.7383" y="-12.6250" width="6.6675" height="0.2500" ry="0.0000" fill="currentColor"/>
+</g>
+</g>
+<g id="ll-cl-0-10-1" data-type="continued-line" data-system="0" data-height="10" data-index="1">
+<g transform="translate(17.0717, 21.4703)">
+<rect x="48.2704" y="-12.6250" width="12.5795" height="0.2500" ry="0.0000" fill="currentColor"/>
+</g>
+</g>
+<g id="ll-cl-0-12-0" data-type="continued-line" data-system="0" data-height="12" data-index="0">
+<g transform="translate(17.0717, 21.4703)">
+<rect x="35.7383" y="-15.1250" width="6.6675" height="0.2500" ry="0.0000" fill="currentColor"/>
+</g>
+</g>
+<g id="ll-cl-0-12-1" data-type="continued-line" data-system="0" data-height="12" data-index="1">
+<g transform="translate(17.0717, 21.4703)">
+<rect x="48.2704" y="-15.1250" width="12.5795" height="0.2500" ry="0.0000" fill="currentColor"/>
+</g>
+</g>
+<g id="ll-cl-0-14-0" data-type="continued-line" data-system="0" data-height="14" data-index="0">
+<g transform="translate(17.0717, 21.4703)">
+<rect x="35.7383" y="-17.6250" width="6.6675" height="0.2500" ry="0.0000" fill="currentColor"/>
+</g>
+</g>
+<g id="ll-cl-0-14-1" data-type="continued-line" data-system="0" data-height="14" data-index="1">
+<g transform="translate(17.0717, 21.4703)">
+<rect x="48.2704" y="-17.6250" width="12.5795" height="0.2500" ry="0.0000" fill="currentColor"/>
+</g>
+</g>
+</g>
+<g id="nh-2-0.750-84-0" data-type="notehead" data-measure="2" data-beat="0.750" data-midi="84" data-pitch-class="0" data-voice="0" data-duration="2">
+<g transform="scale(2.5000, 2.5000)">
+<g color="rgb(31.3725%, 70.5882%, 91.3725%)">
+<g transform="translate(29.8351, 4.5881)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M0 0.6667L-0.6667 0.3333L0 -0.6667L0.6667 0.3333L0 0.6667z"/>
+</g>
+</g>
+</g>
+</g>
+<g id="nh-2-0.000-84-0" data-type="notehead" data-measure="2" data-beat="0.000" data-midi="84" data-pitch-class="0" data-voice="0" data-duration="2">
+<g transform="scale(2.5000, 2.5000)">
+<g color="rgb(31.3725%, 70.5882%, 91.3725%)">
+<g transform="translate(22.4575, 4.5881)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M0 0.6667L-0.6667 0.3333L0 -0.6667L0.6667 0.3333L0 0.6667z"/>
+</g>
+</g>
+</g>
+</g>
+<g id="nh-1-0.000-57-0" data-type="notehead" data-measure="1" data-beat="0.000" data-midi="57" data-pitch-class="9" data-voice="0" data-duration="2">
+<g transform="scale(2.5000, 2.5000)">
+<g color="rgb(31.3725%, 70.5882%, 91.3725%)">
+<g transform="translate(11.5422, 13.5881)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M0 -0.6667L0.6667 -0.3333L0 0.6667L-0.6667 -0.3333L0 -0.6667z"/>
+</g>
+</g>
+<g color="rgb(100.0000%, 100.0000%, 100.0000%)">
+<g transform="translate(11.5422, 13.5881)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M0.3333 -0.3333L0 0.3333L-0.3333 -0.3333L0.3333 -0.3333z"/>
+</g>
+</g>
+</g>
+</g>
+<g id="nh-1-0.750-57-0" data-type="notehead" data-measure="1" data-beat="0.750" data-midi="57" data-pitch-class="9" data-voice="0" data-duration="2">
+<g transform="scale(2.5000, 2.5000)">
+<g color="rgb(31.3725%, 70.5882%, 91.3725%)">
+<g transform="translate(18.9198, 13.5881)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M0 -0.6667L0.6667 -0.3333L0 0.6667L-0.6667 -0.3333L0 -0.6667z"/>
+</g>
+</g>
+<g color="rgb(100.0000%, 100.0000%, 100.0000%)">
+<g transform="translate(18.9198, 13.5881)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M0.3333 -0.3333L0 0.3333L-0.3333 -0.3333L0.3333 -0.3333z"/>
+</g>
+</g>
+</g>
+</g>
+<g id="nh-2-0.500-84-0" data-type="notehead" data-measure="2" data-beat="0.500" data-midi="84" data-pitch-class="0" data-voice="0" data-duration="2">
+<g transform="scale(2.5000, 2.5000)">
+<g color="rgb(31.3725%, 70.5882%, 91.3725%)">
+<g transform="translate(27.4703, 4.5881)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M0 0.6667L-0.6667 0.3333L0 -0.6667L0.6667 0.3333L0 0.6667z"/>
+</g>
+</g>
+</g>
+</g>
+<g id="nh-1-0.500-57-0" data-type="notehead" data-measure="1" data-beat="0.500" data-midi="57" data-pitch-class="9" data-voice="0" data-duration="2">
+<g transform="scale(2.5000, 2.5000)">
+<g color="rgb(31.3725%, 70.5882%, 91.3725%)">
+<g transform="translate(16.5550, 13.5881)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M0 -0.6667L0.6667 -0.3333L0 0.6667L-0.6667 -0.3333L0 -0.6667z"/>
+</g>
+</g>
+<g color="rgb(100.0000%, 100.0000%, 100.0000%)">
+<g transform="translate(16.5550, 13.5881)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M0.3333 -0.3333L0 0.3333L-0.3333 -0.3333L0.3333 -0.3333z"/>
+</g>
+</g>
+</g>
+</g>
+<g id="st-1-0.000-0" data-type="stem" data-measure="1" data-beat="0.000" data-voice="0">
+<g transform="translate(28.8555, 21.4703)">
+<rect x="-0.1625" y="3.7500" width="0.3250" height="7.2498" ry="0.0400" fill="currentColor"/>
+</g>
+</g>
+<g id="st-1-0.750-0" data-type="stem" data-measure="1" data-beat="0.750" data-voice="0">
+<g transform="translate(47.2996, 21.4703)">
+<rect x="-0.1625" y="3.7500" width="0.3250" height="7.2498" ry="0.0400" fill="currentColor"/>
+</g>
+</g>
+<g id="st-1-0.500-0" data-type="stem" data-measure="1" data-beat="0.500" data-voice="0">
+<g transform="translate(41.3876, 21.4703)">
+<rect x="-0.1625" y="3.7500" width="0.3250" height="7.2498" ry="0.0400" fill="currentColor"/>
+</g>
+</g>
+<g id="st-2-0.000-0" data-type="stem" data-measure="2" data-beat="0.000" data-voice="0">
+<g transform="translate(56.1437, 21.4703)">
+<rect x="-0.1625" y="-8.4998" width="0.3250" height="7.2498" ry="0.0400" fill="currentColor"/>
+</g>
+</g>
+<g id="st-2-0.750-0" data-type="stem" data-measure="2" data-beat="0.750" data-voice="0">
+<g transform="translate(74.5878, 21.4703)">
+<rect x="-0.1625" y="-8.4998" width="0.3250" height="7.2498" ry="0.0400" fill="currentColor"/>
+</g>
+</g>
+<g id="st-2-0.500-0" data-type="stem" data-measure="2" data-beat="0.500" data-voice="0">
+<g transform="translate(68.6758, 21.4703)">
+<rect x="-0.1625" y="-8.4998" width="0.3250" height="7.2498" ry="0.0400" fill="currentColor"/>
+</g>
+</g>
+<g transform="translate(34.5701, 165.1202)">
+<a xlink:href="https://lilypond.org/">
+<rect x="0.0000" y="-0.4748" width="50.3614" height="2.0024" fill="none" stroke="none" stroke-width="0.0"/>
+</a>
+</g>
+<g transform="translate(34.5701, 165.1202)">
+<text font-family="serif" font-size="2.2001" text-anchor="start" fill="currentColor">
+<tspan>Music engraving by LilyPond 2.24.2—www.lilypond.org</tspan>
+</text>
+</g>
+</svg>
