@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.12.0
+
+- New setting `cnb:stems-behind-heads`, `#f` by default. With `#t` each
+  stem is drawn under its notehead and under a false hollow's white
+  overlay, still over the staff lines: `Stem.layer` is 997, below the
+  heads (999) and the ledgers (998), where it is 1000 otherwise. The layer
+  is a callback (`cnb:stem-layer`, `cnb/stems.ly`) read when the score is
+  engraved, so a file that sets the variable after including the engine
+  is honoured. A value that is not a boolean warns once, naming the
+  variable and the value, and reads as `#f`.
+- Every stem follows it: a single note's, a chord's, a beamed note's and
+  a repeated minim's on its head (`cnb:multinote-stem-on-head`). Flags,
+  beams, the key signature's marks and the stem's attachment, length and
+  thickness do not change. A stem anchored at a head's centre is hidden
+  by its head with the setting on; it is meant for edge anchors.
+- New specs: `tests/stems-behind-heads`, `-false-hollow`, `-off` and
+  `-off-false-hollow`, one music file (`tests/stems-behind-heads-music.ily`)
+  rendered with the setting on and off in true-hollow and false-hollow
+  mode: each stem before its heads in drawing order with it on and after
+  them with it off, at the same place, length and thickness.
+- With the setting unset nothing changes: no golden or harvest changed.
+  `docs/session-sets/050-stems-behind-heads/configurator-handoff.md` is
+  the Configurator's record.
+
 ## 1.11.0
 
 - The staff extensions: new setting `cnb:continued-lines-by-semitone`,

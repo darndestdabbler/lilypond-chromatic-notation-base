@@ -2947,6 +2947,43 @@
 
 
 %% =========================================================================
+%%  stems.ly — cnb:stems-behind-heads and the stem's layer
+%% =========================================================================
+
+#(cnb:test-group "stems.ly — cnb:stems-behind-heads and cnb:stem-layer")
+
+#(cnb:assert-equal "cnb:stems-behind-heads defaults to #f"
+   cnb:stems-behind-heads #f)
+#(cnb:assert-equal "the reader at the default"
+   (cnb:stems-behind-heads-setting) #f)
+#(cnb:assert-equal "#t reads as #t"
+   (cnb:with-continued-setting cnb:stems-behind-heads #t
+     cnb:stems-behind-heads-setting) #t)
+#(cnb:assert-equal "#f reads as #f"
+   (cnb:with-continued-setting cnb:stems-behind-heads #f
+     cnb:stems-behind-heads-setting) #f)
+#(cnb:assert-equal "'yes reads as #f"
+   (cnb:with-continued-setting cnb:stems-behind-heads 'yes
+     cnb:stems-behind-heads-setting) #f)
+#(cnb:assert-equal "1 reads as #f"
+   (cnb:with-continued-setting cnb:stems-behind-heads 1
+     cnb:stems-behind-heads-setting) #f)
+#(cnb:assert-true "a non-boolean is remembered as warned"
+   (and (member '(cnb:stems-behind-heads . yes) cnb:continued-lines-warned)
+        (member '(cnb:stems-behind-heads . 1) cnb:continued-lines-warned)))
+#(cnb:assert-equal "the stem's layer at the default is 1000"
+   (cnb:stem-layer #f) 1000)
+#(cnb:assert-equal "the stem's layer with the setting #t is 997"
+   (cnb:with-continued-setting cnb:stems-behind-heads #t
+     (lambda () (cnb:stem-layer #f))) 997)
+#(cnb:assert-equal "the stem's layer with a non-boolean is 1000"
+   (cnb:with-continued-setting cnb:stems-behind-heads 'yes
+     (lambda () (cnb:stem-layer #f))) 1000)
+#(cnb:assert-equal "the variable is restored"
+   cnb:stems-behind-heads #f)
+
+
+%% =========================================================================
 %%  SUMMARY
 %% =========================================================================
 

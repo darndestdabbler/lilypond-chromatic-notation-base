@@ -61,6 +61,9 @@ The numbered sessions are declared from `session-plan.md`; each one's task is wh
 | 47 | The README, with example scores and its place among the four projects | no | 2026-12-03 |
 | 48 | The staff extensions, continued lines beyond the staff | no | 2026-12-12 |
 | 49 | Release 1.11.0 (release: 1.11.0) | yes | 2026-12-12 |
+| 50 | Stems behind the noteheads | no | 2026-12-19 |
+| 51 | The time signature's size and placement | — | not declared |
+| 52 | Release 1.12.0 (release: 1.12.0) | — | not declared |
 
 ### Session 1 — Author or import the solution plan
 
@@ -382,3 +385,9 @@ Add the staff extensions' continued lines to the engine and prepare it as engine
 **Releasable: yes.**
 
 Release 1.11.0: the framework packs and publishes what is on the trunk.
+
+### Session 50 — Stems behind the noteheads
+
+**Releasable: no.**
+
+Add the setting cnb:stems-behind-heads (cnb/config.ly), #f by default, documented beside cnb:false-hollow, and release it as engine 1.12.0 in session 52. A reader in cnb/stems.ly returns the value when it is a boolean and otherwise warns once, naming the variable and the value, and reads as #f, through the same warn-once check the continued-line settings use. cnb/layout.ly's Stem.layer becomes a callback (cnb:stem-layer in cnb/stems.ly), read when the score is engraved, so a file that sets the variable after including the engine is honoured: 1000 as today with the setting #f, and 997 with it #t, below the heads (999) and the ledgers (998) and above the staff lines, so every Stem grob -- a single note's, a chord's, a beamed note's and a repeated minim's on its head -- is drawn under its notehead and under a false hollow's white overlay. Flags, beams, the key signature's marks and the stem's attachment, length and thickness are untouched, and with the setting unset every existing golden and harvest stays byte-identical on 2.24 and 2.26. Unit specs cover the default, the reader, the fallback and the layer callback; four integration renders (setting on and off, true-hollow and false-hollow, sharing one music include) of solid and hollow edge-anchored heads, stems up and down, a chord, a beamed run and a repeated minim assert the stem before its head in drawing order with the setting on and after it with it off, and the same stem positions, lengths and thicknesses in both. A README row and note, a CHANGELOG.md 1.12.0 section, version.json 1.12.0 and a Configurator handoff finish the session.

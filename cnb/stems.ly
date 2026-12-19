@@ -6,7 +6,8 @@
 %%  WHAT THIS FILE DOES:
 %%    Defines where stems connect to custom noteheads (attachment points).
 %%
-%%  DEPENDENCIES: config.ly, procedure.ly
+%%  DEPENDENCIES: config.ly, procedure.ly; continued-lines.ly's setting
+%%  check, called only at engraving time
 %%
 %%  WHY STEM ATTACHMENT MATTERS:
 %%    Standard LilyPond noteheads have built-in stem attachment points
@@ -21,7 +22,31 @@
 %%    its group of heads, or, with cnb:multinote-stem-on-head set, on one
 %%    head of it (cnb:stem-on-head below).
 %%
+%%    Also the stem's layer (cnb:stem-layer, Stem.layer in cnb/layout.ly):
+%%    over the heads, or under them with cnb:stems-behind-heads set.
+%%
 %% ============================================================================
+
+
+%% ---------------------------------------------------------------------------
+%%  THE STEM'S LAYER
+%%
+%%  Read when the score is engraved, so a file that sets
+%%  cnb:stems-behind-heads after including the engine is honoured.
+%%  NoteHead is at 999 and LedgerLineSpanner at 998 (cnb/layout.ly), the
+%%  staff lines at LilyPond's default 0.
+%% ---------------------------------------------------------------------------
+
+%% cnb:stems-behind-heads: a boolean; another value warns once and reads
+%% as #f (cnb:continued-line-checked, cnb/continued-lines.ly).
+#(define (cnb:stems-behind-heads-setting)
+   (cnb:continued-line-checked
+     'cnb:stems-behind-heads cnb:stems-behind-heads
+     boolean? "#t or #f" #f))
+
+%% Stem.layer: 1000, over the heads, or 997, under the heads and ledgers.
+#(define (cnb:stem-layer grob)
+   (if (cnb:stems-behind-heads-setting) 997 1000))
 
 
 %% ---------------------------------------------------------------------------

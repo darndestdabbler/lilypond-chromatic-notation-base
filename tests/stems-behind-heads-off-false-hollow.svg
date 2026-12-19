@@ -1,0 +1,362 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.2" width="210.00mm" height="297.00mm" viewBox="0.0000 -0.0000 119.5016 169.0094">
+<style type="text/css">
+<![CDATA[
+tspan { white-space: pre; }
+]]>
+</style>
+<g id="staff-symbol" data-type="staff-symbol">
+<g transform="translate(2.8453, 5.3453)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1000" stroke="currentColor" x1="0.0500" y1="0" x2="51.2149" y2="0"/>
+</g>
+<g transform="translate(2.8453, 6.3453)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1000" stroke="currentColor" x1="0.0500" y1="0" x2="51.2149" y2="0"/>
+</g>
+<g transform="translate(2.8453, 8.3453)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1000" stroke="currentColor" x1="0.0500" y1="0" x2="51.2149" y2="0"/>
+</g>
+<g transform="translate(2.8453, 9.3453)">
+<line stroke-linejoin="round" stroke-linecap="round" stroke-width="0.1000" stroke="currentColor" x1="0.0500" y1="0" x2="51.2149" y2="0"/>
+</g>
+</g>
+<g id="bl-4" data-type="barline" data-measure="4">
+<g transform="translate(40.3816, 7.3453)">
+<rect x="0.0000" y="-2.0000" width="0.1900" height="4.0000" ry="0.0000" fill="currentColor"/>
+</g>
+</g>
+<g id="bl-5" data-type="barline" data-measure="5">
+<g transform="translate(53.9202, 7.3453)">
+<rect x="0.0000" y="-2.0000" width="0.1900" height="4.0000" ry="0.0000" fill="currentColor"/>
+</g>
+</g>
+<g id="bl-3" data-type="barline" data-measure="3">
+<g transform="translate(29.9928, 7.3453)">
+<rect x="0.0000" y="-2.0000" width="0.1900" height="4.0000" ry="0.0000" fill="currentColor"/>
+</g>
+</g>
+<g id="bl-2" data-type="barline" data-measure="2">
+<g transform="translate(19.8619, 7.3453)">
+<rect x="0.0000" y="-2.0000" width="0.1900" height="4.0000" ry="0.0000" fill="currentColor"/>
+</g>
+</g>
+<g id="bm-4-0.500-0" data-type="beam" data-measure="4" data-beat="0.500" data-voice="0">
+<g transform="translate(46.4733, 10.5353)">
+<polygon stroke-linejoin="round" stroke-linecap="round" stroke-width="0.0800" fill="currentColor" stroke="currentColor" points="5.5904 -0.5800 5.5904 -0.1800 0.0400 0.2000 0.0400 -0.2000"/>
+</g>
+</g>
+<g id="cl-1" data-type="clef" data-measure="1">
+<g transform="scale(1.0089, 1.3452)">
+<g transform="translate(4.7057, 6.2037)">
+<text font-family="serif" font-weight="bold" font-size="2.2001" text-anchor="start" fill="currentColor">
+<tspan>0</tspan>
+</text>
+</g>
+</g>
+<g transform="scale(1.0089, 2.0178)">
+<g transform="translate(3.6131, 4.3836)">
+<text font-family="serif" font-weight="bold" font-size="2.2001" text-anchor="start" fill="currentColor">
+<tspan>5</tspan>
+</text>
+</g>
+</g>
+</g>
+<g id="ts-1" data-type="time-signature" data-measure="1">
+<g transform="translate(6.8453, 7.3453)">
+<path transform="scale(0.0040, -0.0040)" d="M359 27c-49 0 -75 42 -75 75c0 38 27 77 72 77c4 0 9 0 14 -1c-28 37 -72 59 -120 59c-106 0 -113 -73 -113 -186v-51v-51c0 -113 7 -187 113 -187c80 0 139 70 158 151c2 7 7 10 12 10c6 0 13 -4 13 -12c0 -94 -105 -174 -183 -174c-68 0 -137 21 -184 70
+c-49 51 -66 122 -66 193s17 142 66 193c47 49 116 69 184 69c87 0 160 -63 175 -149c1 -5 1 -10 1 -14c0 -40 -30 -72 -67 -72z" fill="currentColor"/>
+</g>
+</g>
+<g id="nh-4-0.625-73-0" data-type="notehead" data-measure="4" data-beat="0.625" data-midi="73" data-pitch-class="1" data-voice="0" data-duration="3">
+<g transform="scale(1.0000, 1.0000)">
+<g color="rgb(0.0000%, 0.0000%, 0.0000%)">
+<g transform="translate(48.9735, 7.0953)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.3429 -0.3429C-0.0273 -0.6586 0.3822 -0.7610 0.5716 -0.5716C0.7610 -0.3822 0.6586 0.0273 0.3429 0.3429C0.0273 0.6586 -0.3822 0.7610 -0.5716 0.5716C-0.7610 0.3822 -0.6586 -0.0273 -0.3429 -0.3429z"/>
+</g>
+</g>
+<g color="rgb(100.0000%, 100.0000%, 100.0000%)">
+<g transform="translate(48.9735, 7.0953)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.1715 -0.1715C0.1126 -0.4556 0.4197 -0.6091 0.5144 -0.5144C0.6091 -0.4197 0.4556 -0.1126 0.1715 0.1715C-0.1126 0.4556 -0.4197 0.6091 -0.5144 0.5144C-0.6091 0.4197 -0.4556 0.1126 -0.1715 -0.1715z"/>
+</g>
+</g>
+</g>
+</g>
+<g id="nh-1-0.250-73-0" data-type="notehead" data-measure="1" data-beat="0.250" data-midi="73" data-pitch-class="1" data-voice="0" data-duration="2">
+<g transform="scale(1.0000, 1.0000)">
+<g color="rgb(0.0000%, 0.0000%, 0.0000%)">
+<g transform="translate(12.9101, 7.0953)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.3429 -0.3429C-0.0273 -0.6586 0.3822 -0.7610 0.5716 -0.5716C0.7610 -0.3822 0.6586 0.0273 0.3429 0.3429C0.0273 0.6586 -0.3822 0.7610 -0.5716 0.5716C-0.7610 0.3822 -0.6586 -0.0273 -0.3429 -0.3429z"/>
+</g>
+</g>
+<g color="rgb(100.0000%, 100.0000%, 100.0000%)">
+<g transform="translate(12.9101, 7.0953)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.1715 -0.1715C0.1126 -0.4556 0.4197 -0.6091 0.5144 -0.5144C0.6091 -0.4197 0.4556 -0.1126 0.1715 0.1715C-0.1126 0.4556 -0.4197 0.6091 -0.5144 0.5144C-0.6091 0.4197 -0.4556 0.1126 -0.1715 -0.1715z"/>
+</g>
+</g>
+</g>
+</g>
+<g id="nh-4-0.750-74-0" data-type="notehead" data-measure="4" data-beat="0.750" data-midi="74" data-pitch-class="2" data-voice="0" data-duration="3">
+<g transform="scale(1.0000, 1.0000)">
+<g color="rgb(0.0000%, 0.0000%, 0.0000%)">
+<g transform="translate(50.8069, 6.8453)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.3429 -0.3429C-0.0273 -0.6586 0.3822 -0.7610 0.5716 -0.5716C0.7610 -0.3822 0.6586 0.0273 0.3429 0.3429C0.0273 0.6586 -0.3822 0.7610 -0.5716 0.5716C-0.7610 0.3822 -0.6586 -0.0273 -0.3429 -0.3429z"/>
+</g>
+</g>
+</g>
+</g>
+<g id="nh-3-0.000-72-0" data-type="notehead" data-measure="3" data-beat="0.000" data-midi="72" data-pitch-class="0" data-voice="0" data-duration="2">
+<g transform="scale(1.0000, 1.0000)">
+<g color="rgb(0.0000%, 0.0000%, 0.0000%)">
+<g transform="translate(31.3495, 7.3453)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.3429 -0.3429C-0.0273 -0.6586 0.3822 -0.7610 0.5716 -0.5716C0.7610 -0.3822 0.6586 0.0273 0.3429 0.3429C0.0273 0.6586 -0.3822 0.7610 -0.5716 0.5716C-0.7610 0.3822 -0.6586 -0.0273 -0.3429 -0.3429z"/>
+</g>
+</g>
+</g>
+</g>
+<g id="nh-3-0.250-73-0" data-type="notehead" data-measure="3" data-beat="0.250" data-midi="73" data-pitch-class="1" data-voice="0" data-duration="2">
+<g transform="scale(1.0000, 1.0000)">
+<g color="rgb(0.0000%, 0.0000%, 0.0000%)">
+<g transform="translate(33.7143, 7.0953)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.3429 -0.3429C-0.0273 -0.6586 0.3822 -0.7610 0.5716 -0.5716C0.7610 -0.3822 0.6586 0.0273 0.3429 0.3429C0.0273 0.6586 -0.3822 0.7610 -0.5716 0.5716C-0.7610 0.3822 -0.6586 -0.0273 -0.3429 -0.3429z"/>
+</g>
+</g>
+<g color="rgb(100.0000%, 100.0000%, 100.0000%)">
+<g transform="translate(33.7143, 7.0953)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.1715 -0.1715C0.1126 -0.4556 0.4197 -0.6091 0.5144 -0.5144C0.6091 -0.4197 0.4556 -0.1126 0.1715 0.1715C-0.1126 0.4556 -0.4197 0.6091 -0.5144 0.5144C-0.6091 0.4197 -0.4556 0.1126 -0.1715 -0.1715z"/>
+</g>
+</g>
+</g>
+</g>
+<g id="nh-2-0.500-72-0" data-type="notehead" data-measure="2" data-beat="0.500" data-midi="72" data-pitch-class="0" data-voice="0" data-duration="1">
+<g transform="scale(1.0000, 1.0000)">
+<g color="rgb(0.0000%, 0.0000%, 0.0000%)">
+<g transform="translate(26.5613, 7.3453)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.3429 -0.3429C-0.0273 -0.6586 0.3822 -0.7610 0.5716 -0.5716C0.7610 -0.3822 0.6586 0.0273 0.3429 0.3429C0.0273 0.6586 -0.3822 0.7610 -0.5716 0.5716C-0.7610 0.3822 -0.6586 -0.0273 -0.3429 -0.3429z"/>
+</g>
+</g>
+<g color="rgb(0.0000%, 0.0000%, 0.0000%)">
+<g transform="translate(25.6724, 7.3453)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.3429 -0.3429C-0.0273 -0.6586 0.3822 -0.7610 0.5716 -0.5716C0.7610 -0.3822 0.6586 0.0273 0.3429 0.3429C0.0273 0.6586 -0.3822 0.7610 -0.5716 0.5716C-0.7610 0.3822 -0.6586 -0.0273 -0.3429 -0.3429z"/>
+</g>
+</g>
+</g>
+</g>
+<g id="nh-3-0.500-73-0" data-type="notehead" data-measure="3" data-beat="0.500" data-midi="73" data-pitch-class="1" data-voice="0" data-duration="1">
+<g transform="scale(1.0000, 1.0000)">
+<g color="rgb(0.0000%, 0.0000%, 0.0000%)">
+<g transform="translate(36.9680, 7.0953)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.3429 -0.3429C-0.0273 -0.6586 0.3822 -0.7610 0.5716 -0.5716C0.7610 -0.3822 0.6586 0.0273 0.3429 0.3429C0.0273 0.6586 -0.3822 0.7610 -0.5716 0.5716C-0.7610 0.3822 -0.6586 -0.0273 -0.3429 -0.3429z"/>
+</g>
+</g>
+<g color="rgb(100.0000%, 100.0000%, 100.0000%)">
+<g transform="translate(36.9680, 7.0953)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.1715 -0.1715C0.1126 -0.4556 0.4197 -0.6091 0.5144 -0.5144C0.6091 -0.4197 0.4556 -0.1126 0.1715 0.1715C-0.1126 0.4556 -0.4197 0.6091 -0.5144 0.5144C-0.6091 0.4197 -0.4556 0.1126 -0.1715 -0.1715z"/>
+</g>
+</g>
+<g color="rgb(0.0000%, 0.0000%, 0.0000%)">
+<g transform="translate(36.0790, 7.0953)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.3429 -0.3429C-0.0273 -0.6586 0.3822 -0.7610 0.5716 -0.5716C0.7610 -0.3822 0.6586 0.0273 0.3429 0.3429C0.0273 0.6586 -0.3822 0.7610 -0.5716 0.5716C-0.7610 0.3822 -0.6586 -0.0273 -0.3429 -0.3429z"/>
+</g>
+</g>
+<g color="rgb(100.0000%, 100.0000%, 100.0000%)">
+<g transform="translate(36.0790, 7.0953)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.1715 -0.1715C0.1126 -0.4556 0.4197 -0.6091 0.5144 -0.5144C0.6091 -0.4197 0.4556 -0.1126 0.1715 0.1715C-0.1126 0.4556 -0.4197 0.6091 -0.5144 0.5144C-0.6091 0.4197 -0.4556 0.1126 -0.1715 -0.1715z"/>
+</g>
+</g>
+</g>
+</g>
+<g id="nh-2-0.000-73-0" data-type="notehead" data-measure="2" data-beat="0.000" data-midi="73" data-pitch-class="1" data-voice="0" data-duration="1">
+<g transform="scale(1.0000, 1.0000)">
+<g color="rgb(0.0000%, 0.0000%, 0.0000%)">
+<g transform="translate(22.1076, 7.0953)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.3429 -0.3429C-0.0273 -0.6586 0.3822 -0.7610 0.5716 -0.5716C0.7610 -0.3822 0.6586 0.0273 0.3429 0.3429C0.0273 0.6586 -0.3822 0.7610 -0.5716 0.5716C-0.7610 0.3822 -0.6586 -0.0273 -0.3429 -0.3429z"/>
+</g>
+</g>
+<g color="rgb(100.0000%, 100.0000%, 100.0000%)">
+<g transform="translate(22.1076, 7.0953)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.1715 -0.1715C0.1126 -0.4556 0.4197 -0.6091 0.5144 -0.5144C0.6091 -0.4197 0.4556 -0.1126 0.1715 0.1715C-0.1126 0.4556 -0.4197 0.6091 -0.5144 0.5144C-0.6091 0.4197 -0.4556 0.1126 -0.1715 -0.1715z"/>
+</g>
+</g>
+<g color="rgb(0.0000%, 0.0000%, 0.0000%)">
+<g transform="translate(21.2186, 7.0953)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.3429 -0.3429C-0.0273 -0.6586 0.3822 -0.7610 0.5716 -0.5716C0.7610 -0.3822 0.6586 0.0273 0.3429 0.3429C0.0273 0.6586 -0.3822 0.7610 -0.5716 0.5716C-0.7610 0.3822 -0.6586 -0.0273 -0.3429 -0.3429z"/>
+</g>
+</g>
+<g color="rgb(100.0000%, 100.0000%, 100.0000%)">
+<g transform="translate(21.2186, 7.0953)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.1715 -0.1715C0.1126 -0.4556 0.4197 -0.6091 0.5144 -0.5144C0.6091 -0.4197 0.4556 -0.1126 0.1715 0.1715C-0.1126 0.4556 -0.4197 0.6091 -0.5144 0.5144C-0.6091 0.4197 -0.4556 0.1126 -0.1715 -0.1715z"/>
+</g>
+</g>
+</g>
+</g>
+<g id="nh-4-0.875-75-0" data-type="notehead" data-measure="4" data-beat="0.875" data-midi="75" data-pitch-class="3" data-voice="0" data-duration="3">
+<g transform="scale(1.0000, 1.0000)">
+<g color="rgb(0.0000%, 0.0000%, 0.0000%)">
+<g transform="translate(52.6404, 6.5953)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.3429 -0.3429C-0.0273 -0.6586 0.3822 -0.7610 0.5716 -0.5716C0.7610 -0.3822 0.6586 0.0273 0.3429 0.3429C0.0273 0.6586 -0.3822 0.7610 -0.5716 0.5716C-0.7610 0.3822 -0.6586 -0.0273 -0.3429 -0.3429z"/>
+</g>
+</g>
+<g color="rgb(100.0000%, 100.0000%, 100.0000%)">
+<g transform="translate(52.6404, 6.5953)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.1715 -0.1715C0.1126 -0.4556 0.4197 -0.6091 0.5144 -0.5144C0.6091 -0.4197 0.4556 -0.1126 0.1715 0.1715C-0.1126 0.4556 -0.4197 0.6091 -0.5144 0.5144C-0.6091 0.4197 -0.4556 0.1126 -0.1715 -0.1715z"/>
+</g>
+</g>
+</g>
+</g>
+<g id="nh-1-0.500-72-0" data-type="notehead" data-measure="1" data-beat="0.500" data-midi="72" data-pitch-class="0" data-voice="0" data-duration="1">
+<g transform="scale(1.0000, 1.0000)">
+<g color="rgb(0.0000%, 0.0000%, 0.0000%)">
+<g transform="translate(16.1638, 7.3453)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.3429 -0.3429C-0.0273 -0.6586 0.3822 -0.7610 0.5716 -0.5716C0.7610 -0.3822 0.6586 0.0273 0.3429 0.3429C0.0273 0.6586 -0.3822 0.7610 -0.5716 0.5716C-0.7610 0.3822 -0.6586 -0.0273 -0.3429 -0.3429z"/>
+</g>
+</g>
+<g color="rgb(0.0000%, 0.0000%, 0.0000%)">
+<g transform="translate(15.2748, 7.3453)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.3429 -0.3429C-0.0273 -0.6586 0.3822 -0.7610 0.5716 -0.5716C0.7610 -0.3822 0.6586 0.0273 0.3429 0.3429C0.0273 0.6586 -0.3822 0.7610 -0.5716 0.5716C-0.7610 0.3822 -0.6586 -0.0273 -0.3429 -0.3429z"/>
+</g>
+</g>
+</g>
+</g>
+<g id="nh-1-0.000-72-0" data-type="notehead" data-measure="1" data-beat="0.000" data-midi="72" data-pitch-class="0" data-voice="0" data-duration="2">
+<g transform="scale(1.0000, 1.0000)">
+<g color="rgb(0.0000%, 0.0000%, 0.0000%)">
+<g transform="translate(10.5453, 7.3453)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.3429 -0.3429C-0.0273 -0.6586 0.3822 -0.7610 0.5716 -0.5716C0.7610 -0.3822 0.6586 0.0273 0.3429 0.3429C0.0273 0.6586 -0.3822 0.7610 -0.5716 0.5716C-0.7610 0.3822 -0.6586 -0.0273 -0.3429 -0.3429z"/>
+</g>
+</g>
+</g>
+</g>
+<g id="nh-4-0.000-72-0" data-type="notehead" data-measure="4" data-beat="0.000" data-midi="72" data-pitch-class="0" data-voice="0" data-duration="2">
+<g transform="scale(1.0000, 1.0000)">
+<g color="rgb(0.0000%, 0.0000%, 0.0000%)">
+<g transform="translate(41.7383, 7.3453)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.3429 -0.3429C-0.0273 -0.6586 0.3822 -0.7610 0.5716 -0.5716C0.7610 -0.3822 0.6586 0.0273 0.3429 0.3429C0.0273 0.6586 -0.3822 0.7610 -0.5716 0.5716C-0.7610 0.3822 -0.6586 -0.0273 -0.3429 -0.3429z"/>
+</g>
+</g>
+</g>
+</g>
+<g id="nh-4-0.000-76-0" data-type="notehead" data-measure="4" data-beat="0.000" data-midi="76" data-pitch-class="4" data-voice="0" data-duration="2">
+<g transform="scale(1.0000, 1.0000)">
+<g color="rgb(0.0000%, 0.0000%, 0.0000%)">
+<g transform="translate(42.3401, 6.3453)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.3429 -0.3429C-0.0273 -0.6586 0.3822 -0.7610 0.5716 -0.5716C0.7610 -0.3822 0.6586 0.0273 0.3429 0.3429C0.0273 0.6586 -0.3822 0.7610 -0.5716 0.5716C-0.7610 0.3822 -0.6586 -0.0273 -0.3429 -0.3429z"/>
+</g>
+</g>
+</g>
+</g>
+<g id="nh-4-0.500-72-0" data-type="notehead" data-measure="4" data-beat="0.500" data-midi="72" data-pitch-class="0" data-voice="0" data-duration="3">
+<g transform="scale(1.0000, 1.0000)">
+<g color="rgb(0.0000%, 0.0000%, 0.0000%)">
+<g transform="translate(47.1400, 7.3453)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.3429 -0.3429C-0.0273 -0.6586 0.3822 -0.7610 0.5716 -0.5716C0.7610 -0.3822 0.6586 0.0273 0.3429 0.3429C0.0273 0.6586 -0.3822 0.7610 -0.5716 0.5716C-0.7610 0.3822 -0.6586 -0.0273 -0.3429 -0.3429z"/>
+</g>
+</g>
+</g>
+</g>
+<g id="nh-4-0.250-73-0" data-type="notehead" data-measure="4" data-beat="0.250" data-midi="73" data-pitch-class="1" data-voice="0" data-duration="2">
+<g transform="scale(1.0000, 1.0000)">
+<g color="rgb(0.0000%, 0.0000%, 0.0000%)">
+<g transform="translate(44.1735, 7.0953)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.3429 -0.3429C-0.0273 -0.6586 0.3822 -0.7610 0.5716 -0.5716C0.7610 -0.3822 0.6586 0.0273 0.3429 0.3429C0.0273 0.6586 -0.3822 0.7610 -0.5716 0.5716C-0.7610 0.3822 -0.6586 -0.0273 -0.3429 -0.3429z"/>
+</g>
+</g>
+<g color="rgb(100.0000%, 100.0000%, 100.0000%)">
+<g transform="translate(44.1735, 7.0953)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.1715 -0.1715C0.1126 -0.4556 0.4197 -0.6091 0.5144 -0.5144C0.6091 -0.4197 0.4556 -0.1126 0.1715 0.1715C-0.1126 0.4556 -0.4197 0.6091 -0.5144 0.5144C-0.6091 0.4197 -0.4556 0.1126 -0.1715 -0.1715z"/>
+</g>
+</g>
+</g>
+</g>
+<g id="nh-4-0.250-77-0" data-type="notehead" data-measure="4" data-beat="0.250" data-midi="77" data-pitch-class="5" data-voice="0" data-duration="2">
+<g transform="scale(1.0000, 1.0000)">
+<g color="rgb(0.0000%, 0.0000%, 0.0000%)">
+<g transform="translate(44.7752, 6.0953)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.3429 -0.3429C-0.0273 -0.6586 0.3822 -0.7610 0.5716 -0.5716C0.7610 -0.3822 0.6586 0.0273 0.3429 0.3429C0.0273 0.6586 -0.3822 0.7610 -0.5716 0.5716C-0.7610 0.3822 -0.6586 -0.0273 -0.3429 -0.3429z"/>
+</g>
+</g>
+<g color="rgb(100.0000%, 100.0000%, 100.0000%)">
+<g transform="translate(44.7752, 6.0953)">
+<path stroke-width="0.0001" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="currentColor" d="M-0.1715 -0.1715C0.1126 -0.4556 0.4197 -0.6091 0.5144 -0.5144C0.6091 -0.4197 0.4556 -0.1126 0.1715 0.1715C-0.1126 0.4556 -0.4197 0.6091 -0.5144 0.5144C-0.6091 0.4197 -0.4556 0.1126 -0.1715 -0.1715z"/>
+</g>
+</g>
+</g>
+</g>
+<g id="st-4-0.875-0" data-type="stem" data-measure="4" data-beat="0.875" data-voice="0">
+<g transform="translate(52.0386, 7.3453)">
+<rect x="-0.0650" y="-0.6167" width="0.1300" height="3.4310" ry="0.0400" fill="currentColor"/>
+</g>
+</g>
+<g id="st-1-0.000-0" data-type="stem" data-measure="1" data-beat="0.000" data-voice="0">
+<g transform="translate(11.1470, 7.3453)">
+<rect x="-0.0650" y="-3.3333" width="0.1300" height="3.2000" ry="0.0400" fill="currentColor"/>
+</g>
+</g>
+<g id="st-2-0.000-0" data-type="stem" data-measure="2" data-beat="0.000" data-voice="0">
+<g transform="translate(22.7093, 7.3453)">
+<rect x="-0.0650" y="-3.5000" width="0.1300" height="3.1167" ry="0.0400" fill="currentColor"/>
+</g>
+</g>
+<g id="st-3-0.000-0" data-type="stem" data-measure="3" data-beat="0.000" data-voice="0">
+<g transform="translate(30.7478, 7.3453)">
+<rect x="-0.0650" y="0.1333" width="0.1300" height="3.2000" ry="0.0400" fill="currentColor"/>
+</g>
+</g>
+<g id="st-3-0.250-0" data-type="stem" data-measure="3" data-beat="0.250" data-voice="0">
+<g transform="translate(33.1125, 7.3453)">
+<rect x="-0.0650" y="-0.1167" width="0.1300" height="3.3667" ry="0.0400" fill="currentColor"/>
+</g>
+</g>
+<g id="st-2-0.500-0" data-type="stem" data-measure="2" data-beat="0.500" data-voice="0">
+<g transform="translate(25.0706, 7.3453)">
+<rect x="-0.0650" y="0.1333" width="0.1300" height="3.2000" ry="0.0400" fill="currentColor"/>
+</g>
+</g>
+<g id="st-3-0.500-0" data-type="stem" data-measure="3" data-beat="0.500" data-voice="0">
+<g transform="translate(35.4773, 7.3453)">
+<rect x="-0.0650" y="-0.1167" width="0.1300" height="3.3667" ry="0.0400" fill="currentColor"/>
+</g>
+</g>
+<g id="st-4-0.000-0" data-type="stem" data-measure="4" data-beat="0.000" data-voice="0">
+<g transform="translate(41.7383, 7.3453)">
+<rect x="-0.0650" y="-0.8667" width="0.1300" height="4.2000" ry="0.0400" fill="currentColor"/>
+</g>
+</g>
+<g id="st-4-0.750-0" data-type="stem" data-measure="4" data-beat="0.750" data-voice="0">
+<g transform="translate(50.2052, 7.3453)">
+<rect x="-0.0650" y="-0.3667" width="0.1300" height="3.3048" ry="0.0400" fill="currentColor"/>
+</g>
+</g>
+<g id="st-4-0.250-0" data-type="stem" data-measure="4" data-beat="0.250" data-voice="0">
+<g transform="translate(44.1735, 7.3453)">
+<rect x="-0.0650" y="-1.1167" width="0.1300" height="4.3667" ry="0.0400" fill="currentColor"/>
+</g>
+</g>
+<g id="st-4-0.500-0" data-type="stem" data-measure="4" data-beat="0.500" data-voice="0">
+<g transform="translate(46.5383, 7.3453)">
+<rect x="-0.0650" y="0.1333" width="0.1300" height="3.0523" ry="0.0400" fill="currentColor"/>
+</g>
+</g>
+<g id="st-1-0.500-0" data-type="stem" data-measure="1" data-beat="0.500" data-voice="0">
+<g transform="translate(16.7655, 7.3453)">
+<rect x="-0.0650" y="-3.3333" width="0.1300" height="3.2000" ry="0.0400" fill="currentColor"/>
+</g>
+</g>
+<g id="st-4-0.625-0" data-type="stem" data-measure="4" data-beat="0.625" data-voice="0">
+<g transform="translate(48.3717, 7.3453)">
+<rect x="-0.0650" y="-0.1167" width="0.1300" height="3.1785" ry="0.0400" fill="currentColor"/>
+</g>
+</g>
+<g id="st-1-0.250-0" data-type="stem" data-measure="1" data-beat="0.250" data-voice="0">
+<g transform="translate(13.5118, 7.3453)">
+<rect x="-0.0650" y="-3.5000" width="0.1300" height="3.1167" ry="0.0400" fill="currentColor"/>
+</g>
+</g>
+<g transform="translate(34.5701, 165.1202)">
+<a xlink:href="https://lilypond.org/">
+<rect x="0.0000" y="-0.4748" width="50.3614" height="2.0024" fill="none" stroke="none" stroke-width="0.0"/>
+</a>
+</g>
+<g transform="translate(34.5701, 165.1202)">
+<text font-family="serif" font-size="2.2001" text-anchor="start" fill="currentColor">
+<tspan>Music engraving by LilyPond 2.24.2—www.lilypond.org</tspan>
+</text>
+</g>
+</svg>
