@@ -159,7 +159,9 @@
 %%                      interpolate between integer semitones — the
 %%                      hook itself is only ever called with integers).
 %% Semitone-unit LENGTH settings (cnb:clef-size-semitones,
-%% cnb:clef-gutter-semitones, cnb:keysig-bar-extent-semis) are
+%% cnb:clef-gutter-semitones, cnb:keysig-bar-extent-semis,
+%% cnb:time-signature-size-semitones,
+%% cnb:time-signature-centre-semitones) are
 %% intervals, not pitches — they stay on the linear
 %% cnb:semitones-per-staff-space division regardless of the hook.
 #(define cnb:get-pitch-staff-position #f)
@@ -264,6 +266,41 @@
 %%
 %% Ignored unless cnb:clef-style is 'text.
 #(define cnb:clef-anchor-semitones #f)
+
+
+%% ---------------------------------------------------------------------------
+%%  TIME SIGNATURE DISPLAY SETTINGS
+%%  The size and the height of LilyPond's own time signature
+%%  (cnb/time-signature.ly). Both default to LilyPond's own.
+%% ---------------------------------------------------------------------------
+
+%% Height of the whole time signature, both digits, in SEMITONES, as
+%% cnb:clef-size-semitones is.
+%%
+%%   #f       — legacy default: LilyPond's own size (a two-digit
+%%              signature spans the staff from its lowest line to its
+%%              highest, 4 staff-spaces).
+%%   number N — the signature is scaled so that a two-digit signature
+%%              spans N semitones, N / cnb:semitones-per-staff-space
+%%              staff-spaces. A single-digit signature and a common-time
+%%              or cut-time sign take the same scale.
+%%
+%% Follows cnb:default-magnify and \magnifyStaff. Any value that is not
+%% #f or a positive number warns and reads as #f.
+#(define cnb:time-signature-size-semitones #f)
+
+%% Height of the time signature's centre above the staff's middle (staff
+%% position 0), in SEMITONES; negative is below it.
+%%
+%%   #f       — legacy default: LilyPond's own placement (centred on the
+%%              staff's middle).
+%%   number N — the signature is moved so that its centre stands
+%%              N / cnb:semitones-per-staff-space staff-spaces above the
+%%              staff's middle; 0 centres it there.
+%%
+%% Follows cnb:default-magnify and \magnifyStaff. Any value that is not
+%% #f or a number warns and reads as #f.
+#(define cnb:time-signature-centre-semitones #f)
 
 
 %% ---------------------------------------------------------------------------

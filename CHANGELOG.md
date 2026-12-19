@@ -23,6 +23,28 @@
 - With the setting unset nothing changes: no golden or harvest changed.
   `docs/session-sets/050-stems-behind-heads/configurator-handoff.md` is
   the Configurator's record.
+- New settings `cnb:time-signature-size-semitones` and
+  `cnb:time-signature-centre-semitones`, `#f` by default, in semitones as
+  the clef's are. A size scales LilyPond's own time signature so that a
+  two-digit one spans that many semitones, a single-digit signature or a
+  C or cut-C sign taking its two-digit signature's scale, and the space
+  it takes in the line follows; a centre moves the signature so that its
+  centre stands that many semitones above the staff's middle (negative
+  below). Each works alone, and both follow `cnb:default-magnify` and
+  `\magnifyStaff`, on every staff and at a change in mid-line. They are
+  read when the score is engraved (`TimeSignature.stencil`,
+  `cnb:time-signature-stencil` in the new module `cnb/time-signature.ly`).
+  A size that is not `#f` or a positive number, or a centre that is not
+  `#f` or a number, warns once, naming the variable and the value, and
+  reads as `#f`. New specs: `tests/time-signature-size-placement` and
+  its `-size-only`, `-centre-only`, `-unset`, `-kite-4-369`,
+  `-magnify-1`, `-magnify-5-2` and `-magnify-staff` renders of one music
+  file (`tests/time-signature-size-placement-music.ily`): each
+  signature's height and centre within 0.001 staff spaces of the
+  settings, and the first note nearer after a smaller signature. With
+  both unset nothing changes: no golden or harvest changed.
+  `docs/session-sets/051-time-signature/configurator-handoff.md` is the
+  Configurator's record.
 
 ## 1.11.0
 

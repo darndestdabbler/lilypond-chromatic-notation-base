@@ -36,6 +36,7 @@
 \include "cnb/stems.ly"
 \include "cnb/ledgers.ly"
 \include "cnb/continued-lines.ly"
+\include "cnb/time-signature.ly"
 \include "cnb/off-key.ly"
 \include "cnb/clefs.ly"
 \include "cnb/staff.ly"
@@ -2981,6 +2982,94 @@
      (lambda () (cnb:stem-layer #f))) 1000)
 #(cnb:assert-equal "the variable is restored"
    cnb:stems-behind-heads #f)
+
+
+%% =========================================================================
+%%  time-signature.ly — the time signature's size and centre
+%% =========================================================================
+
+#(cnb:test-group "time-signature.ly — size and centre settings")
+
+#(cnb:assert-true "cnb:time-signature-size-semitones is defined"
+   (defined? 'cnb:time-signature-size-semitones))
+#(cnb:assert-true "cnb:time-signature-centre-semitones is defined"
+   (defined? 'cnb:time-signature-centre-semitones))
+#(cnb:assert-equal "cnb:time-signature-size-semitones defaults to #f"
+   cnb:time-signature-size-semitones #f)
+#(cnb:assert-equal "cnb:time-signature-centre-semitones defaults to #f"
+   cnb:time-signature-centre-semitones #f)
+#(cnb:assert-equal "the size reader at the default"
+   (cnb:time-signature-size-setting) #f)
+#(cnb:assert-equal "the centre reader at the default"
+   (cnb:time-signature-centre-setting) #f)
+
+#(cnb:assert-equal "a size of 6 reads as 6"
+   (cnb:with-continued-setting cnb:time-signature-size-semitones 6
+     cnb:time-signature-size-setting) 6)
+#(cnb:assert-equal "a size of 7.5 reads as 7.5"
+   (cnb:with-continued-setting cnb:time-signature-size-semitones 7.5
+     cnb:time-signature-size-setting) 7.5)
+#(cnb:assert-equal "a size of 0 reads as #f"
+   (cnb:with-continued-setting cnb:time-signature-size-semitones 0
+     cnb:time-signature-size-setting) #f)
+#(cnb:assert-equal "a size of -2 reads as #f"
+   (cnb:with-continued-setting cnb:time-signature-size-semitones -2
+     cnb:time-signature-size-setting) #f)
+#(cnb:assert-equal "a size of 'big reads as #f"
+   (cnb:with-continued-setting cnb:time-signature-size-semitones 'big
+     cnb:time-signature-size-setting) #f)
+#(cnb:assert-true "an invalid size is remembered as warned"
+   (and (member '(cnb:time-signature-size-semitones . 0)
+                cnb:continued-lines-warned)
+        (member '(cnb:time-signature-size-semitones . -2)
+                cnb:continued-lines-warned)
+        (member '(cnb:time-signature-size-semitones . big)
+                cnb:continued-lines-warned)))
+
+#(cnb:assert-equal "a centre of -3 reads as -3"
+   (cnb:with-continued-setting cnb:time-signature-centre-semitones -3
+     cnb:time-signature-centre-setting) -3)
+#(cnb:assert-equal "a centre of 0 reads as 0"
+   (cnb:with-continued-setting cnb:time-signature-centre-semitones 0
+     cnb:time-signature-centre-setting) 0)
+#(cnb:assert-equal "a centre of 2.5 reads as 2.5"
+   (cnb:with-continued-setting cnb:time-signature-centre-semitones 2.5
+     cnb:time-signature-centre-setting) 2.5)
+#(cnb:assert-equal "a centre of \"low\" reads as #f"
+   (cnb:with-continued-setting cnb:time-signature-centre-semitones "low"
+     cnb:time-signature-centre-setting) #f)
+#(cnb:assert-true "an invalid centre is remembered as warned"
+   (member '(cnb:time-signature-centre-semitones . "low")
+           cnb:continued-lines-warned))
+
+%% The targets, on the default staff (2 semitones per staff-space) at a
+%% staff-space of 7/4 (cnb:default-magnify), and on a staff of 3.
+#(cnb:assert-equal "no target height when the size is unset"
+   (cnb:time-signature-target-height 7/4) #f)
+#(cnb:assert-equal "no target centre when the centre is unset"
+   (cnb:time-signature-target-centre 7/4) #f)
+#(cnb:assert-equal "a size of 6 at staff-space 7/4 is 21/4 high"
+   (cnb:with-continued-setting cnb:time-signature-size-semitones 6
+     (lambda () (cnb:time-signature-target-height 7/4))) 21/4)
+#(cnb:assert-equal "a centre of -2 at staff-space 7/4 is at -7/4"
+   (cnb:with-continued-setting cnb:time-signature-centre-semitones -2
+     (lambda () (cnb:time-signature-target-centre 7/4))) -7/4)
+#(cnb:assert-equal "a size of 6 on 3 semitones a space, staff-space 1, is 2 high"
+   (let ((saved cnb:semitones-per-staff-space))
+     (set! cnb:semitones-per-staff-space 3)
+     (let ((r (cnb:with-continued-setting cnb:time-signature-size-semitones 6
+                (lambda () (cnb:time-signature-target-height 1)))))
+       (set! cnb:semitones-per-staff-space saved)
+       r))
+   2)
+#(cnb:assert-equal "an invalid size has no target height"
+   (cnb:with-continued-setting cnb:time-signature-size-semitones 0
+     (lambda () (cnb:time-signature-target-height 7/4))) #f)
+#(cnb:assert-equal "the variables are restored"
+   (list cnb:time-signature-size-semitones
+         cnb:time-signature-centre-semitones
+         cnb:semitones-per-staff-space)
+   '(#f #f 2))
 
 
 %% =========================================================================

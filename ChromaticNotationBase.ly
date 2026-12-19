@@ -62,6 +62,7 @@
 %%   cnb/stems.ly           — Stem attachment points
 %%   cnb/clefs.ly           — Dozenal clef number system and engraver
 %%   cnb/ledgers.ly         — Proximity-based ledger line visibility
+%%   cnb/time-signature.ly  — The time signature's size and placement
 %%   cnb/staff.ly           — Staff lines, ledger lines, and their engravers
 %%   cnb/keysig.ly          — Notehead-based key signatures and engraver
 %%   cnb/dots.ly            — Augmentation dot avoidance for ledger lines
@@ -92,6 +93,7 @@
 \include "cnb/clefs.ly"
 \include "cnb/ledgers.ly"
 \include "cnb/continued-lines.ly"
+\include "cnb/time-signature.ly"
 \include "cnb/staff.ly"
 \include "cnb/keysig.ly"
 \include "cnb/dots.ly"

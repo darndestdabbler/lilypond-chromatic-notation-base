@@ -70,6 +70,14 @@
     \consists \cnb-off-key-engraver
 
 
+    %% --- TIME SIGNATURE ---
+    %% LilyPond's own, scaled and moved by cnb:time-signature-size-semitones
+    %% and cnb:time-signature-centre-semitones when set, untouched when
+    %% both are #f (cnb/time-signature.ly). Read when the score is
+    %% engraved, so a file that sets them after the engine is honoured.
+    \override TimeSignature.stencil = #cnb:time-signature-stencil
+
+
     %% --- NOTEHEAD PROPERTIES ---
 
     %% Use our custom stem attachment function instead of the default.
