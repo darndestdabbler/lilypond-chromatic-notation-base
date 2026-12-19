@@ -63,7 +63,7 @@ The numbered sessions are declared from `session-plan.md`; each one's task is wh
 | 49 | Release 1.11.0 (release: 1.11.0) | yes | 2026-12-12 |
 | 50 | Stems behind the noteheads | no | 2026-12-19 |
 | 51 | The time signature's size and placement | no | 2026-12-19 |
-| 52 | Release 1.12.0 (release: 1.12.0) | — | not declared |
+| 52 | Release 1.12.0 (release: 1.12.0) | yes | 2026-12-19 |
 
 ### Session 1 — Author or import the solution plan
 
@@ -397,3 +397,9 @@ Add the setting cnb:stems-behind-heads (cnb/config.ly), #f by default, documente
 **Releasable: no.**
 
 Add two settings to cnb/config.ly, in semitones like the clef's: cnb:time-signature-size-semitones, the height of the whole time signature (both digits), and cnb:time-signature-centre-semitones, the height of the signature's centre above the staff's middle (negative below it). Both are #f by default, which keeps LilyPond's own size and placement. A value that is not a number or #f, or a size that is not positive, warns once, naming the variable and the value, and reads as #f. The check is the same warn-once check that cnb:stems-behind-heads uses. A new module, cnb/time-signature.ly, gives TimeSignature.stencil a callback (set in cnb/layout.ly and read when the score is engraved). With both settings #f the callback returns LilyPond's own stencil unchanged, so every existing golden and harvest stays byte-identical on 2.24 and 2.26. With a size set, the callback scales the stencil so that a two-digit signature spans that many semitones. A single-digit signature or a common-time or cut-time sign takes the same scale, the one measured on a two-digit signature at the grob's font size. With a centre set, the callback moves the stencil vertically so that its centre stands at that height. Each setting works alone. Both are measured in the staff's own staff space, so they follow cnb:default-magnify and \magnifyStaff and hold on every staff and at a time change in mid-line. The scaled stencil's width sets the space the signature takes in the line. Unit specs in test-unit.ly cover each setting's default, validation and fallback, and the callback's scale and offset. A family of integration renders covers the same ground: tests/time-signature-size-placement.ly and its variants, sharing one music include, on the 4-8 and the 3-6-9 staves, at magnify 1, 7/4 and 5/2 and under \magnifyStaff. They measure 2/4, 3/4, 6/8 and 12/8 (ids ts-{measure}) and check the signature's height and centre against the settings within 0.001 staff spaces, on LilyPond 2.24 and 2.26. They also check that the first note stands nearer with a smaller signature. A README row for each setting, a line in CHANGELOG.md's 1.12.0 section and a Configurator handoff finish the session.
+
+### Session 52 — Release 1.12.0 (release: 1.12.0)
+
+**Releasable: yes.**
+
+Release 1.12.0: the framework packs and publishes what is on the trunk.
