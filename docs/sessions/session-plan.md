@@ -1470,9 +1470,9 @@ False hollows are a setting already (`cnb:false-hollow`). The stem's layer
 is not: `cnb/layout.ly` sets `Stem.layer` to 1000, above the heads at 999,
 so that a stem anchored at a head's centre is seen (session 17), and the
 consultation's trial overrode it to 997 in the score. This session makes
-it a setting. The Configurator's sessions 99 and 100 export it and make
-Oval-4-48 its fifth reference notation; they wait on this session's
-release: on engine 1.11.0 the variable is unbound and LilyPond stops.
+it a setting. The Configurator's sessions 99 and 101 export it and make
+Oval-4-48 its fifth reference notation; they wait on the release
+(session 52): on engine 1.11.0 the variable is unbound and LilyPond stops.
 Release version proposed: **1.12.0**, a minor version, since a setting is
 added and nothing that leaves it unset changes.
 
@@ -1507,7 +1507,7 @@ added and nothing that leaves it unset changes.
    1.12.0 section, and `version.json` to `1.12.0`. Write
    `docs/session-sets/050-stems-behind-heads/configurator-handoff.md`, in
    the form of the earlier handoffs: the variable, its values, what was
-   checked on 2.24.2 and 2.26.0, and session 51 as the release.
+   checked on 2.24.2 and 2.26.0, and session 52 as the release.
 
 **Non-goals.** No Oval-4-48 example score or notation file here: the
 examples take their notation files from the Configurator's exports, and
@@ -1521,6 +1521,67 @@ signature's marks.
 and `engine-integration-2.26`, whole; `engine-examples` and
 `engine-examples-2.26`, the examples byte for byte as before.
 
-### Session 51: Release 1.12.0 (release: 1.12.0)
+### Session 51: The time signature's size and placement
+
+**Why.** The same consultation (the operator, 2026-12-19): on Oval-4-48
+the time signature is LilyPond's own, its two digits filling the staff
+from the lowest line to the highest and centred on the middle, heavy
+beside the 4-semitone heads. Clairnote sets it otherwise
+(`clairnote.ly`, `cn-time-signature-grob-callback`): the digits keep
+their size on a staff compressed to three quarters, so they stand about
+two thirds of the staff high, and a `Y-offset` moves them down, into the
+lower octave. The engine sets neither: nothing in `cnb/` overrides
+`TimeSignature`. The consultation's trial set
+`TimeSignature.font-size` to −3.5 and `Y-offset` to −0.7 in the score and
+the operator asked for the size and the placement as settings, as the
+clef has them (`cnb:clef-size-semitones`). The Configurator's session 100
+edits, previews and exports them. Part of **1.12.0**.
+
+1. Register.
+2. **The settings** (`cnb/config.ly`), in semitones as the clef's are:
+   `cnb:time-signature-size-semitones`, the height of the whole
+   signature, both digits, `#f` by default (LilyPond's own size); and
+   `cnb:time-signature-centre-semitones`, the height of the signature's
+   centre above the staff's middle, negative below it, `#f` by default
+   (LilyPond's own placement). A value that is not a number or `#f`, or a
+   size that is not positive, warns naming the variable and falls back to
+   the default.
+3. **What the engine draws.** With a size set, the time signature is
+   scaled so that its two digits together span that many semitones, and
+   with a centre set, it is moved so that its centre stands at that
+   height; each alone works. Both follow `cnb:default-magnify` and
+   `\magnifyStaff`, as the clef's size does, and hold on every staff of a
+   score and at a time change in mid-line. A single-digit signature and a
+   common-time or cut-time sign are scaled and placed by the same rule,
+   the size being the height the two-digit signature would take. The
+   space the signature takes in the line follows its drawn width, so a
+   smaller one sets the first note nearer.
+4. **Nothing else changes.** With both unset every score engraves byte
+   for byte as engine 1.11.0 does: every existing golden and harvest stays
+   byte-identical on 2.24 and 2.26.
+5. **Specs.** Unit specs (`test-unit.ly`) for each setting's default,
+   validation and fallback. An integration spec,
+   `tests/time-signature-size-placement.ly`, on LilyPond 2.24 and 2.26:
+   2/4, 3/4, 6/8 and 12/8 measured (the test ids already name a time
+   signature `ts-{measure}`), the signature's height and centre within
+   0.001 staff spaces of the settings, for a size alone, a centre alone
+   and both; on the 4-8 and the 3-6-9 staves; at `cnb:default-magnify` 1,
+   7/4 and 5/2 and under `\magnifyStaff`; a time change in mid-line; and
+   the first note's distance smaller with a smaller signature.
+6. A README row for each setting, a line in `CHANGELOG.md`'s 1.12.0
+   section, and the handoff
+   (`docs/session-sets/051-time-signature/configurator-handoff.md`): the
+   variables, what a size and a centre of 0 mean, what was measured on
+   2.24.2 and 2.26.0, and session 52 as the release.
+
+**Non-goals.** No new digits or signs: LilyPond's own glyphs, scaled. No
+horizontal placement or padding settings. No change to the clef or the
+key signature. No example score.
+
+**Tests.** Suites `engine-unit`, `engine-unit-2.26`, `engine-integration`
+and `engine-integration-2.26`, whole; `engine-examples` and
+`engine-examples-2.26`, the examples byte for byte as before.
+
+### Session 52: Release 1.12.0 (release: 1.12.0)
 
 The framework packs and publishes what is on the trunk.
