@@ -1459,3 +1459,68 @@ to the key signature's marks, stems, the ledgers' own thickness and length,
 or the examples.
 
 ### Session 49: Release 1.11.0 (release: 1.11.0)
+
+### Session 50: Stems behind the noteheads
+
+**Why.** The operator's consultation of 2026-12-19 (in the Trainer)
+engraved Joy to the World in a new notation, Oval-4-48: 4-semitone ovals
+in three colours on the 4-8 staff, the hollows white-filled. It read best
+with each stem drawn behind its notehead, and the operator asked for both.
+False hollows are a setting already (`cnb:false-hollow`). The stem's layer
+is not: `cnb/layout.ly` sets `Stem.layer` to 1000, above the heads at 999,
+so that a stem anchored at a head's centre is seen (session 17), and the
+consultation's trial overrode it to 997 in the score. This session makes
+it a setting. The Configurator's sessions 99 and 100 export it and make
+Oval-4-48 its fifth reference notation; they wait on this session's
+release: on engine 1.11.0 the variable is unbound and LilyPond stops.
+Release version proposed: **1.12.0**, a minor version, since a setting is
+added and nothing that leaves it unset changes.
+
+1. Register.
+2. **The setting** (`cnb/config.ly`): `cnb:stems-behind-heads`, `#f` by
+   default, documented beside `cnb:false-hollow`. A value that is not a
+   boolean warns naming the variable and falls back to the default, as the
+   engine's other settings do.
+3. **What the engine draws** (`cnb/layout.ly`). With the setting `#t`, a
+   note's stem is drawn under its notehead and under a false hollow's
+   white overlay, on a layer below the heads' and the ledgers' (the trial
+   used 997) and above the staff lines. With `#f` it is drawn at 1000 as
+   today. The setting is read when the score is engraved, so a file that
+   sets it after including the engine is honoured. A repeated minim's stem
+   on one of its heads (`cnb:multinote-stem-on-head`), a chord's stem and
+   a beamed note's stem follow the same rule. Flags, beams, the key
+   signature's marks, the stem's attachment, length and thickness do not
+   change. A stem anchored at a head's centre is then hidden by its head;
+   the README says so, and that the setting is meant for stems anchored at
+   a head's edge.
+4. **Nothing else changes.** With the setting unset every score engraves
+   byte for byte as engine 1.11.0 does: every existing golden and harvest
+   stays byte-identical on 2.24 and 2.26.
+5. **Specs.** Unit specs (`test-unit.ly`) for the default, the validation
+   and the fallback. An integration spec, `tests/stems-behind-heads.ly`,
+   on LilyPond 2.24 and 2.26: solid and hollow heads, in true-hollow and
+   false-hollow mode, stems up and down, a chord, a beamed run and a
+   repeated minim, the stem found before its head in the engraved output's
+   drawing order with the setting on and after it with the setting off;
+   and no stem's position, length or thickness differing between the two.
+6. A README row for the setting in the settings table, a `CHANGELOG.md`
+   1.12.0 section, and `version.json` to `1.12.0`. Write
+   `docs/session-sets/050-stems-behind-heads/configurator-handoff.md`, in
+   the form of the earlier handoffs: the variable, its values, what was
+   checked on 2.24.2 and 2.26.0, and session 51 as the release.
+
+**Non-goals.** No Oval-4-48 example score or notation file here: the
+examples take their notation files from the Configurator's exports, and
+the Configurator exports this setting only from its 1.4.0. A later
+session, not yet numbered, adds `examples/notations/oval-4-48.ly`, Joy to
+the World in it and its README picture once that release is out. No
+change to the default layer, to stems under a pitch axis, or to the key
+signature's marks.
+
+**Tests.** Suites `engine-unit`, `engine-unit-2.26`, `engine-integration`
+and `engine-integration-2.26`, whole; `engine-examples` and
+`engine-examples-2.26`, the examples byte for byte as before.
+
+### Session 51: Release 1.12.0 (release: 1.12.0)
+
+The framework packs and publishes what is on the trunk.
