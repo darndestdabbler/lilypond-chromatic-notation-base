@@ -930,6 +930,69 @@
    (assq-ref (hashq-ref cnb:attachment-defs 'test-top) 'crotchet-up)
    '(0 . 1))
 
+#(cnb:test-group "procedure.ly — attachment records: minim points, place and other")
+
+#(define cnb:test-attach-side
+   '((place . side)
+     (crotchet-up . (1 . 0)) (crotchet-down . (-1 . 0))
+     (other . ((crotchet-up . (0 . 1)) (crotchet-down . (0 . -1))
+               (minim-up . (0 . 0.5)) (minim-down . (0 . -0.5))))))
+#(define cnb:test-attach-crotchets
+   '((crotchet-up . (0.5 . 0.9)) (crotchet-down . (-0.5 . -0.9))))
+
+#(cnb:register-attachment! 'test-both cnb:test-attach-side)
+#(cnb:register-attachment! 'test-crotchets cnb:test-attach-crotchets)
+#(cnb:register-attachment! 'test-bad-place
+   '((place . centre) (crotchet-up . (1 . 0)) (crotchet-down . (-1 . 0))
+     (other . ((crotchet-up . (0 . 1)) (crotchet-down . (0 . -1))))))
+#(cnb:register-attachment! 'test-other-unplaced
+   '((crotchet-up . (1 . 0)) (crotchet-down . (-1 . 0))
+     (other . ((crotchet-up . (0 . 1)) (crotchet-down . (0 . -1))))))
+#(cnb:register-attachment! 'test-other-short
+   '((place . middle) (crotchet-up . (0 . 1)) (crotchet-down . (0 . -1))
+     (other . ((crotchet-up . (1 . 0))))))
+
+#(cnb:assert-true "a record with both sets is stored as given"
+   (eq? (hashq-ref cnb:attachment-defs 'test-both) cnb:test-attach-side))
+#(cnb:assert-equal "its place and other are intact"
+   (let ((r (hashq-ref cnb:attachment-defs 'test-both)))
+     (list (assq-ref r 'place)
+           (assq-ref (assq-ref r 'other) 'crotchet-up)))
+   '(side (0 . 1)))
+#(cnb:assert-true "a record with one set is stored as given"
+   (eq? (hashq-ref cnb:attachment-defs 'test-top) cnb:test-attach))
+#(cnb:assert-equal "a record's own minim points are read as given"
+   (map (lambda (k) (cnb:attachment-point cnb:test-attach k))
+        '(crotchet-up crotchet-down minim-up minim-down))
+   '((0 . 1) (0 . -1) (-0.5 . 1) (0.5 . -1)))
+#(cnb:assert-equal "a record without minim points reads its crotchet points for minims"
+   (map (lambda (k)
+          (cnb:attachment-point
+            (hashq-ref cnb:attachment-defs 'test-crotchets) k))
+        '(crotchet-up crotchet-down minim-up minim-down))
+   '((0.5 . 0.9) (-0.5 . -0.9) (0.5 . 0.9) (-0.5 . -0.9)))
+#(cnb:assert-equal "a place that is neither symbol is dropped, with its other"
+   (hashq-ref cnb:attachment-defs 'test-bad-place)
+   '((crotchet-up . (1 . 0)) (crotchet-down . (-1 . 0))))
+#(cnb:assert-equal "an other without a place is dropped"
+   (hashq-ref cnb:attachment-defs 'test-other-unplaced)
+   '((crotchet-up . (1 . 0)) (crotchet-down . (-1 . 0))))
+#(cnb:assert-equal "an other missing a crotchet point is dropped, the place kept"
+   (hashq-ref cnb:attachment-defs 'test-other-short)
+   '((place . middle) (crotchet-up . (0 . 1)) (crotchet-down . (0 . -1))))
+#(cnb:assert-true "each fault is remembered as warned, naming the attachment and the key"
+   (and (member '(test-bad-place . place) cnb:attachment-warned)
+        (member '(test-other-unplaced . other) cnb:attachment-warned)
+        (member '(test-other-short . other) cnb:attachment-warned)))
+#(cnb:assert-false "a record without faults gives no warning"
+   (or (member '(test-both . place) cnb:attachment-warned)
+       (member '(test-both . other) cnb:attachment-warned)
+       (member '(test-crotchets . place) cnb:attachment-warned)))
+#(for-each (lambda (name) (hashq-remove! cnb:attachment-defs name))
+           '(test-both test-crotchets test-bad-place test-other-unplaced
+             test-other-short))
+#(set! cnb:attachment-warned '())
+
 
 %% =========================================================================
 %%  TEST: cnb/procedure.ly — Config resolver
@@ -2982,6 +3045,69 @@
      (lambda () (cnb:stem-layer #f))) 1000)
 #(cnb:assert-equal "the variable is restored"
    cnb:stems-behind-heads #f)
+
+
+%% =========================================================================
+%%  stems.ly — cnb:stem-place and the set of points it chooses
+%% =========================================================================
+
+#(cnb:test-group "stems.ly — cnb:stem-place and cnb:attachment-for-place")
+
+#(cnb:assert-equal "cnb:stem-place defaults to #f"
+   cnb:stem-place #f)
+#(cnb:assert-equal "the reader at the default"
+   (cnb:stem-place-setting) #f)
+#(cnb:assert-equal "'middle reads as 'middle"
+   (cnb:with-continued-setting cnb:stem-place 'middle cnb:stem-place-setting)
+   'middle)
+#(cnb:assert-equal "'side reads as 'side"
+   (cnb:with-continued-setting cnb:stem-place 'side cnb:stem-place-setting)
+   'side)
+#(cnb:assert-equal "'centre reads as #f"
+   (cnb:with-continued-setting cnb:stem-place 'centre cnb:stem-place-setting)
+   #f)
+#(cnb:assert-equal "1 reads as #f"
+   (cnb:with-continued-setting cnb:stem-place 1 cnb:stem-place-setting)
+   #f)
+#(cnb:assert-true "an invalid place is remembered as warned"
+   (and (member '(cnb:stem-place . centre) cnb:continued-lines-warned)
+        (member '(cnb:stem-place . 1) cnb:continued-lines-warned)))
+#(cnb:assert-equal "the variable is restored"
+   cnb:stem-place #f)
+
+#(define cnb:test-place-other
+   '((crotchet-up . (0 . 1)) (crotchet-down . (0 . -1))))
+#(define cnb:test-place-both
+   `((place . side) (crotchet-up . (1 . 0)) (crotchet-down . (-1 . 0))
+     (other . ,cnb:test-place-other)))
+#(define cnb:test-place-one
+   '((place . middle) (crotchet-up . (0 . 1)) (crotchet-down . (0 . -1))))
+#(define cnb:test-place-none
+   '((crotchet-up . (1 . 0)) (crotchet-down . (-1 . 0))))
+
+#(cnb:assert-true "both sets, place #f: the own set"
+   (eq? (cnb:attachment-for-place cnb:test-place-both #f) cnb:test-place-both))
+#(cnb:assert-true "both sets, the record's own place: the own set"
+   (eq? (cnb:attachment-for-place cnb:test-place-both 'side)
+        cnb:test-place-both))
+#(cnb:assert-true "both sets, the other place: the other set"
+   (eq? (cnb:attachment-for-place cnb:test-place-both 'middle)
+        cnb:test-place-other))
+#(cnb:assert-equal "the other set's minims read as its crotchets"
+   (cnb:attachment-point
+     (cnb:attachment-for-place cnb:test-place-both 'middle) 'minim-down)
+   '(0 . -1))
+#(cnb:assert-true "one set, its own place: the own set"
+   (eq? (cnb:attachment-for-place cnb:test-place-one 'middle)
+        cnb:test-place-one))
+#(cnb:assert-true "one set, the other place: the own set"
+   (eq? (cnb:attachment-for-place cnb:test-place-one 'side)
+        cnb:test-place-one))
+#(cnb:assert-true "no place, either place: the own set"
+   (and (eq? (cnb:attachment-for-place cnb:test-place-none 'middle)
+             cnb:test-place-none)
+        (eq? (cnb:attachment-for-place cnb:test-place-none 'side)
+             cnb:test-place-none)))
 
 
 %% =========================================================================

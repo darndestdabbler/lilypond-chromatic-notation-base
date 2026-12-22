@@ -123,6 +123,8 @@
 %%    #(cnb:register-attachment! 'center-top
 %%       '((crotchet-up . (0 . 0.9)) (crotchet-down . (0 . -0.9))
 %%         (minim-up . (-0.365 . 0.9)) (minim-down . (0.365 . -0.9))))
+%%      (the minim points are optional; place and other are described
+%%      above cnb:register-attachment! below)
 %%    #(cnb:register-off-key-mark! 'my-dot my-dot-path-data)
 %%    #(cnb:register-color! 'kite-primary "#7D3FFF")
 %% ---------------------------------------------------------------------------
@@ -133,8 +135,70 @@
 #(define (cnb:register-hollow! name hollow-data)
    (hashq-set! cnb:hollow-defs name hollow-data))
 
+%% AN ATTACHMENT RECORD holds crotchet-up and crotchet-down, each an
+%% (x . y) point in normalised notehead coordinates (±1 = the head's
+%% edges). minim-up and minim-down may be left out, and each is then read
+%% as its crotchet point (cnb:attachment-point, cnb/stems.ly). A record
+%% may name where its points are with place, 'middle or 'side, and carry
+%% other, a record of the same four keys for the other place; the setting
+%% cnb:stem-place (cnb/config.ly) chooses between the two. A record with
+%% neither reads as it did before them:
+%%
+%%    #(cnb:register-attachment! 'oval-attach
+%%       '((place . side)
+%%         (crotchet-up . (1 . 0)) (crotchet-down . (-1 . 0))
+%%         (other . ((crotchet-up . (0 . 1)) (crotchet-down . (0 . -1))))))
+%%
+%% A place that is neither symbol, an other without a valid place, or an
+%% other missing a crotchet point warns once a run, naming the attachment
+%% and the key, and the record is stored without the faulty part (a bad
+%% place takes its other with it). A record without faults is stored as
+%% given.
+
+%% The (name . key) pairs already warned about.
+#(define cnb:attachment-warned '())
+
+#(define (cnb:attachment-warn! name key value why)
+   (let ((entry (cons name key)))
+     (if (not (member entry cnb:attachment-warned))
+         (begin
+           (set! cnb:attachment-warned (cons entry cnb:attachment-warned))
+           (ly:warning "cnb: attachment '~a': ~a ~s ~a; ignoring it"
+                       name key value why)))))
+
+#(define (cnb:attachment-without record key)
+   (filter (lambda (entry) (not (and (pair? entry) (eq? (car entry) key))))
+           record))
+
+#(define (cnb:checked-attachment name record)
+   (let* ((place (assq 'place record))
+          (other (assq 'other record))
+          (record
+            (if (and place (not (memq (cdr place) '(middle side))))
+                (begin
+                  (cnb:attachment-warn! name 'place (cdr place)
+                                        "is not 'middle or 'side")
+                  (cnb:attachment-without
+                    (cnb:attachment-without record 'place) 'other))
+                record)))
+     (cond
+       ((not (assq 'other record)) record)
+       ((not (assq 'place record))
+        (cnb:attachment-warn! name 'other (cdr other) "comes without a place")
+        (cnb:attachment-without record 'other))
+       ((not (and (list? (cdr other))
+                  (assq 'crotchet-up (cdr other))
+                  (assq 'crotchet-down (cdr other))))
+        (cnb:attachment-warn! name 'other (cdr other)
+                              "lacks a crotchet point")
+        (cnb:attachment-without record 'other))
+       (else record))))
+
 #(define (cnb:register-attachment! name attach-data)
-   (hashq-set! cnb:attachment-defs name attach-data))
+   (hashq-set! cnb:attachment-defs name
+               (if (list? attach-data)
+                   (cnb:checked-attachment name attach-data)
+                   attach-data)))
 
 #(define (cnb:register-off-key-mark! name mark-data)
    (hashq-set! cnb:off-key-mark-defs name mark-data))

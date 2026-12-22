@@ -64,6 +64,9 @@ The numbered sessions are declared from `session-plan.md`; each one's task is wh
 | 50 | Stems behind the noteheads | no | 2026-12-19 |
 | 51 | The time signature's size and placement | no | 2026-12-19 |
 | 52 | Release 1.12.0 (release: 1.12.0) | yes | 2026-12-19 |
+| 53 | The stem's place, two attachment sets for one notehead | no | 2026-12-22 |
+| 54 | Every stem behind its notehead and clipped to it, and the false hollow's colour | — | not declared |
+| 55 | Release 1.13.0 (release: 1.13.0) | — | not declared |
 
 ### Session 1 — Author or import the solution plan
 
@@ -403,3 +406,9 @@ Add two settings to cnb/config.ly, in semitones like the clef's: cnb:time-signat
 **Releasable: yes.**
 
 Release 1.12.0: the framework packs and publishes what is on the trunk.
+
+### Session 53 — The stem's place, two attachment sets for one notehead
+
+**Releasable: no.**
+
+Let one notehead carry two sets of stem attachment points, one in the middle of the head and one at its side, and let one setting choose between them. An attachment record (cnb:register-attachment!, cnb/procedure.ly) keeps crotchet-up and crotchet-down. It may leave out minim-up and minim-down, and each missing minim point is then read as its crotchet point. A record may also carry place, 'middle or 'side, which names where its own points are, and other, a record of the same four keys for the other place. Registration warns once, naming the attachment and the key, when place is neither symbol, when other comes without a place, or when other lacks a crotchet point. In each case the record is stored without the faulty part. A new setting in cnb/config.ly, cnb:stem-place, is #f by default, which keeps each record's own points; it may also be 'middle or 'side. When it is set, a notehead whose record has that place, as its own place or as its other, takes the points for that place. A record without that place keeps its own points. Any other value warns once, naming the variable, and reads as #f. The setting is read when the score is engraved, through the same warn-once check cnb:stems-behind-heads uses. cnb:stem-attachment (cnb/stems.ly) applies the choice to every stem: a single head's, a chord's, a beamed note's, and a repeated minim's, whether it attaches across the group or on one head. The stem's length and thickness, flags, beams and key-signature marks are untouched. With the setting unset and no record carrying the new keys, every existing golden and harvest stays byte-identical on 2.24 and 2.26. Unit specs cover the record, the warnings and the setting. Three integration renders share one music include: tests/stem-place.ly (unset), tests/stem-place-middle.ly and tests/stem-place-side.ly. Each checks that every stem's attachment lies within 0.001 staff spaces of its set's point, on LilyPond 2.24 and 2.26, and that a shape with one set stays put under each setting. A README row and paragraph, a CHANGELOG.md 1.13.0 section, version.json 1.13.0 and a Configurator handoff complete the session. Session 55 releases it.

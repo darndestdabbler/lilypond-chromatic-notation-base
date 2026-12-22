@@ -16,7 +16,11 @@
 %%
 %%    The attachment data is the resolved config's attachment alist for
 %%    the note, which the notehead engraver captures on the grob at
-%%    acknowledge time (cnb-attachment, cnb/noteheads.ly).
+%%    acknowledge time (cnb-attachment, cnb/noteheads.ly). A minim point
+%%    the record leaves out is read as its crotchet point
+%%    (cnb:attachment-point below). A record carrying points for both
+%%    places, the middle of the head and its side, gives those that
+%%    cnb:stem-place chooses (cnb:attachment-for-place below).
 %%
 %%    A repeated minim (cnb-repeat captured on the grob) attaches across
 %%    its group of heads, or, with cnb:multinote-stem-on-head set, on one
@@ -108,6 +112,40 @@
        (/ group-width (- 2 cnb:multinote-overlap))
        (/ (- group-width cnb:multinote-padding) 2)))
 
+%% A point of an attachment record, KEY one of crotchet-up, crotchet-down,
+%% minim-up and minim-down. A minim point the record leaves out is read
+%% as its crotchet point.
+#(define (cnb:attachment-point record key)
+   (or (assq-ref record key)
+       (case key
+         ((minim-up) (assq-ref record 'crotchet-up))
+         ((minim-down) (assq-ref record 'crotchet-down))
+         (else #f))))
+
+%% ---------------------------------------------------------------------------
+%%  THE STEM'S PLACE
+%%
+%%  cnb:stem-place (cnb/config.ly) chooses between a record's own points
+%%  and its other set. Read when the score is engraved.
+%% ---------------------------------------------------------------------------
+
+%% cnb:stem-place: #f, 'middle or 'side; another value warns once and reads
+%% as #f (cnb:continued-line-checked, cnb/continued-lines.ly).
+#(define (cnb:stem-place-setting)
+   (cnb:continued-line-checked
+     'cnb:stem-place cnb:stem-place
+     (lambda (v) (memq v '(#f middle side))) "#f, 'middle or 'side" #f))
+
+%% The set of RECORD's points for PLACE: its other set when PLACE is set
+%% and the record names another place and carries an other, else the
+%% record itself.
+#(define (cnb:attachment-for-place record place)
+   (let ((own   (assq-ref record 'place))
+         (other (assq-ref record 'other)))
+     (if (and place own (not (eq? place own)) (pair? other))
+         other
+         record)))
+
 #(define (cnb:stem-attachment grob)
    (let* (
            (stem      (ly:grob-object grob 'stem))
@@ -116,23 +154,23 @@
 
            ;; The captured attachment record; absent (no config, or an
            ;; unregistered attachment) falls back to a centered side
-           ;; attachment.
+           ;; attachment. Its points are those cnb:stem-place chooses.
            (record
              (let ((captured (ly:grob-property grob 'cnb-attachment #f)))
                (if (pair? captured)
-                   captured
+                   (cnb:attachment-for-place captured (cnb:stem-place-setting))
                    '((crotchet-up . (1 . 0)) (crotchet-down . (-1 . 0))
                      (minim-up . (1 . 0)) (minim-down . (-1 . 0)))))))
 
        (cond
          ((eq? logdur 2)
           (if (eq? stem-dir UP)
-              (assq-ref record 'crotchet-up)
-              (assq-ref record 'crotchet-down)))
+              (cnb:attachment-point record 'crotchet-up)
+              (cnb:attachment-point record 'crotchet-down)))
          (#t
           (let ((point (if (eq? stem-dir UP)
-                           (assq-ref record 'minim-up)
-                           (assq-ref record 'minim-down))))
+                           (cnb:attachment-point record 'minim-up)
+                           (cnb:attachment-point record 'minim-down))))
             ;; A repeated minim with cnb:multinote-stem-on-head set: on
             ;; one of its heads. Otherwise across the stencil, as before.
             (if (and cnb:multinote-stem-on-head

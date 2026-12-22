@@ -1,5 +1,39 @@
 # Changelog
 
+## 1.13.0
+
+- An attachment record (`cnb:register-attachment!`) may leave out
+  `minim-up` and `minim-down`, each then read as its crotchet point. It
+  may name where its points are with `place`, `'middle` or `'side`, and
+  carry `other`, a record of the same four keys for the other place, so
+  one notehead holds a stem's points both in the middle of the head and
+  at its side. A record with neither reads as before.
+- `cnb:register-attachment!` warns once, naming the attachment and the
+  key, for a `place` that is neither symbol (the place is dropped, and
+  its `other` with it), an `other` without a `place`, or an `other`
+  missing a crotchet point (the `other` is dropped), and keeps the rest
+  of the record.
+- New setting `cnb:stem-place`, `#f` by default (each record's own
+  points). With `'middle` or `'side` a notehead whose record has that
+  place, as its own or as its `other`, takes those points; a record
+  without that place keeps its own, so a shape with a single set still
+  engraves. It is read when the score is engraved. A value that is none
+  of the three warns once, naming the variable and the value, and reads
+  as `#f`.
+- Every stem follows it: a single head's, a chord's, a beamed note's and
+  a repeated minim's, across its group or on one of its heads
+  (`cnb:multinote-stem-on-head`). The stem's length and thickness, flags,
+  beams and the key signature's marks do not change.
+- New specs: `tests/stem-place`, `-middle` and `-side`, one music file
+  (`tests/stem-place-music.ily`) rendered with the setting unset,
+  `'middle` and `'side`: each stem of a notehead carrying both sets within
+  0.001 staff spaces of the chosen set's point, and a shape with one set
+  unmoved by the setting, on LilyPond 2.24 and 2.26.
+- With the setting unset and no record carrying the new keys nothing
+  changes: no golden or harvest changed.
+  `docs/session-sets/053-stem-place/configurator-handoff.md` is the
+  Configurator's record.
+
 ## 1.12.0
 
 - New setting `cnb:stems-behind-heads`, `#f` by default. With `#t` each

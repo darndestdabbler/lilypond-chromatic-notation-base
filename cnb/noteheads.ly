@@ -151,10 +151,13 @@ staff-space units (already scaled by the staff's staff-space).")
 %% at acknowledge time for the same reason as cnb-x-offset: stem
 %% attachment is evaluated at layout time, after later key changes have
 %% rebuilt the config cache (audit 2026-11-02, M1). Read by
-%% cnb:stem-attachment (cnb/stems.ly).
+%% cnb:stem-attachment (cnb/stems.ly). The record's minim points, its
+%% place and its other set are optional (cnb:register-attachment!,
+%% cnb/procedure.ly).
 #(cnb:define-grob-property 'cnb-attachment list?
-   "Stem-attachment record (crotchet-up, crotchet-down, minim-up,
-minim-down) of this notehead's config, captured at acknowledge time.")
+   "Stem-attachment record (crotchet-up, crotchet-down, and optionally
+minim-up, minim-down, place and other) of this notehead's config,
+captured at acknowledge time.")
 
 %% Whether the note's config repeats its head, captured beside
 %% cnb-attachment for the same reason. Set only when repeat is not #f.

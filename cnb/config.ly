@@ -548,6 +548,25 @@
 %% A value that is not a boolean warns and reads as #f.
 #(define cnb:stems-behind-heads #f)
 
+%% Where on its notehead each stem attaches: the middle or the side.
+%%
+%% An attachment record may name the place of its points ('middle or
+%% 'side) and carry other, a set of points for the other place
+%% (cnb:register-attachment!, cnb/procedure.ly).
+%%
+%% When #f (the default):
+%%   Each notehead takes its record's own points.
+%%
+%% When 'middle or 'side:
+%%   A notehead whose record has that place, as its own place or as its
+%%   other, takes the points for that place. A record without that place
+%%   keeps its own points, so a shape with a single set still engraves. A
+%%   chord's, a beamed note's and a repeated minim's stems follow it; the
+%%   stem's length and thickness, flags and beams do not change.
+%%
+%% Read when the score is engraved. Any other value warns and reads as #f.
+#(define cnb:stem-place #f)
+
 
 %% ---------------------------------------------------------------------------
 %%  PROCEDURE MODEL FLAG — KEEP FOREVER, DO NOT DELETE
