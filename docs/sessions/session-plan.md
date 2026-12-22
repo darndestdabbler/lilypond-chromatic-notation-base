@@ -1585,3 +1585,147 @@ and `engine-integration-2.26`, whole; `engine-examples` and
 ### Session 52: Release 1.12.0 (release: 1.12.0)
 
 The framework packs and publishes what is on the trunk.
+
+### Session 53: The stem's place, two attachment sets for one notehead
+
+**Why.** The operator's consultation of 2026-12-21 and 2026-12-22 (in
+the Trainer, with Sol's and Argon's advice) rebuilt the sample notations'
+noteheads and settled that a stem's place, in the middle of the notehead
+or at its side, is a choice within a notation, not a notation of its own:
+the Inkscape toolkit names the stems it places (`stem-up-side`,
+`stem-down-side`, `stem-up-middle`, `stem-down-middle`), the
+Configurator carries both sets and exports both, and one line of the
+exported file chooses. Today an attachment record holds one set
+(`cnb:register-attachment!`, `cnb/procedure.ly`; `cnb:stem-attachment`,
+`cnb/stems.ly`), so a second place means a second file. The minim points
+stay, as optional (the operator, 2026-12-21). Release version proposed:
+**1.13.0**, a minor version, since settings are added; session 54
+changes what every score draws, and says so.
+
+1. Register.
+2. **The record** (`cnb/procedure.ly`, `cnb/noteheads.ly`). An attachment
+   record keeps `crotchet-up` and `crotchet-down` and may leave out
+   `minim-up` and `minim-down`, each then read as its crotchet point. It
+   may carry `place`, `'middle` or `'side`, naming where its points are,
+   and `other`, a record of the same four keys for the other place. A
+   record written for an earlier engine, with neither, reads as today.
+   `cnb:register-attachment!` warns once, naming the attachment and the
+   key, for a `place` that is neither symbol, an `other` without a
+   `place`, or an `other` missing a crotchet point, and reads the record
+   without the faulty part.
+3. **The setting** (`cnb/config.ly`): `cnb:stem-place`, `#f` by default
+   (each record's own points), or `'middle` or `'side`. Set, a notehead
+   whose record has that place, as its own or as its `other`, takes those
+   points; a record without that place keeps its own, so a notation with
+   one shape that has a single set still engraves. A value that is none
+   of the three warns naming the variable and reads as `#f`. It is read
+   when the score is engraved, as `cnb:stems-behind-heads` is.
+4. **What follows the place** (`cnb/stems.ly`): the stem's attachment on
+   a single head, a chord, a beamed note, and a repeated minim across its
+   group or on one of its heads (`cnb:multinote-stem-on-head`). The stem's
+   length and thickness, flags and beams do not change; a key signature's
+   marks have no stems and are untouched.
+5. **Nothing else changes.** With the setting unset and no record carrying
+   the new keys, every score engraves byte for byte as engine 1.12.0
+   does: every existing golden and harvest stays byte-identical on 2.24
+   and 2.26.
+6. **Specs.** Unit specs (`test-unit.ly`): a record with both sets, with
+   one, without minim points; each warning; the setting's default,
+   validation and fallback. An integration spec, `tests/stem-place.ly`,
+   on LilyPond 2.24 and 2.26: one notehead with both sets engraved with
+   the setting unset, `'middle` and `'side`, stems up and down, crotchet
+   and minim, a chord, a beamed run and a repeated minim; each stem's
+   attachment within 0.001 staff spaces of the set's point; a shape with
+   one set beside it, unmoved by the setting.
+7. A README row for the setting and a paragraph on the record's new keys,
+   a `CHANGELOG.md` 1.13.0 section, and
+   `docs/session-sets/053-stem-place/configurator-handoff.md`, in the
+   form of the earlier handoffs: the record, the setting, the fallbacks,
+   what was measured on 2.24.2 and 2.26.0, and session 55 as the release.
+
+**Non-goals.** No stem drawn at both places. No place per pitch class or
+per duration: one setting for the score. No change to the layer a stem
+is drawn on (session 54). No example score.
+
+**Tests.** Suites `engine-unit`, `engine-unit-2.26`, `engine-integration`
+and `engine-integration-2.26`, whole; `engine-examples` and
+`engine-examples-2.26`, the examples byte for byte as before.
+
+### Session 54: Every stem behind its notehead and clipped to it, and the false hollow's colour
+
+**Why.** The same consultation. The operator: a stem is always drawn
+behind its notehead, with no setting, since a stem has a thickness and,
+drawn over a coloured head, hides part of it even at the side. Session
+50 made that a setting, `cnb:stems-behind-heads`, `#f` by default; this
+session makes it the rule. Behind is not enough for a stem in the middle
+of a true hollow, or for a chord's stem passing behind the hollow heads
+below its end: it shows through the hollow (Sol and Argon, 2026-12-21).
+So the stem is also clipped to the outside of every notehead it passes,
+which the operator approved. And a false hollow is filled with the
+page's colour, not always white, for a score set on a tinted page. Part
+of **1.13.0**.
+
+1. Register.
+2. **Always behind** (`cnb/stems.ly`, `cnb/layout.ly`). `Stem.layer` is
+   997 in every score, under the noteheads and the ledgers and over the
+   staff lines. `cnb:stems-behind-heads` stays bound, so a file exported
+   by Configurator 1.4.0 that sets it still compiles, and is no longer
+   read; its entry in `cnb/config.ly` and the README says it is retired
+   and that every stem is behind.
+3. **Clipped to the notehead.** A stem is drawn only where it lies outside
+   the outline of every notehead on it: its own head, each head of a
+   chord, each head of a repeated minim's group. The outline is the
+   shape's outer path as it is drawn (sized, magnified, moved by a shape's
+   reference point), whatever the hollow mode, so nothing of the stem
+   shows inside a true hollow or under a false one. Only the stem's
+   drawing changes: its extent, its attachment, its length, and the
+   spacing, beams and flags that depend on them are as before. A stem
+   that would be wholly inside its heads draws nothing and warns nothing.
+   A conventional LilyPond notehead, where the engine draws none of its
+   own, is left as LilyPond draws it.
+4. **The false hollow's colour** (`cnb/config.ly`, `cnb/stencils.ly`,
+   `cnb/keysig.ly`): `cnb:false-hollow-color`, `"#ffffff"` by default, a
+   colour written as the registered colours are. It fills a false
+   hollow's overlay on a notehead and on a key signature's mark. A value
+   that is not such a colour warns naming the variable and reads as
+   white.
+5. **What changes in the goldens.** Every score with a stem changes in
+   its drawing order and, where a stem crossed a head, in the stem's
+   drawn shape; no position, extent or spacing changes. The goldens and
+   harvests are regenerated on 2.24 and 2.26 and the report says which
+   changed and that none moved: a check over the old and the new
+   harvests holds every grob's position and extent to the old within
+   0.001 staff spaces. `tests/stems-behind-heads.ly` (session 50) is
+   rewritten to hold the stem before its head whether the old setting is
+   `#t`, `#f` or unset.
+6. **Specs.** An integration spec, `tests/stem-clipped.ly`, on 2.24 and
+   2.26: a middle stem and a side stem on a solid head, a true-hollow
+   head and a false-hollow head, up and down; a chord of four heads, two
+   of them hollow, the stem passing behind three; a beamed run; a
+   repeated minim; a sized and a magnified head; each stem's drawn
+   pieces lying outside every head's outline within 0.001 staff spaces
+   and together covering the rest of the stem. Unit specs for the
+   colour's default, validation and fallback, and an integration check
+   of the overlay's colour.
+7. README: the stems section and the settings table; `CHANGELOG.md`'s
+   1.13.0 section, saying that every score's stems now draw behind the
+   heads; `version.json` to `1.13.0`; and
+   `docs/session-sets/054-stems-clipped/configurator-handoff.md`: the
+   rule, the retired variable, the colour setting, and session 55 as the
+   release.
+
+**Non-goals.** No clipping of beams, flags, ledgers or staff lines. No
+setting to draw a stem over its head again. No change to true and false
+hollows beyond the overlay's colour. No new example notations: the
+examples take their notation files from the Configurator's exports, and
+a later session, not yet numbered, replaces them with the nine sample
+notations once Configurator 1.5.0 is out.
+
+**Tests.** Suites `engine-unit`, `engine-unit-2.26`, `engine-integration`
+and `engine-integration-2.26`, whole; `engine-examples` and
+`engine-examples-2.26`, whole, their goldens regenerated in this session
+and named in its report.
+
+### Session 55: Release 1.13.0 (release: 1.13.0)
+
+The framework packs and publishes what is on the trunk.
