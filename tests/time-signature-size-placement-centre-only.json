@@ -1,0 +1,97 @@
+{
+  "test_name": "Time signature size and placement, the centre alone",
+  "input_file": "time-signature-size-placement-centre-only.ly",
+  "description": "Session 51. tests/time-signature-size-placement-music.ily on Oval-3-48, the 4-8 staff (4 semitones per staff-space), at cnb:default-magnify 7/4, cnb:time-signature-centre-semitones -3. Each signature's data-y-bottom and data-y-top are its stencil's Y extent as LilyPond computed it, in the SVG's units (the paper's staff-space; one staff-space of this staff is 1.75), upward from the staff's middle; data-own-bottom and data-own-top are LilyPond's own unscaled signature, and data-two-digit-height the same fraction drawn as a two-digit signature at the grob's font size. A size of N semitones is N / semitones-per-staff-space staff-spaces; a C sign and a single-digit signature take their two-digit signature's scale. Every tolerance is 0.001 staff-spaces of this staff. The harvester's bbox bounds a glyph by its control points, so it is not used.",
+  "assertions": [
+    {
+      "id": "ts-1",
+      "description": "first staff, bar 1, 2/4: LilyPond's own height; centred 3 semitones below the staff's middle (-1.3125 units)",
+      "expect": {
+        "type": [
+          "== 'time-signature'"
+        ],
+        "data.y-top": [
+          "abs((float(v) - float(prop('ts-1', 'data.y-bottom'))) - (float(prop('ts-1', 'data.own-top')) - float(prop('ts-1', 'data.own-bottom')))) < 0.00175"
+        ],
+        "data.y-bottom": [
+          "abs((float(v) + float(prop('ts-1', 'data.y-top'))) / 2 - (-1.3125)) < 0.00175"
+        ]
+      }
+    },
+    {
+      "id": "ts-2",
+      "description": "second staff, bar 2, 3/4, a change in mid-line: LilyPond's own height; centred 3 semitones below the staff's middle (-1.3125 units)",
+      "expect": {
+        "type": [
+          "== 'time-signature'"
+        ],
+        "data.y-top": [
+          "abs((float(v) - float(prop('ts-2', 'data.y-bottom'))) - (float(prop('ts-2', 'data.own-top')) - float(prop('ts-2', 'data.own-bottom')))) < 0.00175"
+        ],
+        "data.y-bottom": [
+          "abs((float(v) + float(prop('ts-2', 'data.y-top'))) / 2 - (-1.3125)) < 0.00175"
+        ]
+      }
+    },
+    {
+      "id": "ts-3",
+      "description": "first staff, bar 3, 6/8: LilyPond's own height; centred 3 semitones below the staff's middle (-1.3125 units)",
+      "expect": {
+        "type": [
+          "== 'time-signature'"
+        ],
+        "data.y-top": [
+          "abs((float(v) - float(prop('ts-3', 'data.y-bottom'))) - (float(prop('ts-3', 'data.own-top')) - float(prop('ts-3', 'data.own-bottom')))) < 0.00175"
+        ],
+        "data.y-bottom": [
+          "abs((float(v) + float(prop('ts-3', 'data.y-top'))) / 2 - (-1.3125)) < 0.00175"
+        ]
+      }
+    },
+    {
+      "id": "ts-4",
+      "description": "first staff, bar 4, 12/8: LilyPond's own height; centred 3 semitones below the staff's middle (-1.3125 units)",
+      "expect": {
+        "type": [
+          "== 'time-signature'"
+        ],
+        "data.y-top": [
+          "abs((float(v) - float(prop('ts-4', 'data.y-bottom'))) - (float(prop('ts-4', 'data.own-top')) - float(prop('ts-4', 'data.own-bottom')))) < 0.00175"
+        ],
+        "data.y-bottom": [
+          "abs((float(v) + float(prop('ts-4', 'data.y-top'))) / 2 - (-1.3125)) < 0.00175"
+        ]
+      }
+    },
+    {
+      "id": "ts-5",
+      "description": "first staff, bar 5, 4/4, the common-time sign C: LilyPond's own height; centred 3 semitones below the staff's middle (-1.3125 units)",
+      "expect": {
+        "type": [
+          "== 'time-signature'"
+        ],
+        "data.y-top": [
+          "abs((float(v) - float(prop('ts-5', 'data.y-bottom'))) - (float(prop('ts-5', 'data.own-top')) - float(prop('ts-5', 'data.own-bottom')))) < 0.00175"
+        ],
+        "data.y-bottom": [
+          "abs((float(v) + float(prop('ts-5', 'data.y-top'))) / 2 - (-1.3125)) < 0.00175"
+        ]
+      }
+    },
+    {
+      "id": "ts-6",
+      "description": "first staff, bar 6, 3/4 in the single-digit style: LilyPond's own height; centred 3 semitones below the staff's middle (-1.3125 units)",
+      "expect": {
+        "type": [
+          "== 'time-signature'"
+        ],
+        "data.y-top": [
+          "abs((float(v) - float(prop('ts-6', 'data.y-bottom'))) - (float(prop('ts-6', 'data.own-top')) - float(prop('ts-6', 'data.own-bottom')))) < 0.00175"
+        ],
+        "data.y-bottom": [
+          "abs((float(v) + float(prop('ts-6', 'data.y-top'))) / 2 - (-1.3125)) < 0.00175"
+        ]
+      }
+    }
+  ]
+}
