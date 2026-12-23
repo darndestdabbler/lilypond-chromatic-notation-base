@@ -475,6 +475,13 @@
       "what": "reviewed by a person at round 1: REVIEWED_BY_PERSON",
       "reason": "Unusually large SVG artifacts",
       "by": "darndestdabbler"
+    },
+    {
+      "kind": "task-declaration",
+      "sessionNumber": 55,
+      "dateTime": "2026-12-22T21:50:43.410000-05:00",
+      "task": "Release 1.13.0: the framework packs and publishes what is on the trunk.",
+      "releasable": true
     }
   ]
 }

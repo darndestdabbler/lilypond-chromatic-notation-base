@@ -66,7 +66,7 @@ The numbered sessions are declared from `session-plan.md`; each one's task is wh
 | 52 | Release 1.12.0 (release: 1.12.0) | yes | 2026-12-19 |
 | 53 | The stem's place, two attachment sets for one notehead | no | 2026-12-22 |
 | 54 | Every stem behind its notehead and clipped to it, and the false hollow's colour | no | 2026-12-22 |
-| 55 | Release 1.13.0 (release: 1.13.0) | — | not declared |
+| 55 | Release 1.13.0 (release: 1.13.0) | yes | 2026-12-22 |
 
 ### Session 1 — Author or import the solution plan
 
@@ -424,3 +424,9 @@ Draw every stem behind its notehead and clip it to the heads it passes, and give
 - 2026-12-22 — step 'goldens': its checks: The comparison paired elements that share an id (one per staff) by document order, which the stems' new layer reorders, and its strict < failed values rounded to 3 decimals that differ by exactly 0.001; it now pairs same-id elements by position and accepts a difference up to and including 0.001. Tolerance and rule are otherwise unchanged. (claude-code (anthropic, claude-opus-5-5))
 - 2026-12-22 — step 'goldens': its files: The files as they changed: five stemless tests (breve-shape-* and keysig-centred-axis) changed only in the drawing order of their time signature and clef; continued-lines-style.json read a head id that is on two staves, which prop() now resolves to the other staff; the four session-50 .ly files carry the comments this step's ask names; and six listed specs needed no change. (claude-code (anthropic, claude-opus-5-5))
 - 2026-12-22 — reviewed by a person at round 1: REVIEWED_BY_PERSON: Unusually large SVG artifacts (darndestdabbler)
+
+### Session 55 — Release 1.13.0 (release: 1.13.0)
+
+**Releasable: yes.**
+
+Release 1.13.0: the framework packs and publishes what is on the trunk.
