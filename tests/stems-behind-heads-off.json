@@ -1,11 +1,11 @@
 {
-  "test_name": "Stems over the noteheads, true hollows",
+  "test_name": "Stems behind the noteheads, true hollows",
   "input_file": "stems-behind-heads-off.ly",
-  "description": "Session 50. tests/stems-behind-heads-music.ily with cnb:stems-behind-heads #f: Stem.layer is 1000 (cnb:stem-layer), so every stem -- a single note's, a chord's, a beamed note's and a repeated minim's on its head -- comes after its heads in SVG document order (order()), over them. Each stem's bbox is the same in stems-behind-heads-off.ly and stems-behind-heads.ly, measured on 2.24 and 2.26: the setting moves no stem and changes no length or thickness. SVG y grows downward.",
+  "description": "Session 50, rewritten in 1.13.0. tests/stems-behind-heads-music.ily with the retired cnb:stems-behind-heads #f. The setting is no longer read: every stem is drawn behind its heads (Stem.layer 997, cnb/layout.ly), so every stem -- a single note's, a chord's, a beamed note's and a repeated minim's on its head -- comes before its heads in SVG document order (order()), whatever the setting. Each stem's bbox is the same in stems-behind-heads.ly (#t), stems-behind-heads-off.ly (#f) and stems-behind-heads-unset.ly (unset), measured on 2.24 and 2.26. SVG y grows downward.",
   "assertions": [
     {
       "id": "st-1-0.000-0",
-      "description": "solid crotchet, stem up: drawn after its head, at the same place, length and thickness as in stems-behind-heads.ly",
+      "description": "solid crotchet, stem up: drawn before its head, at the same place, length and thickness as in stems-behind-heads.ly",
       "expect": {
         "visual.bbox.x": [
           "abs(v - (11.082 if lilypond == '2.24' else 11.607)) < 0.001"
@@ -21,13 +21,13 @@
         ],
         "type": [
           "== 'stem'",
-          "order('st-1-0.000-0') > order('nh-1-0.000-72-0')"
+          "order('st-1-0.000-0') < order('nh-1-0.000-72-0')"
         ]
       }
     },
     {
       "id": "st-1-0.250-0",
-      "description": "hollow crotchet, stem up: drawn after its head, at the same place, length and thickness as in stems-behind-heads.ly",
+      "description": "hollow crotchet, stem up: drawn before its head, at the same place, length and thickness as in stems-behind-heads.ly",
       "expect": {
         "visual.bbox.x": [
           "abs(v - (13.447 if lilypond == '2.24' else 13.971)) < 0.001"
@@ -43,13 +43,13 @@
         ],
         "type": [
           "== 'stem'",
-          "order('st-1-0.250-0') > order('nh-1-0.250-73-0')"
+          "order('st-1-0.250-0') < order('nh-1-0.250-73-0')"
         ]
       }
     },
     {
       "id": "st-1-0.500-0",
-      "description": "solid repeated minim, stem up, on its last head: drawn after its head, at the same place, length and thickness as in stems-behind-heads.ly",
+      "description": "solid repeated minim, stem up, on its last head: drawn before its head, at the same place, length and thickness as in stems-behind-heads.ly",
       "expect": {
         "visual.bbox.x": [
           "abs(v - (16.7 if lilypond == '2.24' else 17.225)) < 0.001"
@@ -65,13 +65,13 @@
         ],
         "type": [
           "== 'stem'",
-          "order('st-1-0.500-0') > order('nh-1-0.500-72-0')"
+          "order('st-1-0.500-0') < order('nh-1-0.500-72-0')"
         ]
       }
     },
     {
       "id": "st-2-0.000-0",
-      "description": "hollow repeated minim, stem up, on its last head: drawn after its head, at the same place, length and thickness as in stems-behind-heads.ly",
+      "description": "hollow repeated minim, stem up, on its last head: drawn before its head, at the same place, length and thickness as in stems-behind-heads.ly",
       "expect": {
         "visual.bbox.x": [
           "abs(v - (22.644 if lilypond == '2.24' else 23.169)) < 0.001"
@@ -87,13 +87,13 @@
         ],
         "type": [
           "== 'stem'",
-          "order('st-2-0.000-0') > order('nh-2-0.000-73-0')"
+          "order('st-2-0.000-0') < order('nh-2-0.000-73-0')"
         ]
       }
     },
     {
       "id": "st-2-0.500-0",
-      "description": "solid repeated minim, stem down, on its first head: drawn after its head, at the same place, length and thickness as in stems-behind-heads.ly",
+      "description": "solid repeated minim, stem down, on its first head: drawn before its head, at the same place, length and thickness as in stems-behind-heads.ly",
       "expect": {
         "visual.bbox.x": [
           "abs(v - (25.006 if lilypond == '2.24' else 25.53)) < 0.001"
@@ -109,13 +109,13 @@
         ],
         "type": [
           "== 'stem'",
-          "order('st-2-0.500-0') > order('nh-2-0.500-72-0')"
+          "order('st-2-0.500-0') < order('nh-2-0.500-72-0')"
         ]
       }
     },
     {
       "id": "st-3-0.000-0",
-      "description": "solid crotchet, stem down: drawn after its head, at the same place, length and thickness as in stems-behind-heads.ly",
+      "description": "solid crotchet, stem down: drawn before its head, at the same place, length and thickness as in stems-behind-heads.ly",
       "expect": {
         "visual.bbox.x": [
           "abs(v - (30.683 if lilypond == '2.24' else 31.207)) < 0.001"
@@ -131,13 +131,13 @@
         ],
         "type": [
           "== 'stem'",
-          "order('st-3-0.000-0') > order('nh-3-0.000-72-0')"
+          "order('st-3-0.000-0') < order('nh-3-0.000-72-0')"
         ]
       }
     },
     {
       "id": "st-3-0.250-0",
-      "description": "hollow crotchet, stem down: drawn after its head, at the same place, length and thickness as in stems-behind-heads.ly",
+      "description": "hollow crotchet, stem down: drawn before its head, at the same place, length and thickness as in stems-behind-heads.ly",
       "expect": {
         "visual.bbox.x": [
           "abs(v - (33.047 if lilypond == '2.24' else 33.572)) < 0.001"
@@ -153,13 +153,13 @@
         ],
         "type": [
           "== 'stem'",
-          "order('st-3-0.250-0') > order('nh-3-0.250-73-0')"
+          "order('st-3-0.250-0') < order('nh-3-0.250-73-0')"
         ]
       }
     },
     {
       "id": "st-3-0.500-0",
-      "description": "hollow repeated minim, stem down, on its first head: drawn after its head, at the same place, length and thickness as in stems-behind-heads.ly",
+      "description": "hollow repeated minim, stem down, on its first head: drawn before its head, at the same place, length and thickness as in stems-behind-heads.ly",
       "expect": {
         "visual.bbox.x": [
           "abs(v - (35.412 if lilypond == '2.24' else 35.937)) < 0.001"
@@ -175,13 +175,13 @@
         ],
         "type": [
           "== 'stem'",
-          "order('st-3-0.500-0') > order('nh-3-0.500-73-0')"
+          "order('st-3-0.500-0') < order('nh-3-0.500-73-0')"
         ]
       }
     },
     {
       "id": "st-4-0.000-0",
-      "description": "solid chord C5-E5: drawn after its heads, at the same place, length and thickness as in stems-behind-heads.ly",
+      "description": "solid chord C5-E5: drawn before its heads, at the same place, length and thickness as in stems-behind-heads.ly",
       "expect": {
         "visual.bbox.x": [
           "abs(v - (41.673 if lilypond == '2.24' else 42.198)) < 0.001"
@@ -197,14 +197,14 @@
         ],
         "type": [
           "== 'stem'",
-          "order('st-4-0.000-0') > order('nh-4-0.000-72-0')",
-          "order('st-4-0.000-0') > order('nh-4-0.000-76-0')"
+          "order('st-4-0.000-0') < order('nh-4-0.000-72-0')",
+          "order('st-4-0.000-0') < order('nh-4-0.000-76-0')"
         ]
       }
     },
     {
       "id": "st-4-0.250-0",
-      "description": "hollow chord C#5-F5: drawn after its heads, at the same place, length and thickness as in stems-behind-heads.ly",
+      "description": "hollow chord C#5-F5: drawn before its heads, at the same place, length and thickness as in stems-behind-heads.ly",
       "expect": {
         "visual.bbox.x": [
           "abs(v - (44.108 if lilypond == '2.24' else 44.633)) < 0.001"
@@ -220,14 +220,14 @@
         ],
         "type": [
           "== 'stem'",
-          "order('st-4-0.250-0') > order('nh-4-0.250-73-0')",
-          "order('st-4-0.250-0') > order('nh-4-0.250-77-0')"
+          "order('st-4-0.250-0') < order('nh-4-0.250-73-0')",
+          "order('st-4-0.250-0') < order('nh-4-0.250-77-0')"
         ]
       }
     },
     {
       "id": "st-4-0.500-0",
-      "description": "beamed eighth C5: drawn after its head, at the same place, length and thickness as in stems-behind-heads.ly",
+      "description": "beamed eighth C5: drawn before its head, at the same place, length and thickness as in stems-behind-heads.ly",
       "expect": {
         "visual.bbox.x": [
           "abs(v - (46.473 if lilypond == '2.24' else 46.998)) < 0.001"
@@ -243,13 +243,13 @@
         ],
         "type": [
           "== 'stem'",
-          "order('st-4-0.500-0') > order('nh-4-0.500-72-0')"
+          "order('st-4-0.500-0') < order('nh-4-0.500-72-0')"
         ]
       }
     },
     {
       "id": "st-4-0.625-0",
-      "description": "beamed eighth C#5 (hollow): drawn after its head, at the same place, length and thickness as in stems-behind-heads.ly",
+      "description": "beamed eighth C#5 (hollow): drawn before its head, at the same place, length and thickness as in stems-behind-heads.ly",
       "expect": {
         "visual.bbox.x": [
           "abs(v - (48.307 if lilypond == '2.24' else 48.831)) < 0.001"
@@ -265,13 +265,13 @@
         ],
         "type": [
           "== 'stem'",
-          "order('st-4-0.625-0') > order('nh-4-0.625-73-0')"
+          "order('st-4-0.625-0') < order('nh-4-0.625-73-0')"
         ]
       }
     },
     {
       "id": "st-4-0.750-0",
-      "description": "beamed eighth D5: drawn after its head, at the same place, length and thickness as in stems-behind-heads.ly",
+      "description": "beamed eighth D5: drawn before its head, at the same place, length and thickness as in stems-behind-heads.ly",
       "expect": {
         "visual.bbox.x": [
           "abs(v - (50.14 if lilypond == '2.24' else 50.665)) < 0.001"
@@ -287,13 +287,13 @@
         ],
         "type": [
           "== 'stem'",
-          "order('st-4-0.750-0') > order('nh-4-0.750-74-0')"
+          "order('st-4-0.750-0') < order('nh-4-0.750-74-0')"
         ]
       }
     },
     {
       "id": "st-4-0.875-0",
-      "description": "beamed eighth D#5 (hollow): drawn after its head, at the same place, length and thickness as in stems-behind-heads.ly",
+      "description": "beamed eighth D#5 (hollow): drawn before its head, at the same place, length and thickness as in stems-behind-heads.ly",
       "expect": {
         "visual.bbox.x": [
           "abs(v - (51.974 if lilypond == '2.24' else 52.498)) < 0.001"
@@ -309,7 +309,7 @@
         ],
         "type": [
           "== 'stem'",
-          "order('st-4-0.875-0') > order('nh-4-0.875-75-0')"
+          "order('st-4-0.875-0') < order('nh-4-0.875-75-0')"
         ]
       }
     }

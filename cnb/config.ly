@@ -520,7 +520,8 @@
 %%
 %% When #t (FALSE-HOLLOW):
 %%   The outer shape is drawn filled in the notehead color, then the
-%%   hollow cutout is drawn filled in WHITE on top. This "paints over"
+%%   hollow cutout is drawn filled in WHITE (cnb:false-hollow-color) on
+%%   top. This "paints over"
 %%   the center, hiding anything underneath (including staff lines).
 %%
 %% WHEN TO USE EACH:
@@ -531,21 +532,15 @@
 %%     The white overlay gives clean, crisp edges.
 #(define cnb:false-hollow #f)
 
-%% Whether each stem is drawn over its notehead or under it.
-%%
-%% When #f (the default):
-%%   The stem is drawn over its notehead (Stem.layer 1000, cnb/layout.ly),
-%%   so a stem anchored at the head's centre stays visible across a
-%%   hollow, true or false.
-%%
-%% When #t:
-%%   The stem is drawn under its notehead and under a false hollow's white
-%%   overlay (Stem.layer 997), still over the staff lines. Meant for stems
-%%   anchored at a head's edge: a stem anchored at the head's centre is
-%%   then hidden by its head. A chord's, a beamed note's and a repeated
-%%   minim's stems follow it; flags and beams do not.
-%%
-%% A value that is not a boolean warns and reads as #f.
+%% The colour of a false hollow's overlay, on a notehead and on a key
+%% signature's mark: the page's colour, white by default, for a score set
+%% on a tinted page. A "#RRGGBB" string, as the registered colours are
+%% written; another value warns, naming the variable, and reads as white.
+#(define cnb:false-hollow-color "#ffffff")
+
+%% RETIRED in 1.13.0, no longer read: every stem is drawn behind its
+%% heads (Stem.layer 997, cnb/layout.ly). Kept bound so a file exported
+%% by Configurator 1.4.0 that sets it still compiles.
 #(define cnb:stems-behind-heads #f)
 
 %% Where on its notehead each stem attaches: the middle or the side.

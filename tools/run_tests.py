@@ -55,6 +55,8 @@ ASSERTION EXPRESSIONS:
         measures — Measure boundaries dict
         lilypond — The LilyPond version under test, 'X.Y' (PATH's
                    lilypond's when no --lilypond-version is given)
+        fills, inside_depth, uncovered — Helpers reading the render's
+                   drawn shapes (see make_eval_namespace)
 
     All standard Python operators and builtins (abs, min, max, round,
     len, str, float, int, isinstance, etc.) are available.
@@ -97,7 +99,7 @@ from pathlib import Path
 TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TOOLS_DIR)
 
-from harvest_svg import harvest, configure_output
+from harvest_svg import harvest, configure_output, drawn_shapes
 
 PROJECT_ROOT = os.path.dirname(TOOLS_DIR)
 
@@ -187,8 +189,123 @@ def make_order_helper(harvested):
     return order
 
 
+# =========================================================================
+#  GEOMETRY HELPERS (read from the render's SVG)
+# =========================================================================
+
+SAMPLE_STEP = 0.005  # staff spaces between sampled points
+NEAR = 0.01          # edges farther than this from a sampled region are skipped
+
+
+def _edges(polygons):
+    return [(p[k - 1], p[k]) for p in polygons for k in range(len(p))]
+
+
+def _covers(x, y, edges):
+    """Whether (x, y) lies inside the union of the polygons whose edges
+    these are, each polygon filled (a vertical ray's crossings, even-odd
+    per polygon, summed over all of them: a point inside any one has an
+    odd count from it). The edges are grouped by polygon."""
+    for poly_edges in edges:
+        inside = False
+        for (x1, y1), (x2, y2) in poly_edges:
+            if (x1 > x) != (x2 > x):
+                if y1 + (x - x1) * (y2 - y1) / (x2 - x1) > y:
+                    inside = not inside
+        if inside:
+            return True
+    return False
+
+
+def _distance(x, y, edges):
+    best = math.inf
+    for poly_edges in edges:
+        for (x1, y1), (x2, y2) in poly_edges:
+            dx, dy = x2 - x1, y2 - y1
+            length2 = dx * dx + dy * dy
+            t = 0.0 if length2 == 0 else max(0.0, min(1.0, ((x - x1) * dx + (y - y1) * dy) / length2))
+            best = min(best, math.hypot(x - x1 - t * dx, y - y1 - t * dy))
+    return best
+
+
+def _near(edges, x0, x1, y0, y1):
+    """Each polygon's edges, the polygons with no edge within NEAR of the
+    box dropped; a polygon is kept whole, so _covers stays exact."""
+    def close(edge):
+        (ax, ay), (bx, by) = edge
+        return (min(ax, bx) <= x1 + NEAR and max(ax, bx) >= x0 - NEAR
+                and min(ay, by) <= y1 + NEAR and max(ay, by) >= y0 - NEAR)
+    return [poly for poly in edges if any(close(e) for e in poly)]
+
+
+def _grid(x0, x1, y0, y1):
+    nx = max(1, math.ceil((x1 - x0) / SAMPLE_STEP))
+    ny = max(1, math.ceil((y1 - y0) / SAMPLE_STEP))
+    for i in range(nx + 1):
+        for j in range(ny + 1):
+            yield (x0 + (x1 - x0) * i / nx, y0 + (y1 - y0) * j / ny)
+
+
+def _along(polygons):
+    for (x1, y1), (x2, y2) in _edges(polygons):
+        n = max(1, math.ceil(math.hypot(x2 - x1, y2 - y1) / SAMPLE_STEP))
+        for k in range(n):
+            yield (x1 + (x2 - x1) * k / n, y1 + (y2 - y1) * k / n)
+
+
+def make_geometry_helpers(load_shapes):
+    """The fills(), inside_depth() and uncovered() helpers, reading the
+    render's drawn shapes (harvest_svg.drawn_shapes) through load_shapes
+    the first time one is called. Distances are in SVG units, which are
+    staff spaces in LilyPond's SVG output, and are exact below NEAR."""
+    cache = {}
+
+    def shapes(element_id):
+        if "shapes" not in cache:
+            cache["shapes"] = load_shapes()
+        if element_id not in cache["shapes"]:
+            raise ValueError(f"Element '{element_id}' not found")
+        return cache["shapes"][element_id]
+
+    def polygons(element_id):
+        return [poly for _, polys in shapes(element_id) for poly in polys]
+
+    def grouped(ids):
+        return [_edges([poly]) for i in ids for poly in polygons(i)]
+
+    def fills(element_id):
+        return [fill for fill, _ in shapes(element_id)]
+
+    def inside_depth(element_id, head_ids):
+        own = polygons(element_id)
+        if not own:
+            return 0.0
+        xs = [x for p in own for x, _ in p]
+        ys = [y for p in own for _, y in p]
+        box = (min(xs), max(xs), min(ys), max(ys))
+        heads = _near(grouped(head_ids), *box)
+        own_edges = [_edges([p]) for p in own]
+        points = [pt for pt in _grid(*box) if _covers(*pt, own_edges)]
+        points += list(_along(own))
+        return max([min(_distance(*pt, heads), NEAR)
+                    for pt in points if _covers(*pt, heads)], default=0.0)
+
+    def uncovered(element_id, head_ids, x, y, w, h):
+        box = (x, x + w, y, y + h)
+        heads = _near(grouped(head_ids), *box)
+        own = [_edges([p]) for p in polygons(element_id)]
+        worst = 0.0
+        for pt in _grid(*box):
+            if _covers(*pt, own) or _covers(*pt, heads):
+                continue
+            worst = max(worst, min(_distance(*pt, heads), _distance(*pt, own), NEAR))
+        return worst
+
+    return {"fills": fills, "inside_depth": inside_depth, "uncovered": uncovered}
+
+
 def make_eval_namespace(v, elements_by_id, harvested,
-                        lilypond=BASELINE_VERSION):
+                        lilypond=BASELINE_VERSION, geometry=None):
     """Build the restricted namespace for eval().
 
     Includes:
@@ -200,6 +317,16 @@ def make_eval_namespace(v, elements_by_id, harvested,
       - staff: staff geometry
       - measures: measure boundaries
       - lilypond: the LilyPond version under test, 'X.Y'
+      - from geometry (make_geometry_helpers), read from the render's SVG:
+        fills(id), the fill colours of an element's drawing primitives in
+        document order; inside_depth(id, head_ids), the greatest depth to
+        which a sampled point of the element's drawn polygons lies inside
+        the union of the heads' polygons (each closed subpath filled), 0
+        when none does; uncovered(id, head_ids, x, y, w, h), the greatest
+        distance outside every head polygon, and from the element's own
+        polygons, of a sampled point of the rectangle that the element
+        does not cover, 0 when none. Both distances are staff spaces,
+        exact below 0.01 (NEAR).
       - Safe builtins only (no os, subprocess, etc.)
     """
     safe_builtins = {
@@ -224,6 +351,7 @@ def make_eval_namespace(v, elements_by_id, harvested,
     }
 
     return {
+        **(geometry or {}),
         "__builtins__": safe_builtins,
         "v": v,
         "el": elements_by_id,
@@ -261,7 +389,7 @@ def eval_expression(expr_raw, namespace):
 
 
 def check_element_assertions(element, assertion, elements_by_id, harvested,
-                             lilypond=BASELINE_VERSION):
+                             lilypond=BASELINE_VERSION, geometry=None):
     """Check all property assertions for a single element.
 
     Returns a list of result dicts, one per expression evaluated.
@@ -279,7 +407,8 @@ def check_element_assertions(element, assertion, elements_by_id, harvested,
         v = v_raw if found else None
 
         # Build eval namespace with this v
-        ns = make_eval_namespace(v, elements_by_id, harvested, lilypond)
+        ns = make_eval_namespace(v, elements_by_id, harvested, lilypond,
+                                 geometry)
 
         # Evaluate each expression
         for i, expr in enumerate(expressions):
@@ -580,6 +709,8 @@ def run_single_test(spec_path, verbose=False, update_baselines=False,
     print(f"  Harvested: {element_count} elements, "
           f"{len(harvested.get('measures', {}))} measures")
 
+    geometry = make_geometry_helpers(lambda: drawn_shapes(svg_path))
+
     # Build lookup by id
     elements_by_id = {}
     for el in harvested.get("elements", []):
@@ -631,7 +762,7 @@ def run_single_test(spec_path, verbose=False, update_baselines=False,
         # --- Evaluate all expressions for this element ---
         results = check_element_assertions(
             actual, assertion, elements_by_id, harvested,
-            version or BASELINE_VERSION)
+            version or BASELINE_VERSION, geometry)
 
         all_passed = all(r["passed"] for r in results)
 

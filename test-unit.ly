@@ -3011,40 +3011,149 @@
 
 
 %% =========================================================================
-%%  stems.ly — cnb:stems-behind-heads and the stem's layer
+%%  config.ly — cnb:stems-behind-heads, retired
 %% =========================================================================
 
-#(cnb:test-group "stems.ly — cnb:stems-behind-heads and cnb:stem-layer")
+#(cnb:test-group "config.ly — cnb:stems-behind-heads, retired")
 
-#(cnb:assert-equal "cnb:stems-behind-heads defaults to #f"
+%% Every stem is drawn behind its heads (Stem.layer 997, cnb/layout.ly);
+%% the variable stays bound so a file that sets it still compiles.
+#(cnb:assert-equal "cnb:stems-behind-heads is still bound, #f"
    cnb:stems-behind-heads #f)
+
+
+%% =========================================================================
+%%  stems.ly — the stem clipped to its heads' outlines
+%% =========================================================================
+
+#(cnb:test-group "stems.ly — outlines and the strip clip")
+
+#(define (cnb:test-near? a b) (< (abs (- a b)) 1e-9))
+#(define (cnb:test-points-near? ps qs)
+   (and (= (length ps) (length qs))
+        (every (lambda (p q) (and (cnb:test-near? (car p) (car q))
+                                  (cnb:test-near? (cdr p) (cdr q))))
+               ps qs)))
+#(define cnb:test-square
+   (make-path-stencil '(moveto 0 0 lineto 1 0 lineto 1 1 lineto 0 1 closepath)
+                      0.0001 1 1 #t))
+
+#(cnb:assert-true "a path's outline is its points"
+   (cnb:test-points-near?
+     (car (cnb:stencil-outlines cnb:test-square))
+     '((0 . 0) (1 . 0) (1 . 1) (0 . 1))))
+#(cnb:assert-true "a translated and scaled path's outline is moved and sized"
+   (cnb:test-points-near?
+     (car (cnb:stencil-outlines
+            (ly:stencil-translate (ly:stencil-scale cnb:test-square 2 0.5)
+                                  '(3 . 4))))
+     '((3 . 4) (5 . 4) (5 . 4.5) (3 . 4.5))))
+#(cnb:assert-equal "two subpaths are two outlines"
+   (length (cnb:stencil-outlines
+             (make-path-stencil '(moveto 0 0 lineto 1 0 lineto 1 1 closepath
+                                  moveto 2 0 lineto 3 0 lineto 3 1 closepath)
+                                0.0001 1 1 #t)))
+   2)
+#(cnb:assert-true "a curve is flattened within 0.0002 of the curve"
+   ;; A quarter circle of radius 1, closed through the centre: the usual
+   ;; cubic is within 0.0003 of the circle.
+   (let ((poly (car (cnb:stencil-outlines
+                      (make-path-stencil
+                        '(moveto 1 0 curveto 1 0.5523 0.5523 1 0 1
+                          lineto 0 0 closepath)
+                        0.0001 1 1 #t)))))
+     (and (> (length poly) 8)
+          (every (lambda (p)
+                   (or (and (zero? (car p)) (<= (cdr p) 1))
+                       (< (abs (- (sqrt (+ (expt (car p) 2) (expt (cdr p) 2))) 1))
+                          0.0005)))
+                 poly))))
+#(cnb:assert-equal "a primitive that is not a path has no outline"
+   (cnb:stencil-outlines (make-circle-stencil 1 0.1 #t)) '())
+
+#(cnb:assert-true "no polygon: the rectangle"
+   (let ((parts (cnb:strip-outside 0 1 0 2 '())))
+     (and (= (length parts) 1)
+          (cnb:test-points-near? (car parts) '((0 . 0) (1 . 0) (1 . 2) (0 . 2))))))
+#(cnb:assert-true "a square across the strip: a part below and one above"
+   (let ((parts (cnb:strip-outside 0 1 0 3
+                  '(((-1 . 1) (2 . 1) (2 . 2) (-1 . 2))))))
+     (and (= (length parts) 2)
+          (cnb:test-points-near? (car parts) '((0 . 0) (1 . 0) (1 . 1) (0 . 1)))
+          (cnb:test-points-near? (cadr parts) '((0 . 2) (1 . 2) (1 . 3) (0 . 3))))))
+#(cnb:assert-true "two overlapping squares are cut once, as their union"
+   (let ((parts (cnb:strip-outside 0 1 0 4
+                  '(((-1 . 1) (2 . 1) (2 . 2.5) (-1 . 2.5))
+                    ((-1 . 2) (2 . 2) (2 . 3) (-1 . 3))))))
+     (and (= (length parts) 2)
+          (cnb:test-points-near? (car parts) '((0 . 0) (1 . 0) (1 . 1) (0 . 1)))
+          (cnb:test-points-near? (cadr parts) '((0 . 3) (1 . 3) (1 . 4) (0 . 4))))))
+#(cnb:assert-true "a slanted edge is followed exactly"
+   ;; A triangle whose top edge runs from (0, 1) to (1, 2).
+   (let ((parts (cnb:strip-outside 0 1 0 3
+                  '(((-1 . -1) (2 . -1) (2 . 3) (0 . 1) (-1 . 0))))))
+     (any (lambda (t)
+            (cnb:test-points-near? t '((0 . 1) (1 . 2) (1 . 3) (0 . 3))))
+          parts)))
+#(cnb:assert-equal "a polygon covering the strip leaves nothing"
+   (cnb:strip-outside 0 1 0 2 '(((-1 . -1) (2 . -1) (2 . 3) (-1 . 3))))
+   '())
+#(cnb:test-group "stencils.ly — cnb:false-hollow-color")
+
+#(cnb:assert-equal "cnb:false-hollow-color defaults to white"
+   cnb:false-hollow-color "#ffffff")
 #(cnb:assert-equal "the reader at the default"
-   (cnb:stems-behind-heads-setting) #f)
-#(cnb:assert-equal "#t reads as #t"
-   (cnb:with-continued-setting cnb:stems-behind-heads #t
-     cnb:stems-behind-heads-setting) #t)
-#(cnb:assert-equal "#f reads as #f"
-   (cnb:with-continued-setting cnb:stems-behind-heads #f
-     cnb:stems-behind-heads-setting) #f)
-#(cnb:assert-equal "'yes reads as #f"
-   (cnb:with-continued-setting cnb:stems-behind-heads 'yes
-     cnb:stems-behind-heads-setting) #f)
-#(cnb:assert-equal "1 reads as #f"
-   (cnb:with-continued-setting cnb:stems-behind-heads 1
-     cnb:stems-behind-heads-setting) #f)
-#(cnb:assert-true "a non-boolean is remembered as warned"
-   (and (member '(cnb:stems-behind-heads . yes) cnb:continued-lines-warned)
-        (member '(cnb:stems-behind-heads . 1) cnb:continued-lines-warned)))
-#(cnb:assert-equal "the stem's layer at the default is 1000"
-   (cnb:stem-layer #f) 1000)
-#(cnb:assert-equal "the stem's layer with the setting #t is 997"
-   (cnb:with-continued-setting cnb:stems-behind-heads #t
-     (lambda () (cnb:stem-layer #f))) 997)
-#(cnb:assert-equal "the stem's layer with a non-boolean is 1000"
-   (cnb:with-continued-setting cnb:stems-behind-heads 'yes
-     (lambda () (cnb:stem-layer #f))) 1000)
+   (cnb:false-hollow-color-setting) "#ffffff")
+#(cnb:assert-equal "a \"#RRGGBB\" string reads as set"
+   (cnb:with-continued-setting cnb:false-hollow-color "#f4ecd8"
+     cnb:false-hollow-color-setting)
+   "#f4ecd8")
+#(cnb:assert-true "a value that is not such a colour reads as white"
+   (every (lambda (bad)
+            (equal? (cnb:with-continued-setting cnb:false-hollow-color bad
+                      cnb:false-hollow-color-setting)
+                    "#ffffff"))
+          (list "f4ecd8" "#fff" 'white #f)))
+#(cnb:assert-true "each is remembered as warned"
+   (every (lambda (bad)
+            (member (cons 'cnb:false-hollow-color bad) cnb:continued-lines-warned))
+          (list "f4ecd8" "#fff" 'white #f)))
+#(define (cnb:test-colours expr)
+   ;; Every rgb list of a color expression in EXPR, in order (2.26 adds
+   ;; an alpha, which is left out).
+   (cond ((not (pair? expr)) '())
+         ((and (eq? (car expr) 'color) (pair? (cdr expr)))
+          (cons (list-head (cadr expr) 3) (cnb:test-colours (cddr expr))))
+         (else (append-map cnb:test-colours (filter pair? expr)))))
+#(define (cnb:test-false-hollow-colours)
+   (let ((saved cnb:false-hollow))
+     (set! cnb:false-hollow #t)
+     (let ((stencil (cnb:build-stencil-from-config
+                      (list (cons 'shape '((moveto 0 0) (lineto 1 0) (lineto 1 1) (closepath)))
+                            (cons 'color "#000000")
+                            (cons 'hollow '((moveto 0.2 0.2) (lineto 0.8 0.2) (lineto 0.8 0.8) (closepath)))))))
+       (set! cnb:false-hollow saved)
+       (cnb:test-colours (ly:stencil-expr stencil)))))
+#(cnb:assert-true "a false hollow's overlay carries the set colour, after the head's"
+   (let ((colours (cnb:with-continued-setting cnb:false-hollow-color "#ff0000"
+                    cnb:test-false-hollow-colours)))
+     (and (= (length colours) 2)
+          (equal? (map exact->inexact (car colours)) '(0.0 0.0 0.0))
+          (equal? (map exact->inexact (cadr colours)) '(1.0 0.0 0.0)))))
+#(cnb:assert-true "and white by default"
+   (equal? (map exact->inexact (cadr (cnb:test-false-hollow-colours)))
+           '(1.0 1.0 1.0)))
 #(cnb:assert-equal "the variable is restored"
-   cnb:stems-behind-heads #f)
+   cnb:false-hollow-color "#ffffff")
+
+#(cnb:test-group "stems.ly — outlines and the strip clip, continued")
+
+#(cnb:assert-true "the parts' area is the rectangle's less the cut"
+   (cnb:test-near?
+     (apply + (map cnb:trapezoid-area
+                   (cnb:strip-outside 0 1 0 3
+                     '(((-1 . 1) (2 . 1) (2 . 2) (-1 . 2))))))
+     2))
 
 
 %% =========================================================================

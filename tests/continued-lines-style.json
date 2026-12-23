@@ -89,13 +89,13 @@
     },
     {
       "id": "ll-cl-0--14-1",
-      "description": "a run of two, on the styled staff: the line at -14",
+      "description": "a run of two, on the styled staff: the line at -14, its height measured from the a alone on the same staff (nh-1-0.000-57-0, at the same pitch): nh-1-0.500-57-0 is on two staves, and which one prop() reads depends on drawing order",
       "expect": {
         "type": [
           "== 'continued-line'"
         ],
         "visual.bbox.y": [
-          "abs(v + prop('ll-cl-0--14-1', 'visual.bbox.h') / 2 - (prop('nh-1-0.500-57-0', 'visual.bbox.y') + prop('nh-1-0.500-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 0.875) < 0.01"
+          "abs(v + prop('ll-cl-0--14-1', 'visual.bbox.h') / 2 - (prop('nh-1-0.000-57-0', 'visual.bbox.y') + prop('nh-1-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 0.875) < 0.01"
         ],
         "visual.bbox.h": [
           "abs(v - 0.2) < 0.002"
@@ -113,13 +113,13 @@
     },
     {
       "id": "ll-cl-0--12-1",
-      "description": "a run of two, on the styled staff: the line at -12",
+      "description": "a run of two, on the styled staff: the line at -12, its height measured from the a alone on the same staff (nh-1-0.000-57-0, at the same pitch): nh-1-0.500-57-0 is on two staves, and which one prop() reads depends on drawing order",
       "expect": {
         "type": [
           "== 'continued-line'"
         ],
         "visual.bbox.y": [
-          "abs(v + prop('ll-cl-0--12-1', 'visual.bbox.h') / 2 - (prop('nh-1-0.500-57-0', 'visual.bbox.y') + prop('nh-1-0.500-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 0.875) < 0.01"
+          "abs(v + prop('ll-cl-0--12-1', 'visual.bbox.h') / 2 - (prop('nh-1-0.000-57-0', 'visual.bbox.y') + prop('nh-1-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 0.875) < 0.01"
         ],
         "visual.bbox.h": [
           "abs(v - 0.2) < 0.002"
@@ -137,13 +137,13 @@
     },
     {
       "id": "ll-cl-0--10-1",
-      "description": "a run of two, on the styled staff: the line at -10",
+      "description": "a run of two, on the styled staff: the line at -10, its height measured from the a alone on the same staff (nh-1-0.000-57-0, at the same pitch): nh-1-0.500-57-0 is on two staves, and which one prop() reads depends on drawing order",
       "expect": {
         "type": [
           "== 'continued-line'"
         ],
         "visual.bbox.y": [
-          "abs(v + prop('ll-cl-0--10-1', 'visual.bbox.h') / 2 - (prop('nh-1-0.500-57-0', 'visual.bbox.y') + prop('nh-1-0.500-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 0.875) < 0.01"
+          "abs(v + prop('ll-cl-0--10-1', 'visual.bbox.h') / 2 - (prop('nh-1-0.000-57-0', 'visual.bbox.y') + prop('nh-1-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 0.875) < 0.01"
         ],
         "visual.bbox.h": [
           "abs(v - 0.2) < 0.002"

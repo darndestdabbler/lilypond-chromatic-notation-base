@@ -304,34 +304,6 @@
       }
     },
     {
-      "id": "cl-1",
-      "type": "clef",
-      "data": {
-        "type": "clef",
-        "measure": "1"
-      },
-      "absolute": {
-        "x": 4.748,
-        "y": 12.691
-      },
-      "staff_relative": {
-        "measure": "1",
-        "system": 0,
-        "vertical": 0.3888,
-        "staff_spaces_from_center": -0.778,
-        "horizontal": 0.0
-      },
-      "visual": {
-        "shape_hash": "bbe3cc03973d",
-        "bbox": {
-          "x": 3.645,
-          "y": 12.691,
-          "w": 1.102,
-          "h": 0.5
-        }
-      }
-    },
-    {
       "id": "ts-1",
       "type": "time-signature",
       "data": {
@@ -356,6 +328,34 @@
           "y": 9.783,
           "w": 1.668,
           "h": 3.86
+        }
+      }
+    },
+    {
+      "id": "cl-1",
+      "type": "clef",
+      "data": {
+        "type": "clef",
+        "measure": "1"
+      },
+      "absolute": {
+        "x": 4.748,
+        "y": 12.691
+      },
+      "staff_relative": {
+        "measure": "1",
+        "system": 0,
+        "vertical": 0.3888,
+        "staff_spaces_from_center": -0.778,
+        "horizontal": 0.0
+      },
+      "visual": {
+        "shape_hash": "bbe3cc03973d",
+        "bbox": {
+          "x": 3.645,
+          "y": 12.691,
+          "w": 1.102,
+          "h": 0.5
         }
       }
     },
@@ -457,74 +457,6 @@
       }
     },
     {
-      "id": "nh-2-0.000-76-0",
-      "type": "notehead",
-      "data": {
-        "type": "notehead",
-        "measure": "2",
-        "beat": "0.000",
-        "midi": "76",
-        "pitch-class": "4",
-        "voice": "0",
-        "duration": "-1"
-      },
-      "absolute": {
-        "x": 22.624,
-        "y": 9.691
-      },
-      "staff_relative": {
-        "measure": "2",
-        "system": 0,
-        "vertical": 0.7222,
-        "staff_spaces_from_center": 1.555,
-        "horizontal": 0.1965
-      },
-      "visual": {
-        "color": "rgb(0.0000%, 0.0000%, 0.0000%)",
-        "path_hash": "3882faa2511e",
-        "bbox": {
-          "x": 21.874,
-          "y": 9.191,
-          "w": 4.0,
-          "h": 1.776
-        }
-      }
-    },
-    {
-      "id": "nh-5-0.000-76-0",
-      "type": "notehead",
-      "data": {
-        "type": "notehead",
-        "measure": "5",
-        "beat": "0.000",
-        "midi": "76",
-        "pitch-class": "4",
-        "voice": "0",
-        "duration": "-1"
-      },
-      "absolute": {
-        "x": 57.72,
-        "y": 9.691
-      },
-      "staff_relative": {
-        "measure": "5",
-        "system": 0,
-        "vertical": 0.7222,
-        "staff_spaces_from_center": 1.555,
-        "horizontal": 0.363
-      },
-      "visual": {
-        "color": "rgb(0.0000%, 0.0000%, 0.0000%)",
-        "path_hash": "3882faa2511e",
-        "bbox": {
-          "x": 56.97,
-          "y": 9.191,
-          "w": 4.0,
-          "h": 1.776
-        }
-      }
-    },
-    {
       "id": "nh-4-0.000-73-0",
       "type": "notehead",
       "data": {
@@ -589,6 +521,74 @@
           "y": 9.191,
           "w": 1.5,
           "h": 1.0
+        }
+      }
+    },
+    {
+      "id": "nh-5-0.000-76-0",
+      "type": "notehead",
+      "data": {
+        "type": "notehead",
+        "measure": "5",
+        "beat": "0.000",
+        "midi": "76",
+        "pitch-class": "4",
+        "voice": "0",
+        "duration": "-1"
+      },
+      "absolute": {
+        "x": 57.72,
+        "y": 9.691
+      },
+      "staff_relative": {
+        "measure": "5",
+        "system": 0,
+        "vertical": 0.7222,
+        "staff_spaces_from_center": 1.555,
+        "horizontal": 0.363
+      },
+      "visual": {
+        "color": "rgb(0.0000%, 0.0000%, 0.0000%)",
+        "path_hash": "3882faa2511e",
+        "bbox": {
+          "x": 56.97,
+          "y": 9.191,
+          "w": 4.0,
+          "h": 1.776
+        }
+      }
+    },
+    {
+      "id": "nh-2-0.000-76-0",
+      "type": "notehead",
+      "data": {
+        "type": "notehead",
+        "measure": "2",
+        "beat": "0.000",
+        "midi": "76",
+        "pitch-class": "4",
+        "voice": "0",
+        "duration": "-1"
+      },
+      "absolute": {
+        "x": 22.624,
+        "y": 9.691
+      },
+      "staff_relative": {
+        "measure": "2",
+        "system": 0,
+        "vertical": 0.7222,
+        "staff_spaces_from_center": 1.555,
+        "horizontal": 0.1965
+      },
+      "visual": {
+        "color": "rgb(0.0000%, 0.0000%, 0.0000%)",
+        "path_hash": "3882faa2511e",
+        "bbox": {
+          "x": 21.874,
+          "y": 9.191,
+          "w": 4.0,
+          "h": 1.776
         }
       }
     }

@@ -166,6 +166,14 @@ captured at acknowledge time.")
    "#t when this notehead's config repeats the head (repeat not #f),
 captured at acknowledge time.")
 
+%% The head's stencil before an off-key mark is added to it
+%% (cnb:apply-off-key-mark, cnb/off-key.ly): the outline a stem is
+%% clipped to (cnb:clipped-stem-stencil, cnb/stems.ly). Unset when the
+%% head carries no mark, and the stencil itself is the outline.
+#(cnb:define-grob-property 'cnb-head-outline ly:stencil?
+   "This notehead's stencil before its off-key mark was added, the
+outline its stem is clipped to.")
+
 %% The offset applier, run from Stem.before-line-breaking (cnb/layout.ly).
 %%
 %% TIMING IS THE POINT: grobs must NOT be mutated while a property is

@@ -54,12 +54,23 @@
 %%
 %%  FALSE-HOLLOW MODE:
 %%    When cnb:false-hollow is #t, we DON'T combine the paths.
-%%    Instead we build two separate stencils (shape + white overlay)
+%%    Instead we build two separate stencils (shape + an overlay in
+%%    cnb:false-hollow-color, white by default)
 %%    and stack them. This is used for angular shapes (diamonds/kites)
 %%    where the winding-based hollow can produce visual artifacts at
 %%    sharp corners.
 %%
 %% ============================================================================
+
+
+%% cnb:false-hollow-color: a "#RRGGBB" string; another value warns once,
+%% naming the variable, and reads as white (cnb:continued-line-checked,
+%% cnb/continued-lines.ly). Read when a stencil is built.
+#(define (cnb:false-hollow-color-setting)
+   (cnb:continued-line-checked
+     'cnb:false-hollow-color cnb:false-hollow-color
+     (lambda (v) (and v (cnb:hex-color-or-false? v)))
+     "a \"#RRGGBB\" string" "#ffffff"))
 
 
 %% ---------------------------------------------------------------------------
@@ -100,15 +111,17 @@
                (raw          (make-path-stencil combined 0.0001 1 1 #t)))
           (ly:stencil-in-color raw r g b)))
 
-       ;; FALSE HOLLOW: white overlay on top of colored shape
+       ;; FALSE HOLLOW: an overlay in the page's colour
+       ;; (cnb:false-hollow-color) on top of the colored shape
        ((and hollow-path cnb:false-hollow)
         (let* ((shape-flat   (cnb:flatten-path shape-path))
                (hollow-flat  (cnb:flatten-path hollow-path))
                (shape-raw    (make-path-stencil shape-flat 0.0001 1 1 #t))
                (hollow-raw   (make-path-stencil hollow-flat 0.0001 1 1 #t))
                (shape-col    (ly:stencil-in-color shape-raw r g b))
-               (hollow-white (ly:stencil-in-color hollow-raw 1.0 1.0 1.0)))
-          (ly:stencil-add shape-col hollow-white)))
+               (hollow-col   (cnb:colorize-stencil
+                               hollow-raw (cnb:false-hollow-color-setting))))
+          (ly:stencil-add shape-col hollow-col)))
 
        ;; SOLID: no hollow at all
        (else

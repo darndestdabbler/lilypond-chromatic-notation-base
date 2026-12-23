@@ -563,6 +563,7 @@
                                   mag
                                   cnb:semitones-per-staff-space
                                   cnb:get-pitch-staff-position
+                                  cnb:false-hollow-color
                                   cnb:keysig-tonic-octave
                                   cnb:keysig-bar-color
                                   cnb:keysig-bar-thickness
@@ -610,6 +611,7 @@
                                        cnb:semitones-per-staff-space
                                        cnb:get-pitch-staff-position
                                        cnb:false-hollow
+                                       cnb:false-hollow-color
                                        cnb:ledgers-by-semitone))
                 (cached          (assoc-ref cnb:keysig-marks-stencil-cache cache-key)))
            (or cached

@@ -161,8 +161,12 @@
      (if (and (ly:stencil? stencil)
               (ly:stencil? flag-stencil)
               (not (ly:stencil-empty? flag-stencil)))
-         (ly:grob-set-property! grob 'stencil
-               (ly:stencil-add stencil flag-stencil)))))
+         (begin
+           ;; The head's outline without the mark, which the stem is
+           ;; clipped to (cnb:clipped-stem-stencil, cnb/stems.ly).
+           (ly:grob-set-property! grob 'cnb-head-outline stencil)
+           (ly:grob-set-property! grob 'stencil
+                 (ly:stencil-add stencil flag-stencil))))))
 
 
 %% ---------------------------------------------------------------------------

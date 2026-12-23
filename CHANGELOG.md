@@ -33,6 +33,48 @@
   changes: no golden or harvest changed.
   `docs/session-sets/053-stem-place/configurator-handoff.md` is the
   Configurator's record.
+- **Every score's stems now draw behind the heads** (`Stem.layer` 997,
+  under the noteheads and ledgers, over the staff lines), with no
+  setting, since a stem has a thickness and, drawn over a coloured head,
+  hides part of it. And each stem is clipped: it is drawn only where it
+  lies outside the outline of every notehead on it, its own head, each
+  head of a chord and each head of a repeated minim's group, so nothing
+  of it shows inside a true hollow or under a false one. The outline is
+  the head as drawn (sized, magnified, placed), without its off-key mark.
+  Only the drawing changes: the stem keeps LilyPond's extents, so its
+  attachment, length, the spacing, beams and flags are as before. A stem
+  wholly inside its heads draws nothing and warns nothing; a
+  conventional LilyPond notehead is drawn as LilyPond draws it.
+- `cnb:stems-behind-heads` (1.12.0) is retired: still bound, so a file
+  exported by Configurator 1.4.0 that sets it still compiles, and no
+  longer read.
+- New setting `cnb:false-hollow-color`, `"#ffffff"` by default: the
+  colour of a false hollow's overlay on a notehead and on the key
+  signature's heads, for a score set on a tinted page. A value that is
+  not a `"#RRGGBB"` string warns once, naming the variable, and reads as
+  white.
+- Every golden and harvest with a stem changed in drawing order and,
+  where a stem crossed a head, in the stem's drawn shape; five stemless
+  ones changed only in their time signature and clef's drawing order.
+  None moved: every element's position and extent is within 0.001 staff
+  spaces of 1.12.0's, every stem's drawn box inside its old one, on
+  LilyPond 2.24 and 2.26. The session-50 specs now hold every stem
+  before its head whether the old setting is `#t`, `#f` or unset
+  (`tests/stems-behind-heads-unset.ly` is new), and the stem-centre
+  specs hold its stems clipped.
+- New specs: `tests/stem-clipped` and `tests/stem-clipped-false-hollow`,
+  one music file (`tests/stem-clipped-music.ily`): middle and side stems
+  on solid and hollow heads, a chord of four heads, two hollow, its stem
+  behind three, a beamed run, repeated minims, a head sized by its shape
+  and magnified heads; each stem's drawn pieces outside every head's
+  outline and covering the rest of the stem within 0.001 staff spaces,
+  and the false hollows' overlays in the set colour, on 2.24 and 2.26.
+  The test runner gains `fills()`, `inside_depth()` and `uncovered()`,
+  which read an element's drawn shapes from the render's SVG
+  (`harvest_svg.drawn_shapes`).
+- The example scores' PDFs and previews are re-engraved with LilyPond
+  2.24.2. `docs/session-sets/054-stems-clipped/configurator-handoff.md`
+  is the Configurator's record.
 
 ## 1.12.0
 

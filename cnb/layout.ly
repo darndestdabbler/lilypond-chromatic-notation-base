@@ -101,14 +101,16 @@
 
     %% --- STEM PROPERTIES ---
 
-    %% Draw stems ABOVE noteheads (1000). A stem anchored inside its head
-    %% (a centre anchor, '(0 . 0)) crosses the head, and on a hollow head
-    %% the hole: drawn under the head, it would be hidden by the head's
-    %% ring and, in false-hollow mode, by the white overlay. With
-    %% cnb:stems-behind-heads #t, for stems anchored at a head's edge,
-    %% they are drawn under it (997): below NoteHead 999 and
-    %% LedgerLineSpanner 998, above the staff lines (cnb/stems.ly).
-    \override Stem.layer = #cnb:stem-layer
+    %% Draw every stem BEHIND the noteheads (997): below NoteHead 999 and
+    %% LedgerLineSpanner 998, above the staff lines. A stem has a
+    %% thickness, and drawn over a coloured head it hides part of the
+    %% head, even at the head's side.
+    \override Stem.layer = #997
+
+    %% And draw each stem only outside the outline of every head on it,
+    %% so none of it shows inside a true hollow or under a false one; its
+    %% extents, and so the spacing, stay LilyPond's (cnb/stems.ly).
+    \override Stem.stencil = #cnb:clipped-stem-stencil
 
     %% Prevent stems from extending beyond the staff for short notes.
     %% (In chromatic notation, the "natural" stem extension rules from

@@ -42,6 +42,7 @@ import os
 import json
 import re
 import hashlib
+import math
 import argparse
 import xml.etree.ElementTree as ET
 
@@ -442,6 +443,152 @@ def _bbox_from_path_local(d):
     xs = [c[0] for c in coords]
     ys = [c[1] for c in coords]
     return {"min_x": min(xs), "min_y": min(ys), "max_x": max(xs), "max_y": max(ys)}
+
+
+# =========================================================================
+#  DRAWN SHAPES (polygons and fills, for geometric spec helpers)
+# =========================================================================
+
+FLATNESS = 0.0002
+
+_PATH_TOKEN = re.compile(
+    r'[MmLlCcQqHhVvZz]|[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?')
+
+
+def _flatten_bezier(points, tolerance, out):
+    """Append to out the end points of line segments within tolerance of
+    the Bezier curve with control points points (its start excluded)."""
+    start, end = points[0], points[-1]
+    dx, dy = end[0] - start[0], end[1] - start[1]
+    length = math.hypot(dx, dy)
+    if length == 0:
+        flat = max(math.hypot(p[0] - start[0], p[1] - start[1])
+                   for p in points[1:-1])
+    else:
+        flat = max(abs((p[0] - start[0]) * dy - (p[1] - start[1]) * dx)
+                   / length for p in points[1:-1])
+    if flat <= tolerance:
+        out.append(end)
+        return
+    # de Casteljau at t = 1/2
+    levels = [points]
+    while len(levels[-1]) > 1:
+        prev = levels[-1]
+        levels.append([((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+                       for a, b in zip(prev, prev[1:])])
+    _flatten_bezier([lvl[0] for lvl in levels], tolerance, out)
+    _flatten_bezier([lvl[-1] for lvl in reversed(levels)], tolerance, out)
+
+
+def path_polygons(d, tolerance=FLATNESS):
+    """The subpaths of an SVG path d-string as lists of (x, y), in local
+    coordinates, each read as closed, with curves flattened to within
+    tolerance. Handles M L H V C Q Z, absolute and relative."""
+    tokens = _PATH_TOKEN.findall(d)
+    polygons, current = [], []
+    cx = cy = 0.0
+    i, command = 0, None
+
+    def numbers(n):
+        return [float(t) for t in tokens[i:i + n]]
+
+    while i < len(tokens):
+        if tokens[i].isalpha():
+            command = tokens[i]
+            i += 1
+            if command in "Zz":
+                if current:
+                    polygons.append(current)
+                    cx, cy = current[0]
+                current = []
+                continue
+        if command is None:
+            i += 1
+            continue
+        rel = command.islower()
+        op = command.upper()
+        size = {"M": 2, "L": 2, "H": 1, "V": 1, "C": 6, "Q": 4}.get(op)
+        if size is None or i + size > len(tokens):
+            break
+        args = numbers(size)
+        i += size
+        if op == "M":
+            if current:
+                polygons.append(current)
+            x, y = (cx + args[0], cy + args[1]) if rel else args
+            current = [(x, y)]
+            cx, cy = x, y
+            command = "l" if rel else "L"
+        elif op in "LHV":
+            if op == "L":
+                x, y = (cx + args[0], cy + args[1]) if rel else args
+            elif op == "H":
+                x, y = (cx + args[0] if rel else args[0]), cy
+            else:
+                x, y = cx, (cy + args[0] if rel else args[0])
+            current.append((x, y))
+            cx, cy = x, y
+        else:
+            pts = [(cx + args[k], cy + args[k + 1]) if rel
+                   else (args[k], args[k + 1]) for k in range(0, size, 2)]
+            if not current:
+                current = [(cx, cy)]
+            _flatten_bezier([(cx, cy)] + pts, tolerance, current)
+            cx, cy = pts[-1]
+    if current:
+        polygons.append(current)
+    return [p for p in polygons if len(p) >= 3]
+
+
+def _primitive_polygons(prim, tag):
+    """A primitive's closed subpaths in its local coordinates."""
+    try:
+        if tag == "path":
+            return path_polygons(prim.get("d", ""))
+        if tag == "rect":
+            x, y = float(prim.get("x", 0)), float(prim.get("y", 0))
+            w, h = float(prim.get("width", 0)), float(prim.get("height", 0))
+            return [[(x, y), (x + w, y), (x + w, y + h), (x, y + h)]]
+        if tag == "polygon":
+            points = _parse_points(prim.get("points", ""))
+            return [points] if len(points) >= 3 else []
+    except (ValueError, TypeError):
+        pass
+    return []
+
+
+def _shapes_under(element, transform, color, out):
+    for child in element:
+        tag = get_tag_local(child)
+        tf = compose_transforms(transform, parse_transform(child.get("transform", "")))
+        here = child.get("color") or color
+        if tag in DRAWING_TAGS:
+            fill = child.get("fill")
+            if not fill or fill == "currentColor":
+                fill = here
+            sx, sy, tx, ty = tf
+            polygons = [[(sx * x + tx, sy * y + ty) for x, y in poly]
+                        for poly in _primitive_polygons(child, tag)]
+            out.append((normalize_color(fill) if fill else None, polygons))
+        _shapes_under(child, tf, here, out)
+
+
+def drawn_shapes(svg_path):
+    """For each element of the SVG with an id, its drawing primitives in
+    document order, each as (fill, polygons): the fill normalised as
+    normalize_color does (currentColor read from the nearest color
+    attribute), and the primitive's closed subpaths in absolute SVG
+    coordinates, curves flattened to within FLATNESS. Text and other
+    primitives without an outline have no polygons."""
+    shapes = {}
+    for element in ET.parse(svg_path).getroot().iter():
+        el_id = element.get("id")
+        if el_id and el_id not in shapes:
+            out = []
+            _shapes_under(element, (1.0, 1.0, 0.0, 0.0),
+                          element.get("color"), out)
+            shapes[el_id] = out
+    return shapes
 
 
 # =========================================================================

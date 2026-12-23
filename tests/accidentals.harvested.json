@@ -244,6 +244,246 @@
       }
     },
     {
+      "id": "st-1-0.000-0",
+      "type": "stem",
+      "data": {
+        "type": "stem",
+        "measure": "1",
+        "beat": "0.000",
+        "voice": "0"
+      },
+      "absolute": {
+        "x": 14.197,
+        "y": 10.045
+      },
+      "staff_relative": {
+        "measure": "1",
+        "system": 0,
+        "vertical": 0.5012,
+        "staff_spaces_from_center": 0.005,
+        "horizontal": 0.2219
+      },
+      "visual": {
+        "path_hash": "7e48722c7860",
+        "bbox": {
+          "x": 14.132,
+          "y": 12.545,
+          "w": 0.13,
+          "h": 3.5
+        }
+      }
+    },
+    {
+      "id": "st-1-0.500-0",
+      "type": "stem",
+      "data": {
+        "type": "stem",
+        "measure": "1",
+        "beat": "0.500",
+        "voice": "0"
+      },
+      "absolute": {
+        "x": 18.593,
+        "y": 10.045
+      },
+      "staff_relative": {
+        "measure": "1",
+        "system": 0,
+        "vertical": 0.5012,
+        "staff_spaces_from_center": 0.005,
+        "horizontal": 0.6277
+      },
+      "visual": {
+        "path_hash": "68abffe2be78",
+        "bbox": {
+          "x": 18.528,
+          "y": 11.545,
+          "w": 0.13,
+          "h": 3.5
+        }
+      }
+    },
+    {
+      "id": "st-2-0.250-0",
+      "type": "stem",
+      "data": {
+        "type": "stem",
+        "measure": "2",
+        "beat": "0.250",
+        "voice": "0"
+      },
+      "absolute": {
+        "x": 27.999,
+        "y": 10.045
+      },
+      "staff_relative": {
+        "measure": "2",
+        "system": 0,
+        "vertical": 0.5012,
+        "staff_spaces_from_center": 0.005,
+        "horizontal": 0.44
+      },
+      "visual": {
+        "path_hash": "5aa2812020ca",
+        "bbox": {
+          "x": 27.934,
+          "y": 9.045,
+          "w": 0.13,
+          "h": 3.5
+        }
+      }
+    },
+    {
+      "id": "st-1-0.250-0",
+      "type": "stem",
+      "data": {
+        "type": "stem",
+        "measure": "1",
+        "beat": "0.250",
+        "voice": "0"
+      },
+      "absolute": {
+        "x": 16.395,
+        "y": 10.045
+      },
+      "staff_relative": {
+        "measure": "1",
+        "system": 0,
+        "vertical": 0.5012,
+        "staff_spaces_from_center": 0.005,
+        "horizontal": 0.4248
+      },
+      "visual": {
+        "path_hash": "a625545bfc34",
+        "bbox": {
+          "x": 16.33,
+          "y": 12.045,
+          "w": 0.13,
+          "h": 3.5
+        }
+      }
+    },
+    {
+      "id": "st-2-0.000-0",
+      "type": "stem",
+      "data": {
+        "type": "stem",
+        "measure": "2",
+        "beat": "0.000",
+        "voice": "0"
+      },
+      "absolute": {
+        "x": 25.801,
+        "y": 10.045
+      },
+      "staff_relative": {
+        "measure": "2",
+        "system": 0,
+        "vertical": 0.5012,
+        "staff_spaces_from_center": 0.005,
+        "horizontal": 0.26
+      },
+      "visual": {
+        "path_hash": "8784fbb09913",
+        "bbox": {
+          "x": 25.736,
+          "y": 9.545,
+          "w": 0.13,
+          "h": 3.5
+        }
+      }
+    },
+    {
+      "id": "st-2-0.750-0",
+      "type": "stem",
+      "data": {
+        "type": "stem",
+        "measure": "2",
+        "beat": "0.750",
+        "voice": "0"
+      },
+      "absolute": {
+        "x": 32.895,
+        "y": 10.045
+      },
+      "staff_relative": {
+        "measure": "2",
+        "system": 0,
+        "vertical": 0.5012,
+        "staff_spaces_from_center": 0.005,
+        "horizontal": 0.841
+      },
+      "visual": {
+        "path_hash": "2fc6ada68f07",
+        "bbox": {
+          "x": 32.83,
+          "y": 7.045,
+          "w": 0.13,
+          "h": 3.5
+        }
+      }
+    },
+    {
+      "id": "st-2-0.500-0",
+      "type": "stem",
+      "data": {
+        "type": "stem",
+        "measure": "2",
+        "beat": "0.500",
+        "voice": "0"
+      },
+      "absolute": {
+        "x": 30.447,
+        "y": 10.045
+      },
+      "staff_relative": {
+        "measure": "2",
+        "system": 0,
+        "vertical": 0.5012,
+        "staff_spaces_from_center": 0.005,
+        "horizontal": 0.6405
+      },
+      "visual": {
+        "path_hash": "b2aa692ef7d6",
+        "bbox": {
+          "x": 30.382,
+          "y": 8.045,
+          "w": 0.13,
+          "h": 3.5
+        }
+      }
+    },
+    {
+      "id": "st-1-0.750-0",
+      "type": "stem",
+      "data": {
+        "type": "stem",
+        "measure": "1",
+        "beat": "0.750",
+        "voice": "0"
+      },
+      "absolute": {
+        "x": 20.791,
+        "y": 10.045
+      },
+      "staff_relative": {
+        "measure": "1",
+        "system": 0,
+        "vertical": 0.5012,
+        "staff_spaces_from_center": 0.005,
+        "horizontal": 0.8306
+      },
+      "visual": {
+        "path_hash": "48aade54a2c5",
+        "bbox": {
+          "x": 20.726,
+          "y": 11.045,
+          "w": 0.13,
+          "h": 3.5
+        }
+      }
+    },
+    {
       "id": "ll-1-0.000-0",
       "type": "ledger-line",
       "data": {
@@ -269,74 +509,6 @@
           "y": 12.945,
           "w": 13.104,
           "h": 3.2
-        }
-      }
-    },
-    {
-      "id": "nh-2-0.750-71-0",
-      "type": "notehead",
-      "data": {
-        "type": "notehead",
-        "measure": "2",
-        "beat": "0.750",
-        "midi": "71",
-        "pitch-class": "11",
-        "voice": "0",
-        "duration": "2"
-      },
-      "absolute": {
-        "x": 32.46,
-        "y": 10.545
-      },
-      "staff_relative": {
-        "measure": "2",
-        "system": 0,
-        "vertical": 0.3762,
-        "staff_spaces_from_center": -0.495,
-        "horizontal": 0.8054
-      },
-      "visual": {
-        "color": "rgb(0.0000%, 0.0000%, 0.0000%)",
-        "path_hash": "e097ae59b130",
-        "bbox": {
-          "x": 31.96,
-          "y": 10.045,
-          "w": 1.0,
-          "h": 1.0
-        }
-      }
-    },
-    {
-      "id": "nh-1-0.000-60-0",
-      "type": "notehead",
-      "data": {
-        "type": "notehead",
-        "measure": "1",
-        "beat": "0.000",
-        "midi": "60",
-        "pitch-class": "0",
-        "voice": "0",
-        "duration": "2"
-      },
-      "absolute": {
-        "x": 13.762,
-        "y": 16.045
-      },
-      "staff_relative": {
-        "measure": "1",
-        "system": 0,
-        "vertical": -0.9988,
-        "staff_spaces_from_center": -5.995,
-        "horizontal": 0.1817
-      },
-      "visual": {
-        "color": "rgb(0.0000%, 0.0000%, 0.0000%)",
-        "path_hash": "f67a58a4745f",
-        "bbox": {
-          "x": 13.262,
-          "y": 15.545,
-          "w": 1.0,
-          "h": 1.0
         }
       }
     },
@@ -375,34 +547,34 @@
       }
     },
     {
-      "id": "nh-2-0.500-69-0",
+      "id": "nh-2-0.750-71-0",
       "type": "notehead",
       "data": {
         "type": "notehead",
         "measure": "2",
-        "beat": "0.500",
-        "midi": "69",
-        "pitch-class": "9",
+        "beat": "0.750",
+        "midi": "71",
+        "pitch-class": "11",
         "voice": "0",
         "duration": "2"
       },
       "absolute": {
-        "x": 30.012,
-        "y": 11.545
+        "x": 32.46,
+        "y": 10.545
       },
       "staff_relative": {
         "measure": "2",
         "system": 0,
-        "vertical": 0.1262,
-        "staff_spaces_from_center": -1.495,
-        "horizontal": 0.6049
+        "vertical": 0.3762,
+        "staff_spaces_from_center": -0.495,
+        "horizontal": 0.8054
       },
       "visual": {
         "color": "rgb(0.0000%, 0.0000%, 0.0000%)",
         "path_hash": "e097ae59b130",
         "bbox": {
-          "x": 29.512,
-          "y": 11.045,
+          "x": 31.96,
+          "y": 10.045,
           "w": 1.0,
           "h": 1.0
         }
@@ -511,6 +683,40 @@
       }
     },
     {
+      "id": "nh-2-0.500-69-0",
+      "type": "notehead",
+      "data": {
+        "type": "notehead",
+        "measure": "2",
+        "beat": "0.500",
+        "midi": "69",
+        "pitch-class": "9",
+        "voice": "0",
+        "duration": "2"
+      },
+      "absolute": {
+        "x": 30.012,
+        "y": 11.545
+      },
+      "staff_relative": {
+        "measure": "2",
+        "system": 0,
+        "vertical": 0.1262,
+        "staff_spaces_from_center": -1.495,
+        "horizontal": 0.6049
+      },
+      "visual": {
+        "color": "rgb(0.0000%, 0.0000%, 0.0000%)",
+        "path_hash": "e097ae59b130",
+        "bbox": {
+          "x": 29.512,
+          "y": 11.045,
+          "w": 1.0,
+          "h": 1.0
+        }
+      }
+    },
+    {
       "id": "nh-1-0.500-62-0",
       "type": "notehead",
       "data": {
@@ -545,234 +751,36 @@
       }
     },
     {
-      "id": "st-1-0.750-0",
-      "type": "stem",
+      "id": "nh-1-0.000-60-0",
+      "type": "notehead",
       "data": {
-        "type": "stem",
-        "measure": "1",
-        "beat": "0.750",
-        "voice": "0"
-      },
-      "absolute": {
-        "x": 20.726,
-        "y": 11.045
-      },
-      "staff_relative": {
-        "measure": "1",
-        "system": 0,
-        "vertical": 0.2512,
-        "staff_spaces_from_center": -0.995,
-        "horizontal": 0.8246
-      },
-      "visual": {
-        "bbox": {
-          "x": 20.726,
-          "y": 11.045,
-          "w": 0.13,
-          "h": 3.5
-        }
-      }
-    },
-    {
-      "id": "st-1-0.500-0",
-      "type": "stem",
-      "data": {
-        "type": "stem",
-        "measure": "1",
-        "beat": "0.500",
-        "voice": "0"
-      },
-      "absolute": {
-        "x": 18.528,
-        "y": 11.545
-      },
-      "staff_relative": {
-        "measure": "1",
-        "system": 0,
-        "vertical": 0.1262,
-        "staff_spaces_from_center": -1.495,
-        "horizontal": 0.6217
-      },
-      "visual": {
-        "bbox": {
-          "x": 18.528,
-          "y": 11.545,
-          "w": 0.13,
-          "h": 3.5
-        }
-      }
-    },
-    {
-      "id": "st-2-0.000-0",
-      "type": "stem",
-      "data": {
-        "type": "stem",
-        "measure": "2",
-        "beat": "0.000",
-        "voice": "0"
-      },
-      "absolute": {
-        "x": 25.736,
-        "y": 9.545
-      },
-      "staff_relative": {
-        "measure": "2",
-        "system": 0,
-        "vertical": 0.6262,
-        "staff_spaces_from_center": 0.505,
-        "horizontal": 0.2547
-      },
-      "visual": {
-        "bbox": {
-          "x": 25.736,
-          "y": 9.545,
-          "w": 0.13,
-          "h": 3.5
-        }
-      }
-    },
-    {
-      "id": "st-1-0.000-0",
-      "type": "stem",
-      "data": {
-        "type": "stem",
+        "type": "notehead",
         "measure": "1",
         "beat": "0.000",
-        "voice": "0"
+        "midi": "60",
+        "pitch-class": "0",
+        "voice": "0",
+        "duration": "2"
       },
       "absolute": {
-        "x": 14.132,
-        "y": 12.545
+        "x": 13.762,
+        "y": 16.045
       },
       "staff_relative": {
         "measure": "1",
         "system": 0,
-        "vertical": -0.1238,
-        "staff_spaces_from_center": -2.495,
-        "horizontal": 0.2159
+        "vertical": -0.9988,
+        "staff_spaces_from_center": -5.995,
+        "horizontal": 0.1817
       },
       "visual": {
+        "color": "rgb(0.0000%, 0.0000%, 0.0000%)",
+        "path_hash": "f67a58a4745f",
         "bbox": {
-          "x": 14.132,
-          "y": 12.545,
-          "w": 0.13,
-          "h": 3.5
-        }
-      }
-    },
-    {
-      "id": "st-1-0.250-0",
-      "type": "stem",
-      "data": {
-        "type": "stem",
-        "measure": "1",
-        "beat": "0.250",
-        "voice": "0"
-      },
-      "absolute": {
-        "x": 16.33,
-        "y": 12.045
-      },
-      "staff_relative": {
-        "measure": "1",
-        "system": 0,
-        "vertical": 0.0012,
-        "staff_spaces_from_center": -1.995,
-        "horizontal": 0.4188
-      },
-      "visual": {
-        "bbox": {
-          "x": 16.33,
-          "y": 12.045,
-          "w": 0.13,
-          "h": 3.5
-        }
-      }
-    },
-    {
-      "id": "st-2-0.750-0",
-      "type": "stem",
-      "data": {
-        "type": "stem",
-        "measure": "2",
-        "beat": "0.750",
-        "voice": "0"
-      },
-      "absolute": {
-        "x": 32.83,
-        "y": 7.045
-      },
-      "staff_relative": {
-        "measure": "2",
-        "system": 0,
-        "vertical": 1.2512,
-        "staff_spaces_from_center": 3.005,
-        "horizontal": 0.8357
-      },
-      "visual": {
-        "bbox": {
-          "x": 32.83,
-          "y": 7.045,
-          "w": 0.13,
-          "h": 3.5
-        }
-      }
-    },
-    {
-      "id": "st-2-0.250-0",
-      "type": "stem",
-      "data": {
-        "type": "stem",
-        "measure": "2",
-        "beat": "0.250",
-        "voice": "0"
-      },
-      "absolute": {
-        "x": 27.934,
-        "y": 9.045
-      },
-      "staff_relative": {
-        "measure": "2",
-        "system": 0,
-        "vertical": 0.7512,
-        "staff_spaces_from_center": 1.005,
-        "horizontal": 0.4347
-      },
-      "visual": {
-        "bbox": {
-          "x": 27.934,
-          "y": 9.045,
-          "w": 0.13,
-          "h": 3.5
-        }
-      }
-    },
-    {
-      "id": "st-2-0.500-0",
-      "type": "stem",
-      "data": {
-        "type": "stem",
-        "measure": "2",
-        "beat": "0.500",
-        "voice": "0"
-      },
-      "absolute": {
-        "x": 30.382,
-        "y": 8.045
-      },
-      "staff_relative": {
-        "measure": "2",
-        "system": 0,
-        "vertical": 1.0012,
-        "staff_spaces_from_center": 2.005,
-        "horizontal": 0.6352
-      },
-      "visual": {
-        "bbox": {
-          "x": 30.382,
-          "y": 8.045,
-          "w": 0.13,
-          "h": 3.5
+          "x": 13.262,
+          "y": 15.545,
+          "w": 1.0,
+          "h": 1.0
         }
       }
     }

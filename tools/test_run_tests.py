@@ -14,7 +14,7 @@ from unittest import mock
 from run_tests import (PROJECT_ROOT, baseline_dir, check_element_assertions,
                        generate_golden, harvest_differences,
                        lilypond_env_var, lilypond_version, main,
-                       make_eval_namespace, render_dir, resolve_lilypond,
+                       make_eval_namespace, make_geometry_helpers, render_dir, resolve_lilypond,
                        run_lilypond, run_single_test, save_harvest)
 
 HARVEST = {
@@ -236,6 +236,87 @@ class OrderHelperTest(unittest.TestCase):
                      "expect": {"type": ["order('st-1') > order('nh-1')"]}}
         [result] = check_element_assertions(
             self.ELEMENTS["st-1"], assertion, self.ELEMENTS, self.HARVEST)
+        self.assertIs(result["passed"], True)
+
+
+def box(x0, x1, y0, y1):
+    return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+
+
+class GeometryHelpersTest(unittest.TestCase):
+    """fills(), inside_depth() and uncovered() over drawn shapes."""
+
+    SHAPES = {
+        "nh-1": [("rgb(0%)", [box(0, 1, 0, 1)]), ("white", [box(0.2, 0.8, 0.2, 0.8)])],
+        "nh-2": [("rgb(0%)", [box(0.5, 1.5, 0.5, 1.5)])],
+        # Partly over nh-1.
+        "st-over": [(None, [box(0.9, 1.1, 0.5, 3)])],
+        # The same rectangle, clipped to nh-1 exactly.
+        "st-clipped": [(None, [box(0.9, 1.1, 1, 3), box(1, 1.1, 0.5, 1)])],
+        # Clipped too far: a gap from 1 to 1.5.
+        "st-short": [(None, [box(0.9, 1.1, 1.5, 3), box(1, 1.1, 0.5, 1)])],
+        # Behind both nh-1 and nh-2, clipped to their union.
+        "st-chord": [(None, [box(0.95, 1.05, 1.5, 3), box(1, 1.05, 0, 0.5)])],
+        "st-none": [],
+    }
+
+    def helpers(self):
+        loads = []
+        helpers = make_geometry_helpers(lambda: loads.append(1) or self.SHAPES)
+        return helpers, loads
+
+    def test_fills_in_order(self):
+        helpers, _ = self.helpers()
+        self.assertEqual(helpers["fills"]("nh-1"), ["rgb(0%)", "white"])
+
+    def test_shapes_load_once(self):
+        helpers, loads = self.helpers()
+        helpers["fills"]("nh-1")
+        helpers["inside_depth"]("st-over", ["nh-1"])
+        self.assertEqual(loads, [1])
+
+    def test_unknown_id_raises(self):
+        helpers, _ = self.helpers()
+        with self.assertRaises(ValueError):
+            helpers["fills"]("st-9")
+
+    def test_a_rect_over_a_head_is_inside_it(self):
+        helpers, _ = self.helpers()
+        self.assertGreater(helpers["inside_depth"]("st-over", ["nh-1"]), 0.001)
+
+    def test_an_exact_clip_is_outside_and_covers(self):
+        helpers, _ = self.helpers()
+        self.assertLess(helpers["inside_depth"]("st-clipped", ["nh-1"]), 1e-9)
+        self.assertLess(
+            helpers["uncovered"]("st-clipped", ["nh-1"], 0.9, 0.5, 0.2, 2.5), 1e-9)
+
+    def test_a_gap_is_uncovered(self):
+        helpers, _ = self.helpers()
+        self.assertGreater(
+            helpers["uncovered"]("st-short", ["nh-1"], 0.9, 0.5, 0.2, 2.5), 0.001)
+
+    def test_two_overlapping_heads(self):
+        helpers, _ = self.helpers()
+        heads = ["nh-1", "nh-2"]
+        self.assertLess(helpers["inside_depth"]("st-chord", heads), 1e-9)
+        self.assertLess(
+            helpers["uncovered"]("st-chord", heads, 0.95, 0, 0.1, 3), 1e-9)
+        # Against nh-1 alone, the part behind nh-2 is uncovered.
+        self.assertGreater(
+            helpers["uncovered"]("st-chord", ["nh-1"], 0.95, 0, 0.1, 3), 0.001)
+
+    def test_nothing_drawn_is_never_inside(self):
+        helpers, _ = self.helpers()
+        self.assertEqual(helpers["inside_depth"]("st-none", ["nh-1"]), 0.0)
+
+    def test_expression_reads_the_helpers(self):
+        elements = {"st-clipped": {"id": "st-clipped", "type": "stem"}}
+        assertion = {"id": "st-clipped", "expect": {"type": [
+            "inside_depth('st-clipped', ['nh-1']) <= 0.001"]}}
+        helpers, _ = self.helpers()
+        [result] = check_element_assertions(
+            elements["st-clipped"], assertion, elements, {"elements": []},
+            geometry=helpers)
         self.assertIs(result["passed"], True)
 
 

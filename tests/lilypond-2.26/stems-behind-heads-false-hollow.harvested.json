@@ -301,22 +301,23 @@
         "voice": "0"
       },
       "absolute": {
-        "x": 48.831,
-        "y": 11.574
+        "x": 48.896,
+        "y": 11.691
       },
       "staff_relative": {
         "measure": "4",
         "system": 0,
-        "vertical": 0.529,
-        "staff_spaces_from_center": 0.087,
-        "horizontal": 0.5854
+        "vertical": 0.4998,
+        "staff_spaces_from_center": -0.0,
+        "horizontal": 0.5902
       },
       "visual": {
+        "path_hash": "7c7c39003126",
         "bbox": {
           "x": 48.831,
           "y": 11.574,
           "w": 0.13,
-          "h": 3.178
+          "h": 3.179
         }
       }
     },
@@ -330,17 +331,18 @@
         "voice": "0"
       },
       "absolute": {
-        "x": 46.998,
-        "y": 11.824
+        "x": 47.063,
+        "y": 11.691
       },
       "staff_relative": {
         "measure": "4",
         "system": 0,
-        "vertical": 0.4665,
-        "staff_spaces_from_center": -0.1,
-        "horizontal": 0.45
+        "vertical": 0.4998,
+        "staff_spaces_from_center": -0.0,
+        "horizontal": 0.4548
       },
       "visual": {
+        "path_hash": "2cfc9d4395f7",
         "bbox": {
           "x": 46.998,
           "y": 11.824,
@@ -359,17 +361,18 @@
         "voice": "0"
       },
       "absolute": {
-        "x": 17.225,
-        "y": 8.357
+        "x": 17.29,
+        "y": 11.691
       },
       "staff_relative": {
         "measure": "1",
         "system": 0,
-        "vertical": 1.3332,
-        "staff_spaces_from_center": 2.5,
-        "horizontal": 0.7198
+        "vertical": 0.4998,
+        "staff_spaces_from_center": -0.0,
+        "horizontal": 0.7256
       },
       "visual": {
+        "path_hash": "6e168598ce63",
         "bbox": {
           "x": 17.225,
           "y": 8.357,
@@ -388,17 +391,18 @@
         "voice": "0"
       },
       "absolute": {
-        "x": 42.198,
-        "y": 10.824
+        "x": 42.263,
+        "y": 11.691
       },
       "staff_relative": {
         "measure": "4",
         "system": 0,
-        "vertical": 0.7165,
-        "staff_spaces_from_center": 0.65,
-        "horizontal": 0.0954
+        "vertical": 0.4998,
+        "staff_spaces_from_center": -0.0,
+        "horizontal": 0.1002
       },
       "visual": {
+        "path_hash": "0e2f6864a108",
         "bbox": {
           "x": 42.198,
           "y": 10.824,
@@ -417,17 +421,18 @@
         "voice": "0"
       },
       "absolute": {
-        "x": 13.971,
-        "y": 8.191
+        "x": 14.036,
+        "y": 11.691
       },
       "staff_relative": {
         "measure": "1",
         "system": 0,
-        "vertical": 1.3748,
-        "staff_spaces_from_center": 2.625,
-        "horizontal": 0.4315
+        "vertical": 0.4998,
+        "staff_spaces_from_center": -0.0,
+        "horizontal": 0.4373
       },
       "visual": {
+        "path_hash": "f707b27a960a",
         "bbox": {
           "x": 13.971,
           "y": 8.191,
@@ -446,17 +451,18 @@
         "voice": "0"
       },
       "absolute": {
-        "x": 50.665,
-        "y": 11.324
+        "x": 50.73,
+        "y": 11.691
       },
       "staff_relative": {
         "measure": "4",
         "system": 0,
-        "vertical": 0.5915,
-        "staff_spaces_from_center": 0.275,
-        "horizontal": 0.7208
+        "vertical": 0.4998,
+        "staff_spaces_from_center": -0.0,
+        "horizontal": 0.7256
       },
       "visual": {
+        "path_hash": "dacfdc269589",
         "bbox": {
           "x": 50.665,
           "y": 11.324,
@@ -475,17 +481,18 @@
         "voice": "0"
       },
       "absolute": {
-        "x": 44.633,
-        "y": 10.574
+        "x": 44.698,
+        "y": 11.691
       },
       "staff_relative": {
         "measure": "4",
         "system": 0,
-        "vertical": 0.779,
-        "staff_spaces_from_center": 0.837,
-        "horizontal": 0.2753
+        "vertical": 0.4998,
+        "staff_spaces_from_center": -0.0,
+        "horizontal": 0.2801
       },
       "visual": {
+        "path_hash": "bc4d0d2564c8",
         "bbox": {
           "x": 44.633,
           "y": 10.574,
@@ -504,17 +511,18 @@
         "voice": "0"
       },
       "absolute": {
-        "x": 52.498,
-        "y": 11.074
+        "x": 52.563,
+        "y": 11.691
       },
       "staff_relative": {
         "measure": "4",
         "system": 0,
-        "vertical": 0.654,
-        "staff_spaces_from_center": 0.462,
-        "horizontal": 0.8562
+        "vertical": 0.4998,
+        "staff_spaces_from_center": -0.0,
+        "horizontal": 0.861
       },
       "visual": {
+        "path_hash": "9484c31ca484",
         "bbox": {
           "x": 52.498,
           "y": 11.074,
@@ -533,17 +541,18 @@
         "voice": "0"
       },
       "absolute": {
-        "x": 23.169,
-        "y": 8.191
+        "x": 23.234,
+        "y": 11.691
       },
       "staff_relative": {
         "measure": "2",
         "system": 0,
-        "vertical": 1.3748,
-        "staff_spaces_from_center": 2.625,
-        "horizontal": 0.2746
+        "vertical": 0.4998,
+        "staff_spaces_from_center": -0.0,
+        "horizontal": 0.281
       },
       "visual": {
+        "path_hash": "f707b27a960a",
         "bbox": {
           "x": 23.169,
           "y": 8.191,
@@ -562,17 +571,18 @@
         "voice": "0"
       },
       "absolute": {
-        "x": 35.937,
-        "y": 11.574
+        "x": 36.002,
+        "y": 11.691
       },
       "staff_relative": {
         "measure": "3",
         "system": 0,
-        "vertical": 0.529,
-        "staff_spaces_from_center": 0.087,
-        "horizontal": 0.5217
+        "vertical": 0.4998,
+        "staff_spaces_from_center": -0.0,
+        "horizontal": 0.528
       },
       "visual": {
+        "path_hash": "e6f174c85ab0",
         "bbox": {
           "x": 35.937,
           "y": 11.574,
@@ -591,17 +601,18 @@
         "voice": "0"
       },
       "absolute": {
-        "x": 11.607,
-        "y": 8.357
+        "x": 11.672,
+        "y": 11.691
       },
       "staff_relative": {
         "measure": "1",
         "system": 0,
-        "vertical": 1.3332,
-        "staff_spaces_from_center": 2.5,
-        "horizontal": 0.2219
+        "vertical": 0.4998,
+        "staff_spaces_from_center": -0.0,
+        "horizontal": 0.2277
       },
       "visual": {
+        "path_hash": "6e168598ce63",
         "bbox": {
           "x": 11.607,
           "y": 8.357,
@@ -620,17 +631,18 @@
         "voice": "0"
       },
       "absolute": {
-        "x": 25.53,
-        "y": 11.824
+        "x": 25.595,
+        "y": 11.691
       },
       "staff_relative": {
         "measure": "2",
         "system": 0,
-        "vertical": 0.4665,
-        "staff_spaces_from_center": -0.1,
-        "horizontal": 0.5077
+        "vertical": 0.4998,
+        "staff_spaces_from_center": -0.0,
+        "horizontal": 0.5141
       },
       "visual": {
+        "path_hash": "4b2b294729ef",
         "bbox": {
           "x": 25.53,
           "y": 11.824,
@@ -649,17 +661,18 @@
         "voice": "0"
       },
       "absolute": {
-        "x": 33.572,
-        "y": 11.574
+        "x": 33.637,
+        "y": 11.691
       },
       "staff_relative": {
         "measure": "3",
         "system": 0,
-        "vertical": 0.529,
-        "staff_spaces_from_center": 0.087,
-        "horizontal": 0.2941
+        "vertical": 0.4998,
+        "staff_spaces_from_center": -0.0,
+        "horizontal": 0.3003
       },
       "visual": {
+        "path_hash": "e6f174c85ab0",
         "bbox": {
           "x": 33.572,
           "y": 11.574,
@@ -678,17 +691,18 @@
         "voice": "0"
       },
       "absolute": {
-        "x": 31.207,
-        "y": 11.824
+        "x": 31.272,
+        "y": 11.691
       },
       "staff_relative": {
         "measure": "3",
         "system": 0,
-        "vertical": 0.4665,
-        "staff_spaces_from_center": -0.1,
-        "horizontal": 0.0665
+        "vertical": 0.4998,
+        "staff_spaces_from_center": -0.0,
+        "horizontal": 0.0727
       },
       "visual": {
+        "path_hash": "4b2b294729ef",
         "bbox": {
           "x": 31.207,
           "y": 11.824,

@@ -1,7 +1,7 @@
 {
   "test_name": "Stems behind the noteheads, false hollows (white overlay)",
   "input_file": "stems-behind-heads-false-hollow.ly",
-  "description": "Session 50. tests/stems-behind-heads-music.ily with cnb:stems-behind-heads #t: Stem.layer is 997 (cnb:stem-layer), so every stem -- a single note's, a chord's, a beamed note's and a repeated minim's on its head -- comes before its heads in SVG document order (order()), under them. Each stem's bbox is the same in stems-behind-heads-false-hollow.ly and stems-behind-heads-off-false-hollow.ly, measured on 2.24 and 2.26: the setting moves no stem and changes no length or thickness. SVG y grows downward.",
+  "description": "Session 50, rewritten in 1.13.0. tests/stems-behind-heads-music.ily with the retired cnb:stems-behind-heads #t and cnb:false-hollow #t. The setting is no longer read: every stem is drawn behind its heads (Stem.layer 997, cnb/layout.ly), so every stem -- a single note's, a chord's, a beamed note's and a repeated minim's on its head -- comes before its heads in SVG document order (order()), whatever the setting. Each stem's bbox is the same in stems-behind-heads-false-hollow.ly (#t) and stems-behind-heads-off-false-hollow.ly (#f), measured on 2.24 and 2.26. SVG y grows downward.",
   "assertions": [
     {
       "id": "st-1-0.000-0",

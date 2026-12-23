@@ -3,8 +3,13 @@
 import unittest
 import xml.etree.ElementTree as ET
 
-from harvest_svg import (compute_bbox_deep, extract_color_deep, hash_shapes,
-                         normalize_color)
+import math
+import os
+import tempfile
+
+from harvest_svg import (FLATNESS, compute_bbox_deep, drawn_shapes,
+                         extract_color_deep, hash_shapes, normalize_color,
+                         path_polygons)
 
 
 def placed(inner):
@@ -108,6 +113,66 @@ class ExtractColorDeepTest(unittest.TestCase):
         path = ET.fromstring('<path fill="rgba(100%, 0%, 0%, 100%)" d="M0 0"/>')
         self.assertEqual(extract_color_deep(path),
                          "rgb(100.0000%, 0.0000%, 0.0000%)")
+
+
+class PathPolygonsTest(unittest.TestCase):
+
+    def test_lines_and_subpaths(self):
+        self.assertEqual(path_polygons("M0 0L1 0L1 1zM2 2h1v1H2z"),
+                         [[(0.0, 0.0), (1.0, 0.0), (1.0, 1.0)],
+                          [(2.0, 2.0), (3.0, 2.0), (3.0, 3.0), (2.0, 3.0)]])
+
+    def test_relative_moves_and_lines(self):
+        self.assertEqual(path_polygons("m1 1l1 0 0 1z"),
+                         [[(1.0, 1.0), (2.0, 1.0), (2.0, 2.0)]])
+
+    def test_curve_is_flattened_within_tolerance(self):
+        # A quarter circle of radius 1 (the usual cubic, within 0.0003
+        # of the circle) closed through the centre.
+        k = 0.5523
+        [poly] = path_polygons(f"M1 0C1 {k} {k} 1 0 1L0 0z")
+        self.assertGreater(len(poly), 8)
+        for x, y in poly[:-1]:
+            self.assertLess(abs(math.hypot(x, y) - 1), FLATNESS + 0.0003)
+
+
+class DrawnShapesTest(unittest.TestCase):
+
+    SVG = ('<svg xmlns="http://www.w3.org/2000/svg">'
+           '<g id="nh-1"><g color="rgb(10.0000%, 0.0000%, 0.0000%)">'
+           '<g transform="translate(10, 20)">'
+           '<path fill="currentColor" d="M0 0L1 0L1 1z"/>'
+           '<path fill="rgb(100.0000%, 100.0000%, 100.0000%)" d="M0 0C0 1 1 1 1 0z"/>'
+           '</g></g></g>'
+           '<g id="st-1"><g transform="translate(1, 2)">'
+           '<rect x="-0.5" y="0" width="1" height="3" fill="currentColor"/>'
+           '</g></g></svg>')
+
+    def setUp(self):
+        fd, self.path = tempfile.mkstemp(suffix=".svg")
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(self.SVG)
+
+    def tearDown(self):
+        os.remove(self.path)
+
+    def test_fills_in_document_order(self):
+        shapes = drawn_shapes(self.path)
+        self.assertEqual([fill for fill, _ in shapes["nh-1"]],
+                         ["rgb(10.0000%, 0.0000%, 0.0000%)",
+                          "rgb(100.0000%, 100.0000%, 100.0000%)"])
+
+    def test_path_is_transformed(self):
+        [(_, [first]), (_, [second])] = drawn_shapes(self.path)["nh-1"]
+        self.assertEqual(first, [(10.0, 20.0), (11.0, 20.0), (11.0, 21.0)])
+        self.assertEqual(second[0], (10.0, 20.0))
+        self.assertEqual(second[-1], (11.0, 20.0))
+        self.assertTrue(all(0 <= y - 20 <= 0.75 for _, y in second))
+
+    def test_rect_is_four_corners(self):
+        [(fill, [rect])] = drawn_shapes(self.path)["st-1"]
+        self.assertIsNone(fill)
+        self.assertEqual(rect, [(0.5, 2.0), (1.5, 2.0), (1.5, 5.0), (0.5, 5.0)])
 
 
 if __name__ == "__main__":
