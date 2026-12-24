@@ -1793,6 +1793,19 @@ was never read from an export now is.
    taken, the stem, its flag, the ledgers, the continued lines, the dots
    and the accidentals follow the heads as they do for a parted second
    today, and a repeated minim's group counts as one head at its pitch.
+   **Heads that overlap in one column** (the operator, 2026-12-24). The
+   number may be less than the heads' height: 3 on a notation whose
+   heads are 4 semitones tall stacks its minor thirds, each head
+   overlapping the one below, as two neighbouring heads of one stack of
+   a notehead key signature already do. That is supported, not warned
+   about. The overlap is drawn as the key signature draws it
+   (`cnb:keysig-markup-list`, `cnb:keysig-marks-layers`: the marks from
+   the lowest up, each added over the last): the higher head over the
+   lower, whole, its false hollow's overlay covering what it covers of
+   the head below, whatever the stem's direction and in every voice. The
+   session measures the key signature's order first and follows what it
+   finds, and a spec holds a chord's order to a signature's. The stem
+   stays clipped to the outside of every head (session 54).
    If no way holds on both 2.24 and 2.26, the session stops with what it
    measured and the setting is not added.
 5. **Specs.** Unit specs for the default, validation and fallback. An
@@ -1802,7 +1815,11 @@ was never read from an export now is.
    up and stem down, with the setting at 2, 3 and 4 and unset; a chord
    of three and of four heads, some at the interval and some closer; two
    voices; a beamed run; a repeated minim and a semibreve; a sized head
-   and a magnified staff; a pitch-axis staff. Each holds which heads
+   and a magnified staff; a pitch-axis staff; heads 4 semitones tall
+   with the setting at 3 and at 2, solid, true hollow and false hollow,
+   in chords of two, three and four, up and down and in two voices,
+   each head drawn after the one below it, as the same notes are in a
+   notehead key signature. Each holds which heads
    share a column and where the parted ones stand, within 0.001 staff
    spaces, and that with the setting unset every position is as on
    1.13.0. A spec holds a threshold set after the include to its effect.
@@ -1812,7 +1829,8 @@ was never read from an export now is.
    engraving of a file that set it to anything but 2; `version.json` to
    `1.14.0`; and
    `docs/session-sets/056-heads-that-touch/configurator-handoff.md`: both
-   changes, the setting's units and default, what a chord looks like on
+   changes, the setting's units and default, the order overlapping heads
+   are drawn in, what a chord looks like on
    each of the nine notations at its own interval, and session 57 as
    the release.
 
