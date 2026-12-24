@@ -1,0 +1,712 @@
+{
+  "test_name": "Continued lines with cnb:continued-line-join #f (session 48)",
+  "input_file": "continued-lines-join-off.ly",
+  "description": "With cnb:continued-line-join #f each column draws its own line, 2 head widths centred on its head; where two neighbours' lines at one height would come closer than 0.1 (LilyPond's ledger gap) they are cut back to meet 0.05 either side of the midpoint between the heads, never to less than a quarter head beyond the head. Kite 4-369 with the Configurator's tables from cnb/fixtures/lines-beyond-the-staff.json. Heights are staff positions from each line's centre, measured from its first head's centre (a Kite head's box is centred on its staff position); x, widths and thicknesses are the harvest's bounding boxes, Kite's straight-sided heads' being their extents.",
+  "assertions": [
+    {
+      "id": "nh-1-0.000-57-0",
+      "description": "33 continued lines in all: no line but these",
+      "expect": {
+        "type": [
+          "count('continued-line') == 33"
+        ]
+      }
+    },
+    {
+      "_comment": "=== THE LINES ==="
+    },
+    {
+      "id": "ll-cl-0--14-0",
+      "description": "m1: the eighth at beat 0, its own line: the line at -14",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--14-0', 'visual.bbox.h') / 2 - (prop('nh-1-0.000-57-0', 'visual.bbox.y') + prop('nh-1-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-1-0.000-57-0', 'visual.bbox.x') - 0.5 * prop('nh-1-0.000-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--14-0', 'visual.bbox.x') + v - (max((prop('nh-1-0.000-57-0', 'visual.bbox.x') + prop('nh-1-0.000-57-0', 'visual.bbox.w') + prop('nh-1-0.125-59-0', 'visual.bbox.x')) / 2 - 0.05, prop('nh-1-0.000-57-0', 'visual.bbox.x') + 1.25 * prop('nh-1-0.000-57-0', 'visual.bbox.w')))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--12-0",
+      "description": "m1: the eighth at beat 0, its own line: the line at -12",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--12-0', 'visual.bbox.h') / 2 - (prop('nh-1-0.000-57-0', 'visual.bbox.y') + prop('nh-1-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-1-0.000-57-0', 'visual.bbox.x') - 0.5 * prop('nh-1-0.000-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--12-0', 'visual.bbox.x') + v - (max((prop('nh-1-0.000-57-0', 'visual.bbox.x') + prop('nh-1-0.000-57-0', 'visual.bbox.w') + prop('nh-1-0.125-59-0', 'visual.bbox.x')) / 2 - 0.05, prop('nh-1-0.000-57-0', 'visual.bbox.x') + 1.25 * prop('nh-1-0.000-57-0', 'visual.bbox.w')))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--10-0",
+      "description": "m1: the eighth at beat 0, its own line: the line at -10",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--10-0', 'visual.bbox.h') / 2 - (prop('nh-1-0.000-57-0', 'visual.bbox.y') + prop('nh-1-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-1-0.000-57-0', 'visual.bbox.x') - 0.5 * prop('nh-1-0.000-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--10-0', 'visual.bbox.x') + v - (max((prop('nh-1-0.000-57-0', 'visual.bbox.x') + prop('nh-1-0.000-57-0', 'visual.bbox.w') + prop('nh-1-0.125-59-0', 'visual.bbox.x')) / 2 - 0.05, prop('nh-1-0.000-57-0', 'visual.bbox.x') + 1.25 * prop('nh-1-0.000-57-0', 'visual.bbox.w')))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--14-1",
+      "description": "m1: the eighth at beat 0.125, its own line: the line at -14",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--14-1', 'visual.bbox.h') / 2 - (prop('nh-1-0.125-59-0', 'visual.bbox.y') + prop('nh-1-0.125-59-0', 'visual.bbox.h') / 2) - (-8.666667 - (-14)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (min((prop('nh-1-0.000-57-0', 'visual.bbox.x') + prop('nh-1-0.000-57-0', 'visual.bbox.w') + prop('nh-1-0.125-59-0', 'visual.bbox.x')) / 2 + 0.05, prop('nh-1-0.125-59-0', 'visual.bbox.x') - 0.25 * prop('nh-1-0.125-59-0', 'visual.bbox.w')))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--14-1', 'visual.bbox.x') + v - (max((prop('nh-1-0.125-59-0', 'visual.bbox.x') + prop('nh-1-0.125-59-0', 'visual.bbox.w') + prop('nh-1-0.250-57-0', 'visual.bbox.x')) / 2 - 0.05, prop('nh-1-0.125-59-0', 'visual.bbox.x') + 1.25 * prop('nh-1-0.125-59-0', 'visual.bbox.w')))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--12-1",
+      "description": "m1: the eighth at beat 0.125, its own line: the line at -12",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--12-1', 'visual.bbox.h') / 2 - (prop('nh-1-0.125-59-0', 'visual.bbox.y') + prop('nh-1-0.125-59-0', 'visual.bbox.h') / 2) - (-8.666667 - (-12)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (min((prop('nh-1-0.000-57-0', 'visual.bbox.x') + prop('nh-1-0.000-57-0', 'visual.bbox.w') + prop('nh-1-0.125-59-0', 'visual.bbox.x')) / 2 + 0.05, prop('nh-1-0.125-59-0', 'visual.bbox.x') - 0.25 * prop('nh-1-0.125-59-0', 'visual.bbox.w')))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--12-1', 'visual.bbox.x') + v - (max((prop('nh-1-0.125-59-0', 'visual.bbox.x') + prop('nh-1-0.125-59-0', 'visual.bbox.w') + prop('nh-1-0.250-57-0', 'visual.bbox.x')) / 2 - 0.05, prop('nh-1-0.125-59-0', 'visual.bbox.x') + 1.25 * prop('nh-1-0.125-59-0', 'visual.bbox.w')))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--10-1",
+      "description": "m1: the eighth at beat 0.125, its own line: the line at -10",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--10-1', 'visual.bbox.h') / 2 - (prop('nh-1-0.125-59-0', 'visual.bbox.y') + prop('nh-1-0.125-59-0', 'visual.bbox.h') / 2) - (-8.666667 - (-10)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (min((prop('nh-1-0.000-57-0', 'visual.bbox.x') + prop('nh-1-0.000-57-0', 'visual.bbox.w') + prop('nh-1-0.125-59-0', 'visual.bbox.x')) / 2 + 0.05, prop('nh-1-0.125-59-0', 'visual.bbox.x') - 0.25 * prop('nh-1-0.125-59-0', 'visual.bbox.w')))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--10-1', 'visual.bbox.x') + v - (max((prop('nh-1-0.125-59-0', 'visual.bbox.x') + prop('nh-1-0.125-59-0', 'visual.bbox.w') + prop('nh-1-0.250-57-0', 'visual.bbox.x')) / 2 - 0.05, prop('nh-1-0.125-59-0', 'visual.bbox.x') + 1.25 * prop('nh-1-0.125-59-0', 'visual.bbox.w')))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--14-2",
+      "description": "m1: the eighth at beat 0.25, its own line: the line at -14",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--14-2', 'visual.bbox.h') / 2 - (prop('nh-1-0.250-57-0', 'visual.bbox.y') + prop('nh-1-0.250-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (min((prop('nh-1-0.125-59-0', 'visual.bbox.x') + prop('nh-1-0.125-59-0', 'visual.bbox.w') + prop('nh-1-0.250-57-0', 'visual.bbox.x')) / 2 + 0.05, prop('nh-1-0.250-57-0', 'visual.bbox.x') - 0.25 * prop('nh-1-0.250-57-0', 'visual.bbox.w')))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--14-2', 'visual.bbox.x') + v - (max((prop('nh-1-0.250-57-0', 'visual.bbox.x') + prop('nh-1-0.250-57-0', 'visual.bbox.w') + prop('nh-1-0.375-55-0', 'visual.bbox.x')) / 2 - 0.05, prop('nh-1-0.250-57-0', 'visual.bbox.x') + 1.25 * prop('nh-1-0.250-57-0', 'visual.bbox.w')))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--12-2",
+      "description": "m1: the eighth at beat 0.25, its own line: the line at -12",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--12-2', 'visual.bbox.h') / 2 - (prop('nh-1-0.250-57-0', 'visual.bbox.y') + prop('nh-1-0.250-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (min((prop('nh-1-0.125-59-0', 'visual.bbox.x') + prop('nh-1-0.125-59-0', 'visual.bbox.w') + prop('nh-1-0.250-57-0', 'visual.bbox.x')) / 2 + 0.05, prop('nh-1-0.250-57-0', 'visual.bbox.x') - 0.25 * prop('nh-1-0.250-57-0', 'visual.bbox.w')))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--12-2', 'visual.bbox.x') + v - (max((prop('nh-1-0.250-57-0', 'visual.bbox.x') + prop('nh-1-0.250-57-0', 'visual.bbox.w') + prop('nh-1-0.375-55-0', 'visual.bbox.x')) / 2 - 0.05, prop('nh-1-0.250-57-0', 'visual.bbox.x') + 1.25 * prop('nh-1-0.250-57-0', 'visual.bbox.w')))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--10-2",
+      "description": "m1: the eighth at beat 0.25, its own line: the line at -10",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--10-2', 'visual.bbox.h') / 2 - (prop('nh-1-0.250-57-0', 'visual.bbox.y') + prop('nh-1-0.250-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (min((prop('nh-1-0.125-59-0', 'visual.bbox.x') + prop('nh-1-0.125-59-0', 'visual.bbox.w') + prop('nh-1-0.250-57-0', 'visual.bbox.x')) / 2 + 0.05, prop('nh-1-0.250-57-0', 'visual.bbox.x') - 0.25 * prop('nh-1-0.250-57-0', 'visual.bbox.w')))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--10-2', 'visual.bbox.x') + v - (max((prop('nh-1-0.250-57-0', 'visual.bbox.x') + prop('nh-1-0.250-57-0', 'visual.bbox.w') + prop('nh-1-0.375-55-0', 'visual.bbox.x')) / 2 - 0.05, prop('nh-1-0.250-57-0', 'visual.bbox.x') + 1.25 * prop('nh-1-0.250-57-0', 'visual.bbox.w')))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--14-3",
+      "description": "m1: the eighth at beat 0.375, its own line: the line at -14",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--14-3', 'visual.bbox.h') / 2 - (prop('nh-1-0.375-55-0', 'visual.bbox.y') + prop('nh-1-0.375-55-0', 'visual.bbox.h') / 2) - (-11.333333 - (-14)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (min((prop('nh-1-0.250-57-0', 'visual.bbox.x') + prop('nh-1-0.250-57-0', 'visual.bbox.w') + prop('nh-1-0.375-55-0', 'visual.bbox.x')) / 2 + 0.05, prop('nh-1-0.375-55-0', 'visual.bbox.x') - 0.25 * prop('nh-1-0.375-55-0', 'visual.bbox.w')))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--14-3', 'visual.bbox.x') + v - (max((prop('nh-1-0.375-55-0', 'visual.bbox.x') + prop('nh-1-0.375-55-0', 'visual.bbox.w') + prop('nh-1-0.500-57-0', 'visual.bbox.x')) / 2 - 0.05, prop('nh-1-0.375-55-0', 'visual.bbox.x') + 1.25 * prop('nh-1-0.375-55-0', 'visual.bbox.w')))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--12-3",
+      "description": "m1: the eighth at beat 0.375, its own line: the line at -12",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--12-3', 'visual.bbox.h') / 2 - (prop('nh-1-0.375-55-0', 'visual.bbox.y') + prop('nh-1-0.375-55-0', 'visual.bbox.h') / 2) - (-11.333333 - (-12)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (min((prop('nh-1-0.250-57-0', 'visual.bbox.x') + prop('nh-1-0.250-57-0', 'visual.bbox.w') + prop('nh-1-0.375-55-0', 'visual.bbox.x')) / 2 + 0.05, prop('nh-1-0.375-55-0', 'visual.bbox.x') - 0.25 * prop('nh-1-0.375-55-0', 'visual.bbox.w')))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--12-3', 'visual.bbox.x') + v - (max((prop('nh-1-0.375-55-0', 'visual.bbox.x') + prop('nh-1-0.375-55-0', 'visual.bbox.w') + prop('nh-1-0.500-57-0', 'visual.bbox.x')) / 2 - 0.05, prop('nh-1-0.375-55-0', 'visual.bbox.x') + 1.25 * prop('nh-1-0.375-55-0', 'visual.bbox.w')))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--10-3",
+      "description": "m1: the eighth at beat 0.375, its own line: the line at -10",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--10-3', 'visual.bbox.h') / 2 - (prop('nh-1-0.375-55-0', 'visual.bbox.y') + prop('nh-1-0.375-55-0', 'visual.bbox.h') / 2) - (-11.333333 - (-10)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (min((prop('nh-1-0.250-57-0', 'visual.bbox.x') + prop('nh-1-0.250-57-0', 'visual.bbox.w') + prop('nh-1-0.375-55-0', 'visual.bbox.x')) / 2 + 0.05, prop('nh-1-0.375-55-0', 'visual.bbox.x') - 0.25 * prop('nh-1-0.375-55-0', 'visual.bbox.w')))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--10-3', 'visual.bbox.x') + v - (max((prop('nh-1-0.375-55-0', 'visual.bbox.x') + prop('nh-1-0.375-55-0', 'visual.bbox.w') + prop('nh-1-0.500-57-0', 'visual.bbox.x')) / 2 - 0.05, prop('nh-1-0.375-55-0', 'visual.bbox.x') + 1.25 * prop('nh-1-0.375-55-0', 'visual.bbox.w')))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--14-4",
+      "description": "m1: the eighth at beat 0.5, its own line: the line at -14",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--14-4', 'visual.bbox.h') / 2 - (prop('nh-1-0.500-57-0', 'visual.bbox.y') + prop('nh-1-0.500-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (min((prop('nh-1-0.375-55-0', 'visual.bbox.x') + prop('nh-1-0.375-55-0', 'visual.bbox.w') + prop('nh-1-0.500-57-0', 'visual.bbox.x')) / 2 + 0.05, prop('nh-1-0.500-57-0', 'visual.bbox.x') - 0.25 * prop('nh-1-0.500-57-0', 'visual.bbox.w')))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--14-4', 'visual.bbox.x') + v - (max((prop('nh-1-0.500-57-0', 'visual.bbox.x') + prop('nh-1-0.500-57-0', 'visual.bbox.w') + prop('nh-1-0.625-59-0', 'visual.bbox.x')) / 2 - 0.05, prop('nh-1-0.500-57-0', 'visual.bbox.x') + 1.25 * prop('nh-1-0.500-57-0', 'visual.bbox.w')))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--12-4",
+      "description": "m1: the eighth at beat 0.5, its own line: the line at -12",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--12-4', 'visual.bbox.h') / 2 - (prop('nh-1-0.500-57-0', 'visual.bbox.y') + prop('nh-1-0.500-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (min((prop('nh-1-0.375-55-0', 'visual.bbox.x') + prop('nh-1-0.375-55-0', 'visual.bbox.w') + prop('nh-1-0.500-57-0', 'visual.bbox.x')) / 2 + 0.05, prop('nh-1-0.500-57-0', 'visual.bbox.x') - 0.25 * prop('nh-1-0.500-57-0', 'visual.bbox.w')))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--12-4', 'visual.bbox.x') + v - (max((prop('nh-1-0.500-57-0', 'visual.bbox.x') + prop('nh-1-0.500-57-0', 'visual.bbox.w') + prop('nh-1-0.625-59-0', 'visual.bbox.x')) / 2 - 0.05, prop('nh-1-0.500-57-0', 'visual.bbox.x') + 1.25 * prop('nh-1-0.500-57-0', 'visual.bbox.w')))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--10-4",
+      "description": "m1: the eighth at beat 0.5, its own line: the line at -10",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--10-4', 'visual.bbox.h') / 2 - (prop('nh-1-0.500-57-0', 'visual.bbox.y') + prop('nh-1-0.500-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (min((prop('nh-1-0.375-55-0', 'visual.bbox.x') + prop('nh-1-0.375-55-0', 'visual.bbox.w') + prop('nh-1-0.500-57-0', 'visual.bbox.x')) / 2 + 0.05, prop('nh-1-0.500-57-0', 'visual.bbox.x') - 0.25 * prop('nh-1-0.500-57-0', 'visual.bbox.w')))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--10-4', 'visual.bbox.x') + v - (max((prop('nh-1-0.500-57-0', 'visual.bbox.x') + prop('nh-1-0.500-57-0', 'visual.bbox.w') + prop('nh-1-0.625-59-0', 'visual.bbox.x')) / 2 - 0.05, prop('nh-1-0.500-57-0', 'visual.bbox.x') + 1.25 * prop('nh-1-0.500-57-0', 'visual.bbox.w')))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--14-5",
+      "description": "m1: the eighth at beat 0.625, its own line: the line at -14",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--14-5', 'visual.bbox.h') / 2 - (prop('nh-1-0.625-59-0', 'visual.bbox.y') + prop('nh-1-0.625-59-0', 'visual.bbox.h') / 2) - (-8.666667 - (-14)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (min((prop('nh-1-0.500-57-0', 'visual.bbox.x') + prop('nh-1-0.500-57-0', 'visual.bbox.w') + prop('nh-1-0.625-59-0', 'visual.bbox.x')) / 2 + 0.05, prop('nh-1-0.625-59-0', 'visual.bbox.x') - 0.25 * prop('nh-1-0.625-59-0', 'visual.bbox.w')))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--14-5', 'visual.bbox.x') + v - (max((prop('nh-1-0.625-59-0', 'visual.bbox.x') + prop('nh-1-0.625-59-0', 'visual.bbox.w') + prop('nh-1-0.750-57-0', 'visual.bbox.x')) / 2 - 0.05, prop('nh-1-0.625-59-0', 'visual.bbox.x') + 1.25 * prop('nh-1-0.625-59-0', 'visual.bbox.w')))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--12-5",
+      "description": "m1: the eighth at beat 0.625, its own line: the line at -12",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--12-5', 'visual.bbox.h') / 2 - (prop('nh-1-0.625-59-0', 'visual.bbox.y') + prop('nh-1-0.625-59-0', 'visual.bbox.h') / 2) - (-8.666667 - (-12)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (min((prop('nh-1-0.500-57-0', 'visual.bbox.x') + prop('nh-1-0.500-57-0', 'visual.bbox.w') + prop('nh-1-0.625-59-0', 'visual.bbox.x')) / 2 + 0.05, prop('nh-1-0.625-59-0', 'visual.bbox.x') - 0.25 * prop('nh-1-0.625-59-0', 'visual.bbox.w')))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--12-5', 'visual.bbox.x') + v - (max((prop('nh-1-0.625-59-0', 'visual.bbox.x') + prop('nh-1-0.625-59-0', 'visual.bbox.w') + prop('nh-1-0.750-57-0', 'visual.bbox.x')) / 2 - 0.05, prop('nh-1-0.625-59-0', 'visual.bbox.x') + 1.25 * prop('nh-1-0.625-59-0', 'visual.bbox.w')))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--10-5",
+      "description": "m1: the eighth at beat 0.625, its own line: the line at -10",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--10-5', 'visual.bbox.h') / 2 - (prop('nh-1-0.625-59-0', 'visual.bbox.y') + prop('nh-1-0.625-59-0', 'visual.bbox.h') / 2) - (-8.666667 - (-10)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (min((prop('nh-1-0.500-57-0', 'visual.bbox.x') + prop('nh-1-0.500-57-0', 'visual.bbox.w') + prop('nh-1-0.625-59-0', 'visual.bbox.x')) / 2 + 0.05, prop('nh-1-0.625-59-0', 'visual.bbox.x') - 0.25 * prop('nh-1-0.625-59-0', 'visual.bbox.w')))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--10-5', 'visual.bbox.x') + v - (max((prop('nh-1-0.625-59-0', 'visual.bbox.x') + prop('nh-1-0.625-59-0', 'visual.bbox.w') + prop('nh-1-0.750-57-0', 'visual.bbox.x')) / 2 - 0.05, prop('nh-1-0.625-59-0', 'visual.bbox.x') + 1.25 * prop('nh-1-0.625-59-0', 'visual.bbox.w')))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--14-6",
+      "description": "m1: the eighth at beat 0.75, its own line: the line at -14",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--14-6', 'visual.bbox.h') / 2 - (prop('nh-1-0.750-57-0', 'visual.bbox.y') + prop('nh-1-0.750-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (min((prop('nh-1-0.625-59-0', 'visual.bbox.x') + prop('nh-1-0.625-59-0', 'visual.bbox.w') + prop('nh-1-0.750-57-0', 'visual.bbox.x')) / 2 + 0.05, prop('nh-1-0.750-57-0', 'visual.bbox.x') - 0.25 * prop('nh-1-0.750-57-0', 'visual.bbox.w')))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--14-6', 'visual.bbox.x') + v - (max((prop('nh-1-0.750-57-0', 'visual.bbox.x') + prop('nh-1-0.750-57-0', 'visual.bbox.w') + prop('nh-1-0.875-55-0', 'visual.bbox.x')) / 2 - 0.05, prop('nh-1-0.750-57-0', 'visual.bbox.x') + 1.25 * prop('nh-1-0.750-57-0', 'visual.bbox.w')))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--12-6",
+      "description": "m1: the eighth at beat 0.75, its own line: the line at -12",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--12-6', 'visual.bbox.h') / 2 - (prop('nh-1-0.750-57-0', 'visual.bbox.y') + prop('nh-1-0.750-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (min((prop('nh-1-0.625-59-0', 'visual.bbox.x') + prop('nh-1-0.625-59-0', 'visual.bbox.w') + prop('nh-1-0.750-57-0', 'visual.bbox.x')) / 2 + 0.05, prop('nh-1-0.750-57-0', 'visual.bbox.x') - 0.25 * prop('nh-1-0.750-57-0', 'visual.bbox.w')))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--12-6', 'visual.bbox.x') + v - (max((prop('nh-1-0.750-57-0', 'visual.bbox.x') + prop('nh-1-0.750-57-0', 'visual.bbox.w') + prop('nh-1-0.875-55-0', 'visual.bbox.x')) / 2 - 0.05, prop('nh-1-0.750-57-0', 'visual.bbox.x') + 1.25 * prop('nh-1-0.750-57-0', 'visual.bbox.w')))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--10-6",
+      "description": "m1: the eighth at beat 0.75, its own line: the line at -10",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--10-6', 'visual.bbox.h') / 2 - (prop('nh-1-0.750-57-0', 'visual.bbox.y') + prop('nh-1-0.750-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (min((prop('nh-1-0.625-59-0', 'visual.bbox.x') + prop('nh-1-0.625-59-0', 'visual.bbox.w') + prop('nh-1-0.750-57-0', 'visual.bbox.x')) / 2 + 0.05, prop('nh-1-0.750-57-0', 'visual.bbox.x') - 0.25 * prop('nh-1-0.750-57-0', 'visual.bbox.w')))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--10-6', 'visual.bbox.x') + v - (max((prop('nh-1-0.750-57-0', 'visual.bbox.x') + prop('nh-1-0.750-57-0', 'visual.bbox.w') + prop('nh-1-0.875-55-0', 'visual.bbox.x')) / 2 - 0.05, prop('nh-1-0.750-57-0', 'visual.bbox.x') + 1.25 * prop('nh-1-0.750-57-0', 'visual.bbox.w')))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--14-7",
+      "description": "m1: the eighth at beat 0.875, its own line: the line at -14",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--14-7', 'visual.bbox.h') / 2 - (prop('nh-1-0.875-55-0', 'visual.bbox.y') + prop('nh-1-0.875-55-0', 'visual.bbox.h') / 2) - (-11.333333 - (-14)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (min((prop('nh-1-0.750-57-0', 'visual.bbox.x') + prop('nh-1-0.750-57-0', 'visual.bbox.w') + prop('nh-1-0.875-55-0', 'visual.bbox.x')) / 2 + 0.05, prop('nh-1-0.875-55-0', 'visual.bbox.x') - 0.25 * prop('nh-1-0.875-55-0', 'visual.bbox.w')))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--14-7', 'visual.bbox.x') + v - (prop('nh-1-0.875-55-0', 'visual.bbox.x') + 1.5 * prop('nh-1-0.875-55-0', 'visual.bbox.w'))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--12-7",
+      "description": "m1: the eighth at beat 0.875, its own line: the line at -12",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--12-7', 'visual.bbox.h') / 2 - (prop('nh-1-0.875-55-0', 'visual.bbox.y') + prop('nh-1-0.875-55-0', 'visual.bbox.h') / 2) - (-11.333333 - (-12)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (min((prop('nh-1-0.750-57-0', 'visual.bbox.x') + prop('nh-1-0.750-57-0', 'visual.bbox.w') + prop('nh-1-0.875-55-0', 'visual.bbox.x')) / 2 + 0.05, prop('nh-1-0.875-55-0', 'visual.bbox.x') - 0.25 * prop('nh-1-0.875-55-0', 'visual.bbox.w')))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--12-7', 'visual.bbox.x') + v - (prop('nh-1-0.875-55-0', 'visual.bbox.x') + 1.5 * prop('nh-1-0.875-55-0', 'visual.bbox.w'))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--10-7",
+      "description": "m1: the eighth at beat 0.875, its own line: the line at -10",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--10-7', 'visual.bbox.h') / 2 - (prop('nh-1-0.875-55-0', 'visual.bbox.y') + prop('nh-1-0.875-55-0', 'visual.bbox.h') / 2) - (-11.333333 - (-10)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (min((prop('nh-1-0.750-57-0', 'visual.bbox.x') + prop('nh-1-0.750-57-0', 'visual.bbox.w') + prop('nh-1-0.875-55-0', 'visual.bbox.x')) / 2 + 0.05, prop('nh-1-0.875-55-0', 'visual.bbox.x') - 0.25 * prop('nh-1-0.875-55-0', 'visual.bbox.w')))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--10-7', 'visual.bbox.x') + v - (prop('nh-1-0.875-55-0', 'visual.bbox.x') + 1.5 * prop('nh-1-0.875-55-0', 'visual.bbox.w'))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--14-8",
+      "description": "m2: the crotchet at beat 0, its own line: the line at -14",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--14-8', 'visual.bbox.h') / 2 - (prop('nh-2-0.000-57-0', 'visual.bbox.y') + prop('nh-2-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-2-0.000-57-0', 'visual.bbox.x') - 0.5 * prop('nh-2-0.000-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--14-8', 'visual.bbox.x') + v - (prop('nh-2-0.000-57-0', 'visual.bbox.x') + 1.5 * prop('nh-2-0.000-57-0', 'visual.bbox.w'))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--12-8",
+      "description": "m2: the crotchet at beat 0, its own line: the line at -12",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--12-8', 'visual.bbox.h') / 2 - (prop('nh-2-0.000-57-0', 'visual.bbox.y') + prop('nh-2-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-2-0.000-57-0', 'visual.bbox.x') - 0.5 * prop('nh-2-0.000-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--12-8', 'visual.bbox.x') + v - (prop('nh-2-0.000-57-0', 'visual.bbox.x') + 1.5 * prop('nh-2-0.000-57-0', 'visual.bbox.w'))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--10-8",
+      "description": "m2: the crotchet at beat 0, its own line: the line at -10",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--10-8', 'visual.bbox.h') / 2 - (prop('nh-2-0.000-57-0', 'visual.bbox.y') + prop('nh-2-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-2-0.000-57-0', 'visual.bbox.x') - 0.5 * prop('nh-2-0.000-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--10-8', 'visual.bbox.x') + v - (prop('nh-2-0.000-57-0', 'visual.bbox.x') + 1.5 * prop('nh-2-0.000-57-0', 'visual.bbox.w'))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--14-9",
+      "description": "m2: the crotchet at beat 0.5, its own line: the line at -14",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--14-9', 'visual.bbox.h') / 2 - (prop('nh-2-0.500-57-0', 'visual.bbox.y') + prop('nh-2-0.500-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-2-0.500-57-0', 'visual.bbox.x') - 0.5 * prop('nh-2-0.500-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--14-9', 'visual.bbox.x') + v - (prop('nh-2-0.500-57-0', 'visual.bbox.x') + 1.5 * prop('nh-2-0.500-57-0', 'visual.bbox.w'))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--12-9",
+      "description": "m2: the crotchet at beat 0.5, its own line: the line at -12",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--12-9', 'visual.bbox.h') / 2 - (prop('nh-2-0.500-57-0', 'visual.bbox.y') + prop('nh-2-0.500-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-2-0.500-57-0', 'visual.bbox.x') - 0.5 * prop('nh-2-0.500-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--12-9', 'visual.bbox.x') + v - (prop('nh-2-0.500-57-0', 'visual.bbox.x') + 1.5 * prop('nh-2-0.500-57-0', 'visual.bbox.w'))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--10-9",
+      "description": "m2: the crotchet at beat 0.5, its own line: the line at -10",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--10-9', 'visual.bbox.h') / 2 - (prop('nh-2-0.500-57-0', 'visual.bbox.y') + prop('nh-2-0.500-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-2-0.500-57-0', 'visual.bbox.x') - 0.5 * prop('nh-2-0.500-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--10-9', 'visual.bbox.x') + v - (prop('nh-2-0.500-57-0', 'visual.bbox.x') + 1.5 * prop('nh-2-0.500-57-0', 'visual.bbox.w'))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--14-10",
+      "description": "m2: the crotchet at beat 0.75, its own line: the line at -14",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--14-10', 'visual.bbox.h') / 2 - (prop('nh-2-0.750-57-0', 'visual.bbox.y') + prop('nh-2-0.750-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-2-0.750-57-0', 'visual.bbox.x') - 0.5 * prop('nh-2-0.750-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--14-10', 'visual.bbox.x') + v - (prop('nh-2-0.750-57-0', 'visual.bbox.x') + 1.5 * prop('nh-2-0.750-57-0', 'visual.bbox.w'))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--12-10",
+      "description": "m2: the crotchet at beat 0.75, its own line: the line at -12",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--12-10', 'visual.bbox.h') / 2 - (prop('nh-2-0.750-57-0', 'visual.bbox.y') + prop('nh-2-0.750-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-2-0.750-57-0', 'visual.bbox.x') - 0.5 * prop('nh-2-0.750-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--12-10', 'visual.bbox.x') + v - (prop('nh-2-0.750-57-0', 'visual.bbox.x') + 1.5 * prop('nh-2-0.750-57-0', 'visual.bbox.w'))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--10-10",
+      "description": "m2: the crotchet at beat 0.75, its own line: the line at -10",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--10-10', 'visual.bbox.h') / 2 - (prop('nh-2-0.750-57-0', 'visual.bbox.y') + prop('nh-2-0.750-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-2-0.750-57-0', 'visual.bbox.x') - 0.5 * prop('nh-2-0.750-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--10-10', 'visual.bbox.x') + v - (prop('nh-2-0.750-57-0', 'visual.bbox.x') + 1.5 * prop('nh-2-0.750-57-0', 'visual.bbox.w'))) < 0.003"
+        ]
+      }
+    }
+  ]
+}
