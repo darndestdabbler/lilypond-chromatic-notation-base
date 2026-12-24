@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 057 transcript</title>
+<style>
+:root {
+  --page: #ffffff;
+  --ink: #1f1f1f;
+  --faint: #e4e4e4;
+  --panel: #f6f6f6;
+  --tone-milestone: #2a5db0;
+  --tone-good: #256029;
+  --tone-warn: #8a6100;
+  --tone-bad: #a31515;
+  --tone-muted: #6b6b6b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #1e1e1e;
+    --ink: #d4d4d4;
+    --faint: #3a3a3a;
+    --panel: #252526;
+  --tone-milestone: #3874db;
+  --tone-good: #54a33b;
+  --tone-warn: #b79427;
+  --tone-bad: #f14c4c;
+  --tone-muted: #8c8c8c;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px 16px 64px;
+  background: var(--page);
+  color: var(--ink);
+  font: 14px/1.6 ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+}
+main { max-width: 68rem; margin: 0 auto; }
+h1 { font-size: 1.4rem; margin: 0 0 .25rem; }
+h2 { font-size: 1.05rem; margin: 2.5rem 0 .75rem; border-bottom: 1px solid var(--faint); padding-bottom: .3rem; }
+.stamp { color: var(--tone-muted); font-size: .85rem; margin: 0 0 .25rem; }
+.mono, pre, code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+.lines { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13px; }
+.line { white-space: pre-wrap; word-break: break-word; padding-left: 10.5ch; text-indent: -10.5ch; }
+.at { color: var(--tone-muted); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid var(--faint); vertical-align: top; }
+th { color: var(--tone-muted); font-weight: 600; }
+details { margin: .5rem 0; }
+summary { cursor: pointer; }
+td details { margin: 0; }
+tr:has(details:not([open])) + tr.findings { display: none; }
+tr.findings > td { padding: 0 0 .5rem 1.5rem; }
+pre { background: var(--panel); padding: .75rem; overflow-x: auto; white-space: pre-wrap; word-break: break-word; font-size: 12.5px; }
+.stop, .cancelled { border-left: 3px solid var(--tone-bad); background: var(--panel); padding: .6rem .9rem; }
+.milestone { color: var(--tone-milestone); }
+.good { color: var(--tone-good); }
+.warn { color: var(--tone-warn); }
+.bad { color: var(--tone-bad); }
+.muted { color: var(--tone-muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Session 057 transcript</h1>
+<p class="stamp">Rendered 2026-12-24T10:55:48.244Z by dabbler-ai-router 3.47.0 at 0841f2cb1805ffc2f5383f0e3f39e75e71a66290.</p>
+<p class="stamp">Engine cli, last phase <span class="milestone">log</span>, started 2026-12-24T05:39:17.615-05:00.</p>
+<h2>Session Plan</h2>
+<h3>Session 57: What session 56 left, before the release</h3>
+<p><strong>Why.</strong> The operator, 2026-12-24: fix what needs fixing before 1.14.0. Session 56 closed with one wrong sentence in the README, specs narrower than its plan, and two faults of the integration runner that cost it two refusals. Part of <strong>1.14.0</strong>; nothing in <code>cnb/</code> changes.</p>
+<ol><li>Register.</li><li><strong>README</strong>, *Chords of close notes*: it reads as if the upper of two close heads stood on the right in two voices too. On one stem the upper head stands on the right; in two voices the up stem's head stands on the left and the down stem's on the right, as <code>docs/session-sets/056-heads-that-touch/configurator-handoff.md</code> §4 says. That handoff names session 58 as the release.</li><li><strong>The specs' stems</strong> (<code>tests/heads-that-touch-music.ily</code>): session 56 asked for stems up and down on staffs of 2, 3 and 4 at every setting, and the shared chord stands one way on each. <code>\touchChords</code> gives it both ways on all three, in the renders at 3, 2, 4 and unset, each head held within 0.001 staff spaces on 2.24 and 2.26. The unset render is compared with engine 1.13.0's again. Only the <code>heads-that-touch</code> goldens change.</li><li><strong>The integration runner</strong> (<code>tools/run_tests.py</code>), each with a test in <code>tools/test_run_tests.py</code>:</li></ol>
+<ul><li>It deletes <code>x-2.svg</code> before rendering <code>x.ly</code>, as an old page of it, even when <code>x-2.ly</code> is a spec of its own. A file whose own <code>.ly</code> stands beside the input is no page of it, and is neither deleted nor counted.</li><li>LilyPond 2.24.2 rarely dies with an access violation (exit</li></ul>
+<ol><li>on any score, with engine 1.13.0's too (session 56's report). A render that ends so is tried once more, and the run says so. A second crash fails, and any other failure is never retried.</li></ol>
+<p><strong>Non-goals.</strong> No change to the engine or to a setting. No retry in the other suites' runners.</p>
+<p><strong>Tests.</strong> Suites <code>engine-tooling</code>, <code>engine-integration</code> and <code>engine-integration-2.26</code>, whole, and the others as the close runs them.</p>
+<h2>Work Plan</h2>
+<p>Finish what session 56 left before release 1.14.0, without touching the engine. The README's section on chords of close notes says which head stands on the right on one stem and which in two voices, and session 56's Configurator handoff names session 58 as the release. The shared chord of the heads-that-touch specs stands with its stem up and down on staffs of 2, 3 and 4 semitones to the staff space, at cnb:collision-semitones 3, 2, 4 and unset, each head held within 0.001 staff spaces on LilyPond 2.24 and 2.26, and the unset render is compared with engine 1.13.0's again. The integration runner no longer takes a spec named x-2 for a page of x, and tries a render once more, saying so, when LilyPond dies with an access violation.</p>
+<p>Landed <a href="https://github.com/darndestdabbler/lilypond-chromatic-notation-base/commit/11030c2d5eec707158959692c9abb8d21f1bab63"><code>11030c2d5eec707158959692c9abb8d21f1bab63</code></a>.</p>
+<table>
+<tr><th>Step</th><th>Ask</th><th>Files</th><th>Checks</th><th>Accepted</th></tr>
+<tr><td>Document</td><td><p>README.md, Chords of close notes: on one stem the upper of two close heads stands on the right; in two voices the up stem's head stands on the left and the down stem's on the right. The session 56 Configurator handoff names session 58 as the release.</p></td><td></td><td><code>python -c import sys; t = ' '.join(open('README.md', encoding='utf-8').read().split()); m = [n for n in [&quot;up stem's head&quot;, &quot;down stem's&quot;] if n not in t]; a = [n for n in ['parts a second, the upper on the right. The same holds'] if n in t]; print('missing:', m, 'stale:', a); sys.exit(bool(m or a))</code><br><code>python -c import sys; t = ' '.join(open('docs/session-sets/056-heads-that-touch/configurator-handoff.md', encoding='utf-8').read().split()); m = [n for n in ['1.14.0 (session 58)'] if n not in t]; a = [n for n in ['session 57'] if n in t]; print('missing:', m, 'stale:', a); sys.exit(bool(m or a))</code></td><td>yes</td></tr>
+<tr><td>Runner</td><td><p>tools/run_tests.py, run_lilypond: a render x-N.svg whose own x-N.ly stands beside the input is no page of x, and is neither deleted nor counted. A render that ends with an access violation (exit 3221225477) is tried once more, and the run says so; a second crash fails, and no other failure is retried. Each has a test in tools/test_run_tests.py.</p></td><td></td><td><code>python -m unittest discover -s tools -p test_run_tests.py</code></td><td>yes</td></tr>
+<tr><td>Specs</td><td><p>tests/heads-that-touch-music.ily: \touchChords gives the shared chord with its stem up and down on staffs of 2, 3 and 4, in the renders at 3, 2, 4 and unset, with every head's column and offset asserted within 0.001 staff spaces on 2.24 and 2.26. Regenerate those four specs' goldens and no other. Compare the unset render with engine 1.13.0's on both versions, and bring session 56's report up to date.</p></td><td></td><td><code>python -c import os, subprocess, sys; os.environ.setdefault('CNB_LILYPOND_2_26', r'D:\lilypond-2.26.0-mingw-x86_64\lilypond-2.26.0\bin\lilypond.exe'); os.environ['PYTHONIOENCODING'] = 'utf-8'; vs = ('2.24', '2.26'); rc = [subprocess.call([sys.executable, 'tools/run_tests.py', '--lilypond-version', v]) for v in vs]; sys.exit(max(rc))</code><br><code>python -c import sys; t = ' '.join(open('docs/session-sets/056-heads-that-touch/report.md', encoding='utf-8').read().split()); m = [n for n in ['session 57'] if n not in t]; a = [n for n in [] if n in t]; print('missing:', m, 'stale:', a); sys.exit(bool(m or a))</code></td><td>yes</td></tr>
+</table>
+<h2>What the framework said</h2>
+<div class="lines"><div class="line"><span class="at">[10:39:17]</span> <span class="muted">run-started</span> session=057 mode=pull</div>
+<div class="line"><span class="at">[10:39:17]</span> <span class="muted">instruction-issued</span> seq=1 kind=step step=plan</div>
+<div class="line"><span class="at">[10:39:57]</span> <span class="muted">run-resumed</span> session=057 phase=<span class="milestone">plan</span> mode=pull</div>
+<div class="line"><span class="at">[10:39:57]</span> <span class="muted">answer-taken</span> seq=1 steps=3</div>
+<div class="line"><span class="at">[10:39:57]</span> <span class="muted">plan-accepted</span> steps=[&quot;document&quot;,&quot;runner&quot;,&quot;specs&quot;]</div>
+<div class="line"><span class="at">[10:39:58]</span> <span class="milestone">phase</span> phase=<span class="milestone">work</span></div>
+<div class="line"><span class="at">[10:39:58]</span> <span class="muted">instruction-issued</span> seq=2 kind=step step=document</div>
+<div class="line"><span class="at">[10:40:06]</span> <span class="muted">run-resumed</span> session=057 phase=<span class="milestone">work</span> mode=pull</div>
+<div class="line"><span class="at">[10:40:06]</span> <span class="muted">answer-taken</span> seq=2 step=document status=done notes=README says which close head stands where on one stem and in two voices; the handoff names session 58 as the release</div>
+<div class="line"><span class="at">[10:40:06]</span> <span class="muted">check-started</span> step=document argv=[&quot;python&quot;,&quot;-c&quot;,&quot;import sys; t = ' '.join(open('README.md', encoding='utf-8').read().split()); m = [n for n in [\&quot;up stem's head\&quot;, \&quot;down stem's\&quot;] if n not in t]; a = [n for n in ['parts a second, the upper on the right. The same holds'] if n in t]; print('missing:', m, 'stale:', a); sys.exit(bool(m or a))&quot;]</div>
+<div class="line"><span class="at">[10:40:06]</span> <span class="muted">check-ended</span> step=document argv=[&quot;python&quot;,&quot;-c&quot;,&quot;import sys; t = ' '.join(open('README.md', encoding='utf-8').read().split()); m = [n for n in [\&quot;up stem's head\&quot;, \&quot;down stem's\&quot;] if n not in t]; a = [n for n in ['parts a second, the upper on the right. The same holds'] if n in t]; print('missing:', m, 'stale:', a); sys.exit(bool(m or a))&quot;] outcome=<span class="good">passed</span> seconds=0</div>
+<div class="line"><span class="at">[10:40:06]</span> <span class="muted">check-started</span> step=document argv=[&quot;python&quot;,&quot;-c&quot;,&quot;import sys; t = ' '.join(open('docs/session-sets/056-heads-that-touch/configurator-handoff.md', encoding='utf-8').read().split()); m = [n for n in ['1.14.0 (session 58)'] if n not in t]; a = [n for n in ['session 57'] if n in t]; print('missing:', m, 'stale:', a); sys.exit(bool(m or a))&quot;]</div>
+<div class="line"><span class="at">[10:40:07]</span> <span class="muted">check-ended</span> step=document argv=[&quot;python&quot;,&quot;-c&quot;,&quot;import sys; t = ' '.join(open('docs/session-sets/056-heads-that-touch/configurator-handoff.md', encoding='utf-8').read().split()); m = [n for n in ['1.14.0 (session 58)'] if n not in t]; a = [n for n in ['session 57'] if n in t]; print('missing:', m, 'stale:', a); sys.exit(bool(m or a))&quot;] outcome=<span class="good">passed</span> seconds=0</div>
+<div class="line"><span class="at">[10:40:07]</span> <span class="muted">report-accepted</span> seq=2 step=document files=[] notes=README says which close head stands where on one stem and in two voices; the handoff names session 58 as the release</div>
+<div class="line"><span class="at">[10:40:07]</span> <span class="muted">instruction-issued</span> seq=3 kind=step step=runner</div>
+<div class="line"><span class="at">[10:40:29]</span> <span class="muted">run-resumed</span> session=057 phase=<span class="milestone">work</span> mode=pull</div>
+<div class="line"><span class="at">[10:40:29]</span> <span class="muted">answer-taken</span> seq=3 step=runner status=done notes=The runner leaves another spec's x-N.svg alone and retries a render once after an access violation, saying so; four new tests</div>
+<div class="line"><span class="at">[10:40:30]</span> <span class="muted">check-started</span> step=runner argv=[&quot;python&quot;,&quot;-m&quot;,&quot;unittest&quot;,&quot;discover&quot;,&quot;-s&quot;,&quot;tools&quot;,&quot;-p&quot;,&quot;test_run_tests.py&quot;]</div>
+<div class="line"><span class="at">[10:40:30]</span> <span class="muted">check-ended</span> step=runner argv=[&quot;python&quot;,&quot;-m&quot;,&quot;unittest&quot;,&quot;discover&quot;,&quot;-s&quot;,&quot;tools&quot;,&quot;-p&quot;,&quot;test_run_tests.py&quot;] outcome=<span class="good">passed</span> seconds=1</div>
+<div class="line"><span class="at">[10:40:31]</span> <span class="muted">report-accepted</span> seq=3 step=runner files=[] notes=The runner leaves another spec's x-N.svg alone and retries a render once after an access violation, saying so; four new tests</div>
+<div class="line"><span class="at">[10:40:31]</span> <span class="muted">instruction-issued</span> seq=4 kind=step step=specs</div>
+<div class="line"><span class="at">[10:44:40]</span> <span class="muted">run-resumed</span> session=057 phase=<span class="milestone">work</span> mode=pull</div>
+<div class="line"><span class="at">[10:44:40]</span> <span class="muted">answer-taken</span> seq=4 step=specs status=done notes=The shared chord stands stem up and down on staffs of 2, 3 and 4 at 3, 2, 4 and unset, each held on 2.24 and 2.26; the unset render is byte for byte 1.13.0's on both; only those four specs' goldens changed</div>
+<div class="line"><span class="at">[10:44:41]</span> <span class="muted">check-started</span> step=specs argv=[&quot;python&quot;,&quot;-c&quot;,&quot;import os, subprocess, sys; os.environ.setdefault('CNB_LILYPOND_2_26', r'D:\\lilypond-2.26.0-mingw-x86_64\\lilypond-2.26.0\\bin\\lilypond.exe'); os.environ['PYTHONIOENCODING'] = 'utf-8'; vs = ('2.24', '2.26'); rc = [subprocess.call([sys.executable, 'tools/run_tests.py', '--lilypond-version', v]) for v in vs]; sys.exit(max(rc))&quot;]</div>
+<div class="line"><span class="at">[10:47:42]</span> <span class="muted">check-ended</span> step=specs argv=[&quot;python&quot;,&quot;-c&quot;,&quot;import os, subprocess, sys; os.environ.setdefault('CNB_LILYPOND_2_26', r'D:\\lilypond-2.26.0-mingw-x86_64\\lilypond-2.26.0\\bin\\lilypond.exe'); os.environ['PYTHONIOENCODING'] = 'utf-8'; vs = ('2.24', '2.26'); rc = [subprocess.call([sys.executable, 'tools/run_tests.py', '--lilypond-version', v]) for v in vs]; sys.exit(max(rc))&quot;] outcome=<span class="good">passed</span> seconds=181</div>
+<div class="line"><span class="at">[10:47:42]</span> <span class="muted">check-started</span> step=specs argv=[&quot;python&quot;,&quot;-c&quot;,&quot;import sys; t = ' '.join(open('docs/session-sets/056-heads-that-touch/report.md', encoding='utf-8').read().split()); m = [n for n in ['session 57'] if n not in t]; a = [n for n in [] if n in t]; print('missing:', m, 'stale:', a); sys.exit(bool(m or a))&quot;]</div>
+<div class="line"><span class="at">[10:47:42]</span> <span class="muted">check-ended</span> step=specs argv=[&quot;python&quot;,&quot;-c&quot;,&quot;import sys; t = ' '.join(open('docs/session-sets/056-heads-that-touch/report.md', encoding='utf-8').read().split()); m = [n for n in ['session 57'] if n not in t]; a = [n for n in [] if n in t]; print('missing:', m, 'stale:', a); sys.exit(bool(m or a))&quot;] outcome=<span class="good">passed</span> seconds=0</div>
+<div class="line"><span class="at">[10:47:42]</span> <span class="muted">report-accepted</span> seq=4 step=specs files=[] notes=The shared chord stands stem up and down on staffs of 2, 3 and 4 at 3, 2, 4 and unset, each held on 2.24 and 2.26; the unset render is byte for byte 1.13.0's on both; only those four specs' goldens changed</div>
+<div class="line"><span class="at">[10:47:42]</span> <span class="milestone">phase</span> phase=<span class="milestone">preverify</span></div>
+<div class="line"><span class="at">[10:47:42]</span> <span class="milestone">phase</span> phase=<span class="milestone">verify</span></div>
+<div class="line"><span class="at">[10:47:43]</span> <span class="muted">job-started</span> name=verification pid=43164 log=.dabbler/runs/s57/driver/jobs/verification.log</div>
+<div class="line"><span class="at">[10:47:45]</span> <span class="muted">job-finished</span> name=verification exit=<span class="bad">7</span> log=.dabbler/runs/s57/driver/jobs/verification.log</div>
+<div class="line"><span class="at">[10:48:07]</span> <span class="muted">run-resumed</span> session=057 phase=<span class="milestone">verify</span> mode=pull after=verification</div>
+<div class="line"><span class="at">[10:48:08]</span> <span class="muted">job-started</span> name=verification pid=18968 log=.dabbler/runs/s57/driver/jobs/verification.log</div>
+<div class="line"><span class="at">[10:48:53]</span> <span class="muted">instruction-issued</span> seq=5 kind=wait</div>
+<div class="line"><span class="at">[10:48:58]</span> <span class="muted">run-resumed</span> session=057 phase=<span class="milestone">verify</span> mode=pull</div>
+<div class="line"><span class="at">[10:49:43]</span> <span class="muted">instruction-issued</span> seq=6 kind=wait</div>
+<div class="line"><span class="at">[10:49:47]</span> <span class="muted">run-resumed</span> session=057 phase=<span class="milestone">verify</span> mode=pull</div>
+<div class="line"><span class="at">[10:50:18]</span> <span class="muted">job-finished</span> name=verification exit=<span class="good">0</span> log=.dabbler/runs/s57/driver/jobs/verification.log</div>
+<div class="line"><span class="at">[10:50:18]</span> <span class="muted">verification-passed</span></div>
+<div class="line"><span class="at">[10:50:18]</span> <span class="milestone">phase</span> phase=<span class="milestone">run-of-record</span></div>
+<div class="line"><span class="at">[10:50:19]</span> <span class="good">progress-resumed</span> past=verification from=verify phase=<span class="milestone">run-of-record</span></div>
+<div class="line"><span class="at">[10:50:19]</span> <span class="muted">run-of-record</span> suite=engine-integration stage=final-full why=engine-integration declares whole_at_close command=python tools/run_tests.py --lilypond-version 2.24</div>
+<div class="line"><span class="at">[10:50:19]</span> <span class="muted">job-started</span> name=run of record: engine-integration pid=54704 log=.dabbler/runs/s57/driver/jobs/run-of-record-engine-integration.log usual=2:42</div>
+<div class="line"><span class="at">[10:51:04]</span> <span class="muted">instruction-issued</span> seq=7 kind=wait</div>
+<div class="line"><span class="at">[10:51:08]</span> <span class="muted">run-resumed</span> session=057 phase=<span class="milestone">run-of-record</span> mode=pull</div>
+<div class="line"><span class="at">[10:51:09]</span> <span class="muted">run-of-record</span> suite=engine-integration stage=final-full why=engine-integration declares whole_at_close command=python tools/run_tests.py --lilypond-version 2.24</div>
+<div class="line"><span class="at">[10:51:52]</span> <span class="muted">job-finished</span> name=run of record: engine-integration exit=<span class="good">0</span> log=.dabbler/runs/s57/driver/jobs/run-of-record-engine-integration.log</div>
+<div class="line"><span class="at">[10:51:52]</span> <span class="muted">run-of-record</span> suite=engine-unit stage=final-full why=engine-unit declares whole_at_close command=python tools/run_unit.py --lilypond-version 2.24</div>
+<div class="line"><span class="at">[10:51:52]</span> <span class="muted">job-started</span> name=run of record: engine-unit pid=43848 log=.dabbler/runs/s57/driver/jobs/run-of-record-engine-unit.log usual=0:11</div>
+<div class="line"><span class="at">[10:51:54]</span> <span class="muted">job-finished</span> name=run of record: engine-unit exit=<span class="good">0</span> log=.dabbler/runs/s57/driver/jobs/run-of-record-engine-unit.log</div>
+<div class="line"><span class="at">[10:51:54]</span> <span class="muted">run-of-record</span> suite=engine-integration-2.26 stage=final-full why=engine-integration-2.26 declares whole_at_close command=python tools/run_tests.py --lilypond-version 2.26</div>
+<div class="line"><span class="at">[10:51:54]</span> <span class="muted">job-started</span> name=run of record: engine-integration-2.26 pid=5992 log=.dabbler/runs/s57/driver/jobs/run-of-record-engine-integration-2-26.log usual=2:09</div>
+<div class="line"><span class="at">[10:52:40]</span> <span class="muted">instruction-issued</span> seq=8 kind=wait</div>
+<div class="line"><span class="at">[10:52:44]</span> <span class="muted">run-resumed</span> session=057 phase=<span class="milestone">run-of-record</span> mode=pull</div>
+<div class="line"><span class="at">[10:52:44]</span> <span class="muted">run-of-record-standing</span> suite=engine-integration reason=fresh, green, recorded 2026-12-24T05:51:52.025000-05:00</div>
+<div class="line"><span class="at">[10:52:45]</span> <span class="muted">run-of-record-standing</span> suite=engine-unit reason=fresh, green, recorded 2026-12-24T05:51:54.280000-05:00</div>
+<div class="line"><span class="at">[10:52:45]</span> <span class="muted">run-of-record</span> suite=engine-integration-2.26 stage=final-full why=engine-integration-2.26 declares whole_at_close command=python tools/run_tests.py --lilypond-version 2.26</div>
+<div class="line"><span class="at">[10:53:21]</span> <span class="muted">job-finished</span> name=run of record: engine-integration-2.26 exit=<span class="good">0</span> log=.dabbler/runs/s57/driver/jobs/run-of-record-engine-integration-2-26.log</div>
+<div class="line"><span class="at">[10:53:22]</span> <span class="muted">run-of-record</span> suite=engine-unit-2.26 stage=final-full why=engine-unit-2.26 declares whole_at_close command=python tools/run_unit.py --lilypond-version 2.26</div>
+<div class="line"><span class="at">[10:53:22]</span> <span class="muted">job-started</span> name=run of record: engine-unit-2.26 pid=47088 log=.dabbler/runs/s57/driver/jobs/run-of-record-engine-unit-2-26.log usual=0:13</div>
+<div class="line"><span class="at">[10:53:24]</span> <span class="muted">job-finished</span> name=run of record: engine-unit-2.26 exit=<span class="good">0</span> log=.dabbler/runs/s57/driver/jobs/run-of-record-engine-unit-2-26.log</div>
+<div class="line"><span class="at">[10:53:24]</span> <span class="muted">run-of-record</span> suite=engine-musicxml stage=final-full why=engine-musicxml declares whole_at_close command=python tools/run_musicxml.py --lilypond-version 2.24</div>
+<div class="line"><span class="at">[10:53:24]</span> <span class="muted">job-started</span> name=run of record: engine-musicxml pid=32692 log=.dabbler/runs/s57/driver/jobs/run-of-record-engine-musicxml.log usual=6:51</div>
+<div class="line"><span class="at">[10:54:09]</span> <span class="muted">instruction-issued</span> seq=9 kind=wait</div>
+<div class="line"><span class="at">[10:54:13]</span> <span class="muted">run-resumed</span> session=057 phase=<span class="milestone">run-of-record</span> mode=pull</div>
+<div class="line"><span class="at">[10:54:14]</span> <span class="muted">run-of-record-standing</span> suite=engine-integration reason=fresh, green, recorded 2026-12-24T05:51:52.025000-05:00</div>
+<div class="line"><span class="at">[10:54:14]</span> <span class="muted">run-of-record-standing</span> suite=engine-unit reason=fresh, green, recorded 2026-12-24T05:51:54.280000-05:00</div>
+<div class="line"><span class="at">[10:54:15]</span> <span class="muted">run-of-record-standing</span> suite=engine-integration-2.26 reason=fresh, green, recorded 2026-12-24T05:53:21.680000-05:00</div>
+<div class="line"><span class="at">[10:54:15]</span> <span class="muted">run-of-record-standing</span> suite=engine-unit-2.26 reason=fresh, green, recorded 2026-12-24T05:53:24.017000-05:00</div>
+<div class="line"><span class="at">[10:54:15]</span> <span class="muted">run-of-record</span> suite=engine-musicxml stage=final-full why=engine-musicxml declares whole_at_close command=python tools/run_musicxml.py --lilypond-version 2.24</div>
+<div class="line"><span class="at">[10:54:22]</span> <span class="muted">job-finished</span> name=run of record: engine-musicxml exit=<span class="good">0</span> log=.dabbler/runs/s57/driver/jobs/run-of-record-engine-musicxml.log</div>
+<div class="line"><span class="at">[10:54:23]</span> <span class="muted">run-of-record</span> suite=engine-musicxml-2.26 stage=final-full why=engine-musicxml-2.26 declares whole_at_close command=python tools/run_musicxml.py --lilypond-version 2.26</div>
+<div class="line"><span class="at">[10:54:23]</span> <span class="muted">job-started</span> name=run of record: engine-musicxml-2.26 pid=42248 log=.dabbler/runs/s57/driver/jobs/run-of-record-engine-musicxml-2-26.log usual=3:34</div>
+<div class="line"><span class="at">[10:55:08]</span> <span class="muted">instruction-issued</span> seq=10 kind=wait</div>
+<div class="line"><span class="at">[10:55:12]</span> <span class="muted">run-resumed</span> session=057 phase=<span class="milestone">run-of-record</span> mode=pull</div>
+<div class="line"><span class="at">[10:55:13]</span> <span class="muted">run-of-record-standing</span> suite=engine-integration reason=fresh, green, recorded 2026-12-24T05:51:52.025000-05:00</div>
+<div class="line"><span class="at">[10:55:13]</span> <span class="muted">run-of-record-standing</span> suite=engine-unit reason=fresh, green, recorded 2026-12-24T05:51:54.280000-05:00</div>
+<div class="line"><span class="at">[10:55:14]</span> <span class="muted">run-of-record-standing</span> suite=engine-integration-2.26 reason=fresh, green, recorded 2026-12-24T05:53:21.680000-05:00</div>
+<div class="line"><span class="at">[10:55:14]</span> <span class="muted">run-of-record-standing</span> suite=engine-unit-2.26 reason=fresh, green, recorded 2026-12-24T05:53:24.017000-05:00</div>
+<div class="line"><span class="at">[10:55:14]</span> <span class="muted">run-of-record-standing</span> suite=engine-musicxml reason=fresh, green, recorded 2026-12-24T05:54:22.625000-05:00</div>
+<div class="line"><span class="at">[10:55:15]</span> <span class="muted">job-finished</span> name=run of record: engine-musicxml-2.26 exit=<span class="good">0</span> log=.dabbler/runs/s57/driver/jobs/run-of-record-engine-musicxml-2-26.log</div>
+<div class="line"><span class="at">[10:55:15]</span> <span class="muted">run-of-record-standing</span> suite=engine-musicxml-2.26 reason=fresh, green, recorded 2026-12-24T05:55:11.190000-05:00</div>
+<div class="line"><span class="at">[10:55:15]</span> <span class="muted">run-of-record</span> suite=engine-examples stage=final-full why=engine-examples declares whole_at_close command=python tools/build_examples.py --lilypond-version 2.24</div>
+<div class="line"><span class="at">[10:55:15]</span> <span class="muted">job-started</span> name=run of record: engine-examples pid=42148 log=.dabbler/runs/s57/driver/jobs/run-of-record-engine-examples.log usual=0:39</div>
+<div class="line"><span class="at">[10:55:25]</span> <span class="muted">job-finished</span> name=run of record: engine-examples exit=<span class="good">0</span> log=.dabbler/runs/s57/driver/jobs/run-of-record-engine-examples.log</div>
+<div class="line"><span class="at">[10:55:25]</span> <span class="muted">run-of-record</span> suite=engine-examples-2.26 stage=final-full why=engine-examples-2.26 declares whole_at_close command=python tools/build_examples.py --lilypond-version 2.26</div>
+<div class="line"><span class="at">[10:55:26]</span> <span class="muted">job-started</span> name=run of record: engine-examples-2.26 pid=43548 log=.dabbler/runs/s57/driver/jobs/run-of-record-engine-examples-2-26.log usual=0:31</div>
+<div class="line"><span class="at">[10:55:34]</span> <span class="muted">job-finished</span> name=run of record: engine-examples-2.26 exit=<span class="good">0</span> log=.dabbler/runs/s57/driver/jobs/run-of-record-engine-examples-2-26.log</div>
+<div class="line"><span class="at">[10:55:34]</span> <span class="milestone">phase</span> phase=<span class="milestone">land</span></div>
+<div class="line"><span class="at">[10:55:36]</span> <span class="muted">committing</span> subject=Session 57: What session 56 left, before the release</div>
+<div class="line"><span class="at">[10:55:36]</span> <span class="muted">pushing</span></div>
+<div class="line"><span class="at">[10:55:39]</span> <span class="muted">landed</span> commit=11030c2d5eec707158959692c9abb8d21f1bab63</div>
+<div class="line"><span class="at">[10:55:39]</span> <span class="milestone">phase</span> phase=<span class="milestone">publish</span></div>
+<div class="line"><span class="at">[10:55:39]</span> <span class="muted">publish-skipped</span> reason=an ordinary session never publishes</div>
+<div class="line"><span class="at">[10:55:39]</span> <span class="milestone">phase</span> phase=<span class="milestone">close</span></div>
+<div class="line"><span class="at">[10:55:39]</span> <span class="muted">job-started</span> name=close pid=28636 log=.dabbler/runs/s57/driver/jobs/close.log</div>
+<div class="line"><span class="at">[10:55:48]</span> <span class="muted">job-finished</span> name=close exit=<span class="good">0</span> log=.dabbler/runs/s57/driver/jobs/close.log</div>
+<div class="line"><span class="at">[10:55:48]</span> <span class="milestone">phase</span> phase=<span class="milestone">log</span></div>
+<div class="line"><span class="at">[10:55:48]</span> <span class="muted">transcript-rendering</span> carry=outline</div></div>
+<h2>Verification</h2>
+<table>
+<tr><th>Round</th><th>Phase</th><th>Verdict</th><th>Reviewer</th><th>Provider</th><th>Transport</th><th>Findings</th></tr>
+<tr><td>1</td><td>full</td><td><span class="good">VERIFIED</span></td><td>gemini-4-neon</td><td>google</td><td>api</td><td><details><summary>4 findings</summary></details></td></tr><tr class="findings"><td colspan="7"><table>
+<tr><th>#</th><th>Severity</th><th>Finding</th><th>Response</th></tr>
+<tr><td>0</td><td><strong>minor</strong></td><td>**Nit:** In `tools/test_run_tests.py`, `FreshRenderTest.test_another_specs_render_is_neither_deleted_nor_counted` puts `x.ly`, `x-2.ly`, and `x-2.svg` in the same directory (`self.out`), so it does not distinguish `os.path.dirname(input_file)` from `output_dir` in `run_lilypond`'s sibling-`.ly` check (`tools/run_tests.py:540-542`). That check is correct as written, but a regression swapping `os.path.dirname(input_file)` for `output_dir` would still pass this test while breaking `--lilypond` / out-of-tree `output_dir` runs where `.ly` files stay in `tests/` and SVGs are written to a separate render directory. Proposed test case:</td><td>not answered</td></tr>
+<tr><td>1</td><td><strong>minor</strong></td><td>**Precondition:** Two separate temporary directories: `spec_dir` containing `x.ly` and `x-2.ly`, and `out_dir` containing `x-1.svg` and `x-2.svg` (and no `.ly` files).</td><td>not answered</td></tr>
+<tr><td>2</td><td><strong>minor</strong></td><td>**Input:** `run_lilypond(os.path.join(spec_dir, &quot;x.ly&quot;), output_dir=out_dir)` with `subprocess.run` stubbed to write `x.svg` into `out_dir` and return exit code `0`.</td><td>not answered</td></tr>
+<tr><td>3</td><td><strong>minor</strong></td><td>**Expectation:** Returns `os.path.join(out_dir, &quot;x.svg&quot;)`, and `sorted(os.listdir(out_dir))` equals `[&quot;x-2.svg&quot;, &quot;x.svg&quot;]` (confirming `x-1.svg` was removed while `x-2.svg` was neither deleted nor counted even though `x-2.ly` lives in `spec_dir`, not `out_dir`). Today's code already passes this case; checking `output_dir` instead of `os.path.dirname(input_file)` would fail it by deleting `x-2.svg`.</td><td>not answered</td></tr>
+</table></td></tr>
+</table>
+<h2>Test runs</h2>
+<table>
+<tr><th>Suite</th><th>Stage</th><th>Outcome</th><th>Duration</th><th>Passed</th><th>Failed</th><th>Skipped</th><th>Command</th></tr>
+<tr><td>engine-integration</td><td>final-full</td><td><span class="good">passed</span></td><td>92s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_tests.py --lilypond-version 2.24</span></td></tr>
+<tr><td>engine-unit</td><td>final-full</td><td><span class="good">passed</span></td><td>1s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_unit.py --lilypond-version 2.24</span></td></tr>
+<tr><td>engine-integration-2.26</td><td>final-full</td><td><span class="good">passed</span></td><td>86s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_tests.py --lilypond-version 2.26</span></td></tr>
+<tr><td>engine-unit-2.26</td><td>final-full</td><td><span class="good">passed</span></td><td>1s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_unit.py --lilypond-version 2.26</span></td></tr>
+<tr><td>engine-musicxml</td><td>final-full</td><td><span class="good">passed</span></td><td>57s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_musicxml.py --lilypond-version 2.24</span></td></tr>
+<tr><td>engine-musicxml-2.26</td><td>final-full</td><td><span class="good">passed</span></td><td>47s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_musicxml.py --lilypond-version 2.26</span></td></tr>
+<tr><td>engine-examples</td><td>final-full</td><td><span class="good">passed</span></td><td>9s</td><td></td><td></td><td></td><td><span class="mono">python tools/build_examples.py --lilypond-version 2.24</span></td></tr>
+<tr><td>engine-examples-2.26</td><td>final-full</td><td><span class="good">passed</span></td><td>7s</td><td></td><td></td><td></td><td><span class="mono">python tools/build_examples.py --lilypond-version 2.26</span></td></tr>
+</table>
+<h2>Jobs</h2>
+<div><strong>close</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>run-of-record-engine-examples-2-26</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>run-of-record-engine-examples</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>run-of-record-engine-integration-2-26</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>run-of-record-engine-integration</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>run-of-record-engine-musicxml-2-26</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>run-of-record-engine-musicxml</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>run-of-record-engine-unit-2-26</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>run-of-record-engine-unit</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>verification</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+</main>
+</body>
+</html>
