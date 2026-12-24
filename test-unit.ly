@@ -34,6 +34,7 @@
 \include "cnb/path-geometry.ly"
 \include "cnb/stencils.ly"
 \include "cnb/stems.ly"
+\include "cnb/collisions.ly"
 \include "cnb/ledgers.ly"
 \include "cnb/continued-lines.ly"
 \include "cnb/time-signature.ly"
@@ -3305,6 +3306,67 @@
          cnb:time-signature-centre-semitones
          cnb:semitones-per-staff-space)
    '(#f #f 2))
+
+
+%% =========================================================================
+%%  collisions.ly — which heads share a column (session 56)
+%% =========================================================================
+
+#(cnb:test-group "collisions.ly — cnb:collision-semitones")
+
+#(cnb:assert-equal "cnb:collision-semitones defaults to #f"
+   cnb:collision-semitones #f)
+#(cnb:assert-equal "unset, it reads as #f"
+   (cnb:collision-semitones-setting) #f)
+#(cnb:assert-equal "3 reads as set"
+   (cnb:with-continued-setting cnb:collision-semitones 3
+     cnb:collision-semitones-setting) 3)
+#(cnb:assert-equal "2.5 reads as set"
+   (cnb:with-continued-setting cnb:collision-semitones 2.5
+     cnb:collision-semitones-setting) 2.5)
+#(cnb:assert-equal "0 reads as #f"
+   (cnb:with-continued-setting cnb:collision-semitones 0
+     cnb:collision-semitones-setting) #f)
+#(cnb:assert-equal "-3 reads as #f"
+   (cnb:with-continued-setting cnb:collision-semitones -3
+     cnb:collision-semitones-setting) #f)
+#(cnb:assert-equal "a symbol reads as #f"
+   (cnb:with-continued-setting cnb:collision-semitones 'third
+     cnb:collision-semitones-setting) #f)
+#(cnb:assert-true "each malformed value warned, naming the variable"
+   (and (member '(cnb:collision-semitones . 0) cnb:continued-lines-warned)
+        (member '(cnb:collision-semitones . -3) cnb:continued-lines-warned)
+        (member '(cnb:collision-semitones . third) cnb:continued-lines-warned)
+        #t))
+
+#(cnb:test-group "collisions.ly — the thresholds LilyPond reads")
+
+#(cnb:assert-equal "unset, a stem's is cnb:collision-threshold, live"
+   (cnb:with-continued-setting cnb:collision-threshold 1
+     (lambda () (cnb:stem-collision-threshold #f))) 1)
+#(cnb:assert-equal "unset, two voices' is cnb:collision-threshold, live"
+   (cnb:with-continued-setting cnb:collision-threshold 1
+     (lambda () (cnb:voice-collision-threshold #f))) 1)
+#(cnb:assert-equal "set, LilyPond parts no head of a stem"
+   (cnb:with-continued-setting cnb:collision-semitones 3
+     (lambda () (cnb:stem-collision-threshold #f))) cnb:one-column)
+
+#(cnb:test-group "collisions.ly — the comparison")
+
+#(cnb:assert-true "2 semitones are close at 3" (cnb:heights-close? 64 66 3))
+#(cnb:assert-false "3 semitones are not close at 3" (cnb:heights-close? 67 64 3))
+#(cnb:assert-false "3 inexact axis units are not close at 3"
+   (cnb:heights-close? 0 (* 3 (- 1 1e-12)) 3))
+#(cnb:assert-equal "one head stays" (cnb:parted-heads '(0) 3) '(#f))
+#(cnb:assert-equal "a whole tone parts at 3" (cnb:parted-heads '(0 2) 3) '(#f #t))
+#(cnb:assert-equal "a minor third stacks at 3" (cnb:parted-heads '(0 3) 3) '(#f #f))
+#(cnb:assert-equal "downward, a whole tone parts too"
+   (cnb:parted-heads '(4 2) 3) '(#f #t))
+#(cnb:assert-equal "a cluster alternates"
+   (cnb:parted-heads '(0 1 2 3) 3) '(#f #t #f #t))
+#(cnb:assert-equal "a far head starts afresh"
+   (cnb:parted-heads '(0 1 5 7) 3) '(#f #t #f #t))
+#(cnb:assert-equal "a unison parts" (cnb:parted-heads '(0 0) 3) '(#f #t))
 
 
 %% =========================================================================

@@ -665,9 +665,28 @@
 %% Any other value warns and draws as 'single.
 #(define cnb:breve-style 'single)
 
-%% Threshold for LilyPond's collision detection between note columns.
-%% Higher values allow closer notes before LilyPond shifts them apart.
+%% LilyPond's threshold for the heads of a chord, and of two voices: a
+%% whole number of staff positions (half staff spaces). Heads that far
+%% apart or closer are parted; heads farther apart share a column. Read
+%% when a score is engraved, so a value set after the engine is included
+%% takes effect.
 #(define cnb:collision-threshold 2)
+
+%% How far apart two heads must be to share a column, in SEMITONES (axis
+%% units under a pitch axis), exact, never a rounded staff position
+%% (cnb/collisions.ly).
+%%
+%%   #f       — LilyPond's comparison, by cnb:collision-threshold.
+%%   number N — two heads of a chord, or of an up-stem and a down-stem
+%%              voice, share a column when they are N semitones apart or
+%%              more, and part as LilyPond parts a second when they are
+%%              closer. cnb:collision-threshold is then not read.
+%%
+%% N may be less than the heads' height: heads that share a column then
+%% overlap, the higher drawn over the lower, as in a notehead key
+%% signature. Read when a score is engraved. Any value that is not #f or a
+%% positive number warns and reads as #f.
+#(define cnb:collision-semitones #f)
 
 
 %% ---------------------------------------------------------------------------

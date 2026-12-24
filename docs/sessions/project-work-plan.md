@@ -67,7 +67,8 @@ The numbered sessions are declared from `session-plan.md`; each one's task is wh
 | 53 | The stem's place, two attachment sets for one notehead | no | 2026-12-22 |
 | 54 | Every stem behind its notehead and clipped to it, and the false hollow's colour | no | 2026-12-22 |
 | 55 | Release 1.13.0 (release: 1.13.0) | yes | 2026-12-22 |
-| 56 | Session 56 | — | not declared |
+| 56 | Heads that just touch, in one column | no | 2026-12-24 |
+| 57 | Release 1.14.0 (release: 1.14.0) | — | not declared |
 
 ### Session 1 — Author or import the solution plan
 
@@ -432,7 +433,15 @@ Draw every stem behind its notehead and clip it to the heads it passes, and give
 
 Release 1.13.0: the framework packs and publishes what is on the trunk.
 
-### Session 56 — Session 56
+### Session 56 — Heads that just touch, in one column
+
+**Releasable: no.**
+
+Let a chord of a notation's own interval stack its heads in one column. cnb:collision-threshold is read when a score is engraved instead of when the engine is included, so a value an export sets after the include takes effect, and a score's own override of either note-collision-threshold still wins. A new setting, cnb:collision-semitones (#f by default, or a positive number; another value warns naming the variable and reads as #f), compares heads by their exact distance in semitones, or in axis units under a pitch axis: two heads on one stem, and two heads of an up-stem and a down-stem voice in one collision, share a column when they are that far apart or more, and part as LilyPond parts a second when closer. How it is done is investigated on LilyPond 2.24 and 2.26 first and written into the session's report. Heads that share a column may overlap: the higher is then drawn over the lower, whole, as a notehead key signature draws its stack. With the setting unset every score engraves as on 1.13.0. Unit specs, integration specs on both versions, the README, CHANGELOG.md's 1.14.0 section, version.json 1.14.0 and a Configurator handoff complete the session; session 57 releases it. If no way holds on both versions, the session stops with what it measured and the setting is not added.
+
+**Amended after acceptance:**
+
+- 2026-12-24 — step 'spec': its files: The runner reads heads-that-touch-2.svg and -4.svg as pages of heads-that-touch.svg and deletes them, so those two specs are named -whole-tone and -major-third. (claude-code (anthropic, claude-opus-5-6))
 
 **Rolled back:**
 

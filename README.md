@@ -417,7 +417,8 @@ A custom clef definition is an alist: required `(path . <command list>)` (same f
 | `cnb:multinote-overlap` | `#f` | Overlap of each repeated notehead with the last, as a share of the head's own width (1/3 recommended: each starts 2/3 of a head after the last); when set it replaces `cnb:multinote-padding`, which is then not read; `#f` = use the padding |
 | `cnb:multinote-stem-on-head` | `#f` | `#t` puts a repeated minim's stem on its last head when up and its first when down, as a single head's stem is attached; `#f` = across the whole group of heads |
 | `cnb:breve-style` | `'single` | How a shape-mode breve (`(repeat . #f)`) draws: `'single` one head; `'double` two copies spaced as a repeated minim's heads (by `cnb:multinote-overlap`, else `cnb:multinote-padding`); `'tied` two copies 1 staff space apart, tied below from centre to centre; repeat mode ignores it; another value warns and draws as `'single` |
-| `cnb:collision-threshold` | `2` | Note collision detection threshold |
+| `cnb:collision-threshold` | `2` | LilyPond's threshold for the heads of a chord and of two voices, in whole staff positions (half staff spaces): heads that far apart or closer part. Read when a score is engraved, so a value set after the include takes effect; not read when `cnb:collision-semitones` is set |
+| `cnb:collision-semitones` | `#f` | How far apart two heads must be, in semitones (axis units under a pitch axis), to share a column; closer heads part (see [Chords of close notes](#chords-of-close-notes)). `#f` = LilyPond's comparison, by `cnb:collision-threshold`; a value that is not `#f` or a positive number warns and reads as `#f` |
 | `cnb:clef-style` | `'dozenal` | Clef display: `'dozenal` (computed register numeral), `'text` (render `cnb:clef-text`), `'none` (no clef stencil), or `'custom` (registered glyph named by `cnb:clef-name`) |
 | `cnb:clef-text` | `""` | Label for `'text` clef mode (a string renders bold; a markup is used as-is) |
 | `cnb:clef-size-semitones` | `#f` | Clef display height in semitones (`#f` = legacy 3 staff-spaces for `'dozenal`/`'text`, or the registered definition's own height for `'custom`). A sized `'dozenal` numeral is scaled about the staff's middle line: at H staff-spaces, the treble 50 spans 1.4418 × H/3 above it to 1.5582 × H/3 below |
@@ -457,6 +458,19 @@ Because the conditional executes when the config file is included, the flag must
 ```
 
 The exported conditional guards with `(defined? 'cnb:use-accessible-colors)`, so configs work whether or not the engine defines the flag, and the flag has no effect on configs that don't include the conditional color-registration block. See [CNB-LY-EXPORT-SPEC-v1_2.md](docs/CNB-LY-EXPORT-SPEC-v1_2.md) (Section A, "Accessible color switching") for the Configurator-side format.
+
+### Chords of close notes
+
+A notation's heads are often sized so that two of them a given interval apart just touch: a minor third, say, or a major third. A chord of that interval should stack its heads in one column, as two heads a third apart do on a conventional staff, and closer heads should part. Name the interval in semitones:
+
+```lilypond
+#(set! cnb:collision-semitones 3)   % minor thirds stack, seconds part
+```
+
+Heads that far apart or more share a column. Closer ones part as LilyPond parts a second, the upper on the right. The same holds between an up-stem and a down-stem voice. The distance is the pitches' own, so it is exact on every staff, where LilyPond's `cnb:collision-threshold` counts half staff spaces.
+
+The number may be less than the heads' height. Heads that share a column then overlap, and the higher is drawn over the lower, as in a notehead key signature.
+
 
 ### Key signatures from a mark list
 
@@ -507,7 +521,7 @@ The bars are drawn first, then every head's ledger lines, then the marks in the 
 │   ├── music/                        Three public domain pieces, as music only
 │   └── pdf/                          The scores engraved with LilyPond 2.24.2
 │
-├── cnb/                              Engine modules (16, plus test-ids.ly)
+├── cnb/                              Engine modules (19, plus test-ids.ly)
 │   ├── utils.ly                      Math, list, color, and caching utilities
 │   ├── colors.ly                     Named color palette (hex strings)
 │   ├── config.ly                     All configurable variables with defaults
@@ -516,8 +530,11 @@ The bars are drawn first, then every head's ledger lines, then the marks in the 
 │   ├── stencils.ly                   Notehead stencil construction and caching
 │   ├── noteheads.ly                  Notehead engraver (positions + renders notes)
 │   ├── stems.ly                      Stem attachment points
+│   ├── collisions.ly                 Which heads of a chord, or of two voices, share a column
 │   ├── clefs.ly                      Dozenal clef number system and engraver
 │   ├── ledgers.ly                    Proximity-based ledger line visibility
+│   ├── continued-lines.ly            The staff extensions' continued lines
+│   ├── time-signature.ly             The time signature's size and placement
 │   ├── staff.ly                      Staff lines, ledger lines, and their engravers
 │   ├── keysig.ly                     Notehead-based key signatures and engraver
 │   ├── dots.ly                       Augmentation dot avoidance for ledger lines
@@ -558,8 +575,8 @@ Modules are loaded in this exact order by `ChromaticNotationBase.ly`. Each modul
 
 ```
 utils.ly → colors.ly → config.ly → procedure.ly → path-geometry.ly →
-stencils.ly → noteheads.ly → stems.ly → clefs.ly → ledgers.ly →
-staff.ly → keysig.ly → dots.ly → off-key.ly → layout.ly → score-defaults.ly
+stencils.ly → noteheads.ly → stems.ly → collisions.ly → clefs.ly →
+ledgers.ly → continued-lines.ly → time-signature.ly → staff.ly → keysig.ly → dots.ly → off-key.ly → layout.ly → score-defaults.ly
 ```
 
 

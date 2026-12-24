@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.14.0
+
+- **New setting `cnb:collision-semitones`**, `#f` by default: how far apart
+  two heads must be, in semitones, to share a column. A notation whose
+  heads just touch at a minor third sets 3, and its minor thirds stack
+  while closer heads part, on any staff. It compares the pitches
+  themselves (axis units under a pitch axis), on one stem and between an
+  up-stem and a down-stem voice. Heads part as LilyPond parts a second.
+  The number may be less than the heads' height: heads that share a column
+  then overlap, the higher drawn over the lower, as in a notehead key
+  signature. With the setting unset, scores engrave as before. A value
+  that is not `#f` or a positive number warns and reads as `#f`.
+- **An exported `cnb:collision-threshold` now takes effect.** It was read
+  when the engine was included, before an exported file sets it, so every
+  score engraved with the default 2. It is now read when the score is
+  engraved. This changes the engraving of a file that set it to anything
+  but 2: at 1, heads two staff positions apart share a column. A score's
+  own `\override` of either `note-collision-threshold` still wins.
+
 ## 1.13.0
 
 - An attachment record (`cnb:register-attachment!`) may leave out

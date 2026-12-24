@@ -60,6 +60,7 @@
 %%   cnb/stencils.ly        — Notehead stencil construction and caching
 %%   cnb/noteheads.ly       — Notehead engraver (positions + renders notes)
 %%   cnb/stems.ly           — Stem attachment points
+%%   cnb/collisions.ly      — Which heads of a chord, or of two voices, share a column
 %%   cnb/clefs.ly           — Dozenal clef number system and engraver
 %%   cnb/ledgers.ly         — Proximity-based ledger line visibility
 %%   cnb/time-signature.ly  — The time signature's size and placement
@@ -90,6 +91,7 @@
 \include "cnb/stencils.ly"
 \include "cnb/noteheads.ly"
 \include "cnb/stems.ly"
+\include "cnb/collisions.ly"
 \include "cnb/clefs.ly"
 \include "cnb/ledgers.ly"
 \include "cnb/continued-lines.ly"

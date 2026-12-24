@@ -166,6 +166,16 @@ captured at acknowledge time.")
    "#t when this notehead's config repeats the head (repeat not #f),
 captured at acknowledge time.")
 
+%% The head's height, captured at acknowledge time so that heads are
+%% compared exactly, not by their staff positions (cnb/collisions.ly).
+#(cnb:define-grob-property 'cnb-height number?
+   "This notehead's height in semitones from middle C, or, under a pitch
+axis, in axis units from the staff's middle.")
+
+%% Set on a stem by cnb:arrange-close-heads (cnb/collisions.ly).
+#(cnb:define-grob-property 'cnb-heads-arranged boolean?
+   "#t when cnb:arrange-close-heads has arranged this stem's heads.")
+
 %% The head's stencil before an off-key mark is added to it
 %% (cnb:apply-off-key-mark, cnb/off-key.ly): the outline a stem is
 %% clipped to (cnb:clipped-stem-stencil, cnb/stems.ly). Unset when the
@@ -297,8 +307,14 @@ outline its stem is clipped to.")
                ;; staff-position never drives vertical placement. The
                ;; #f path is the literal pre-hook formula and never
                ;; touches staff-position.
+               ;;
+               ;; cnb-height is the same height in semitones, or in axis
+               ;; units, for cnb/collisions.ly.
+               (ly:grob-set-property! grob 'cnb-height note-semis)
                (if (procedure? cnb:get-pitch-staff-position)
                    (let ((mapped-pos (cnb:get-pitch-staff-position note-semis)))
+                     (ly:grob-set-property! grob 'cnb-height
+                           (* mapped-pos 1/2 cnb:semitones-per-staff-space))
                      (ly:grob-set-property! grob 'staff-position mapped-pos)
                      (ly:grob-set-property! grob 'Y-offset
                            (* mapped-pos 0.5 staff-space)))

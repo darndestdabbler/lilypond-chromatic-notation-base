@@ -123,14 +123,24 @@
     %% segfaults LilyPond 2.24.2 on multi-voice scores (see the X-OFFSET
     %% SUPPORT block in cnb/noteheads.ly). It is a no-op when no note
     %% carries an x-offset.
-    \override Stem.before-line-breaking = #cnb:apply-note-x-offsets
+    %%
+    %% Before them, part a chord's close heads when
+    %% cnb:collision-semitones is set (cnb/collisions.ly).
+    \override Stem.before-line-breaking =
+      #(lambda (stem)
+         (cnb:arrange-close-heads stem)
+         (cnb:apply-note-x-offsets stem))
 
 
     %% --- COLLISION THRESHOLDS ---
     %% How close notes can be before LilyPond shifts them horizontally.
-    %% Higher values = more tolerance for close notes.
-    \override Stem.note-collision-threshold = #cnb:collision-threshold
-    \override NoteCollision.note-collision-threshold = #cnb:collision-threshold
+    %% cnb:collision-threshold, or, with cnb:collision-semitones set, what
+    %% cnb/collisions.ly answers from the heads' semitones. Read when the
+    %% score is engraved, so a file that sets either after the engine is
+    %% honoured; a score's own override of either property wins.
+    \override Stem.note-collision-threshold = #cnb:stem-collision-threshold
+    \override NoteCollision.note-collision-threshold =
+      #cnb:voice-collision-threshold
 
 
     %% --- DOT POSITION CORRECTION ---
