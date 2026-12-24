@@ -69,7 +69,7 @@ The numbered sessions are declared from `session-plan.md`; each one's task is wh
 | 55 | Release 1.13.0 (release: 1.13.0) | yes | 2026-12-22 |
 | 56 | Heads that just touch, in one column | no | 2026-12-24 |
 | 57 | What session 56 left, before the release | no | 2026-12-24 |
-| 58 | Release 1.14.0 (release: 1.14.0) | — | not declared |
+| 58 | Release 1.14.0 (release: 1.14.0) | yes | 2026-12-24 |
 
 ### Session 1 — Author or import the solution plan
 
@@ -453,3 +453,9 @@ Let a chord of a notation's own interval stack its heads in one column. cnb:coll
 **Releasable: no.**
 
 Finish what session 56 left before release 1.14.0, without touching the engine. The README's section on chords of close notes says which head stands on the right on one stem and which in two voices, and session 56's Configurator handoff names session 58 as the release. The shared chord of the heads-that-touch specs stands with its stem up and down on staffs of 2, 3 and 4 semitones to the staff space, at cnb:collision-semitones 3, 2, 4 and unset, each head held within 0.001 staff spaces on LilyPond 2.24 and 2.26, and the unset render is compared with engine 1.13.0's again. The integration runner no longer takes a spec named x-2 for a page of x, and tries a render once more, saying so, when LilyPond dies with an access violation.
+
+### Session 58 — Release 1.14.0 (release: 1.14.0)
+
+**Releasable: yes.**
+
+Release 1.14.0: the framework packs and publishes what is on the trunk.

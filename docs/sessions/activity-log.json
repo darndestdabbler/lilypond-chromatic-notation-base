@@ -512,6 +512,13 @@
       "dateTime": "2026-12-24T05:39:57.916000-05:00",
       "task": "Finish what session 56 left before release 1.14.0, without touching the engine. The README's section on chords of close notes says which head stands on the right on one stem and which in two voices, and session 56's Configurator handoff names session 58 as the release. The shared chord of the heads-that-touch specs stands with its stem up and down on staffs of 2, 3 and 4 semitones to the staff space, at cnb:collision-semitones 3, 2, 4 and unset, each head held within 0.001 staff spaces on LilyPond 2.24 and 2.26, and the unset render is compared with engine 1.13.0's again. The integration runner no longer takes a spec named x-2 for a page of x, and tries a render once more, saying so, when LilyPond dies with an access violation.",
       "releasable": false
+    },
+    {
+      "kind": "task-declaration",
+      "sessionNumber": 58,
+      "dateTime": "2026-12-24T05:57:16.526000-05:00",
+      "task": "Release 1.14.0: the framework packs and publishes what is on the trunk.",
+      "releasable": true
     }
   ]
 }
