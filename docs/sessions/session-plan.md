@@ -1729,3 +1729,105 @@ and named in its report.
 ### Session 55: Release 1.13.0 (release: 1.13.0)
 
 The framework packs and publishes what is on the trunk.
+
+### Session 56: Heads that just touch, in one column
+
+**Why.** The operator, 2026-12-24, planning a sheet of each of the nine
+sample notations (a chromatic scale, then minor and major thirds;
+Configurator session 112): a notation's heads are sized so that two a
+given interval apart just touch, a minor third on Oval-3-369, a major
+third on Oval-4-48, a whole tone on Oval-2-3579, and a chord of that
+interval should stack its heads in one column, as two heads a third
+apart do on a conventional staff, while heads closer than that part.
+Today it does so on Oval-4-369 and Oval-3-3579 only. The Configurator
+measured two causes on engine 1.13.0 (its session 107, recorded in its
+plan under *Heads that just touch, in one column*):
+
+- `cnb:collision-threshold` has no effect from an exported file.
+  `cnb/layout.ly` reads it into `Stem.note-collision-threshold` and
+  `NoteCollision.note-collision-threshold` when the engine is included,
+  before the export sets it, so every score engraves with the default 2.
+  Read live, the 1 that Oval-2-3579 and Oval-3-48 already export stacks
+  their heads and still parts closer ones.
+- LilyPond compares whole staff positions, half staff spaces. On a
+  staff of 3 semitones to the staff space a semitone is a third of a
+  staff space, so on Oval-3-369 and Oval-4-48 no threshold stacks heads
+  the notation's own interval apart and parts heads a semitone closer.
+  The engine needs a comparison of its own, in semitones.
+
+Part of **1.14.0**, a minor version: one setting is new, and one that
+was never read from an export now is.
+
+1. Register.
+2. **The threshold read live** (`cnb/layout.ly`, `cnb/score-defaults.ly`).
+   `cnb:collision-threshold` is read when each score's contexts start,
+   as session 35 made `cnb:default-magnify`, so a value set after the
+   include takes effect, in a plain score and in one with its own
+   `\layout`. A score's own override of either property still wins. The
+   report names every golden and example this changes, each one a file
+   that sets the variable after the include.
+3. **The comparison in semitones** (`cnb/config.ly`, and where the
+   investigation of step 4 puts it): `cnb:collision-semitones`, `#f` by
+   default, or a positive number. With a number, two heads on one stem,
+   and two heads of different voices in one note column's collision,
+   stay in one column when their pitches are that many semitones apart
+   or more, and part, the upper to the right of an up stem and to the
+   left of a down stem as LilyPond parts a second, when they are closer.
+   The distance is the heads' pitches in semitones, exact, never a
+   rounded staff position; under a pitch axis it is the distance between
+   their axis positions, in axis units. `#f` keeps LilyPond's comparison
+   and `cnb:collision-threshold`, so every score without the setting
+   engraves as before. With a number `cnb:collision-threshold` is not
+   read. A value that is not `#f` or a positive number warns naming the
+   variable and reads as `#f`.
+4. **How it is done is found first**, and written into the report before
+   the code: LilyPond arranges a chord's heads in
+   `Stem::calc_positioning_done` from its rounded staff positions and
+   its threshold (the engine's set 008 handoff, §3), and voices in
+   `NoteCollision`. Candidates are a threshold computed for each stem
+   from its own heads' semitones, where one value serves the stem, and
+   the engine's own arrangement after LilyPond's, as the pitch axis's
+   x-offsets are applied (`cnb:apply-note-x-offsets`, from a plain
+   `before-line-breaking` hook, never from inside `positioning-done`,
+   which crashes 2.24.2 on scores of several voices). Whichever is
+   taken, the stem, its flag, the ledgers, the continued lines, the dots
+   and the accidentals follow the heads as they do for a parted second
+   today, and a repeated minim's group counts as one head at its pitch.
+   If no way holds on both 2.24 and 2.26, the session stops with what it
+   measured and the setting is not added.
+5. **Specs.** Unit specs for the default, validation and fallback. An
+   integration spec, `tests/heads-that-touch.ly`, on 2.24 and 2.26, on
+   staffs of 2, 3 and 4 semitones to the staff space: chords a
+   semitone, a whole tone, a minor third and a major third apart, stem
+   up and stem down, with the setting at 2, 3 and 4 and unset; a chord
+   of three and of four heads, some at the interval and some closer; two
+   voices; a beamed run; a repeated minim and a semibreve; a sized head
+   and a magnified staff; a pitch-axis staff. Each holds which heads
+   share a column and where the parted ones stand, within 0.001 staff
+   spaces, and that with the setting unset every position is as on
+   1.13.0. A spec holds a threshold set after the include to its effect.
+6. README: the settings table and a short section on chords of close
+   notes; `CHANGELOG.md`'s 1.14.0 section, saying that an exported
+   `cnb:collision-threshold` now takes effect, which changes the
+   engraving of a file that set it to anything but 2; `version.json` to
+   `1.14.0`; and
+   `docs/session-sets/056-heads-that-touch/configurator-handoff.md`: both
+   changes, the setting's units and default, what a chord looks like on
+   each of the nine notations at its own interval, and session 57 as
+   the release.
+
+**Non-goals.** No change to how far a parted head moves, or to
+LilyPond's arrangement of a second on a conventional staff. No change to
+accidental or dot placement beyond following the heads. No new example
+notations (the later session session 54 names still replaces them). No
+change to the Configurator: its session 111 exports the setting once
+1.14.0 is out.
+
+**Tests.** Suites `engine-unit`, `engine-unit-2.26`, `engine-integration`
+and `engine-integration-2.26`, whole; `engine-examples` and
+`engine-examples-2.26`, whole, any golden step 2 changes regenerated in
+this session and named in its report.
+
+### Session 57: Release 1.14.0 (release: 1.14.0)
+
+The framework packs and publishes what is on the trunk.
