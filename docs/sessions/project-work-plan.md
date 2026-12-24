@@ -67,6 +67,7 @@ The numbered sessions are declared from `session-plan.md`; each one's task is wh
 | 53 | The stem's place, two attachment sets for one notehead | no | 2026-12-22 |
 | 54 | Every stem behind its notehead and clipped to it, and the false hollow's colour | no | 2026-12-22 |
 | 55 | Release 1.13.0 (release: 1.13.0) | yes | 2026-12-22 |
+| 56 | Session 56 | — | not declared |
 
 ### Session 1 — Author or import the solution plan
 
@@ -430,3 +431,9 @@ Draw every stem behind its notehead and clip it to the heads it passes, and give
 **Releasable: yes.**
 
 Release 1.13.0: the framework packs and publishes what is on the trunk.
+
+### Session 56 — Session 56
+
+**Rolled back:**
+
+- 2026-12-24 — session 56 — Rollback to Start of This Session from the Work Explorer (operator)
