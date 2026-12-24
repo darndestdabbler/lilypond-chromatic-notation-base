@@ -15,7 +15,7 @@
 
 \include "tests/heads-that-touch-music.ily"
 
-%% Measure 1: \touchChords, then the staff of 3's chord with its stem up.
+%% Measure 1: \touchChords.
 %% Measure 2: two voices, a whole tone and a minor third apart on a staff
 %%            of 3, a semitone and a major third on a staff of 4.
 %% Measure 3: a beamed run, its first chord dotted, and repeated minims.
@@ -30,8 +30,8 @@
 %% Measure 7: a staff magnified to 7/4, up and down, then heads of
 %%            another size, up and down.
 \touch {
+  \time 6/4 \touchChords |
   \time 4/4
-  \touchChords \touchStaff 3 touch-head solid ##f \touchChord |
   \touchStaff 3 touch-head solid ##f \touchVoices { fis'4 g' } { e'4 e' }
   \touchStaff 4 touch-head solid ##f \touchVoices { f'4 gis' } { e'4 e' } |
   \touchStaff 3 touch-head solid ##f

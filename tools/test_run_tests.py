@@ -11,7 +11,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from run_tests import (PROJECT_ROOT, baseline_dir, check_element_assertions,
+from run_tests import (ACCESS_VIOLATION, PROJECT_ROOT, baseline_dir, check_element_assertions,
                        generate_golden, harvest_differences,
                        lilypond_env_var, lilypond_version, main,
                        make_eval_namespace, make_geometry_helpers, render_dir, resolve_lilypond,
@@ -529,6 +529,51 @@ class FreshRenderTest(unittest.TestCase):
         self.touch("x.svg")
         svg, _err = self.render("x.svg")
         self.assertEqual(svg, os.path.join(self.out, "x.svg"))
+
+    def test_another_specs_render_is_neither_deleted_nor_counted(self):
+        for name in ("x-1.svg", "x-2.ly", "x-2.svg"):
+            self.touch(name)
+        svg, _err = self.render("x.svg")
+        self.assertEqual(svg, os.path.join(self.out, "x.svg"))
+        self.assertEqual(sorted(os.listdir(self.out)),
+                         ["x-2.ly", "x-2.svg", "x.svg"])
+
+    def render_exiting(self, *codes):
+        """run_lilypond on x.ly with a LilyPond that exits with each of
+        `codes` in turn, writing x.svg on 0 and a stray page otherwise."""
+        remaining = list(codes)
+
+        def lilypond(cmd, **_kwargs):
+            code = remaining.pop(0)
+            self.touch("x-1.svg" if code else "x.svg")
+            return subprocess.CompletedProcess(cmd, code, "", "")
+        stderr = io.StringIO()
+        with mock.patch("run_tests.subprocess.run",
+                        side_effect=lilypond) as run, \
+             contextlib.redirect_stderr(stderr):
+            svg = run_lilypond(os.path.join(self.out, "x.ly"),
+                               output_dir=self.out)
+        return svg, stderr.getvalue(), run.call_count
+
+    def test_an_access_violation_is_tried_once_more(self):
+        svg, err, runs = self.render_exiting(ACCESS_VIOLATION, 0)
+        self.assertEqual(svg, os.path.join(self.out, "x.svg"))
+        self.assertEqual(runs, 2)
+        self.assertIn("crashed on x.ly (exit 3221225477", err)
+        self.assertIn("trying once more", err)
+
+    def test_a_second_access_violation_fails(self):
+        svg, err, runs = self.render_exiting(ACCESS_VIOLATION,
+                                             ACCESS_VIOLATION)
+        self.assertIsNone(svg)
+        self.assertEqual(runs, 2)
+        self.assertIn("LilyPond error (exit 3221225477)", err)
+
+    def test_another_failure_is_not_retried(self):
+        svg, err, runs = self.render_exiting(1)
+        self.assertIsNone(svg)
+        self.assertEqual(runs, 1)
+        self.assertNotIn("trying once more", err)
 
 
 class MainTest(unittest.TestCase):

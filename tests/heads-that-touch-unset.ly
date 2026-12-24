@@ -15,7 +15,7 @@
 %% After \touchChords, two voices a semitone, a whole tone, a minor and a
 %% major third apart, on a staff of 2.
 \touch {
-  \time 7/4
+  \time 10/4
   \touchChords
   \touchStaff 2 touch-head solid ##f
   \touchVoices { f'4 fis' g' gis' } { e'4 e' e' e' } |

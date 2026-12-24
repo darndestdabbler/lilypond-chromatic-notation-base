@@ -467,7 +467,7 @@ A notation's heads are often sized so that two of them a given interval apart ju
 #(set! cnb:collision-semitones 3)   % minor thirds stack, seconds part
 ```
 
-Heads that far apart or more share a column. Closer ones part as LilyPond parts a second, the upper on the right. The same holds between an up-stem and a down-stem voice. The distance is the pitches' own, so it is exact on every staff, where LilyPond's `cnb:collision-threshold` counts half staff spaces.
+Heads that far apart or more share a column. Closer ones part as LilyPond parts a second: on one stem the upper head stands on the right, whichever way the stem goes. The same distance decides between two voices, where the up stem's head stands on the left and the down stem's on the right. The distance is the pitches' own, so it is exact on every staff, where LilyPond's `cnb:collision-threshold` counts half staff spaces.
 
 The number may be less than the heads' height. Heads that share a column then overlap, and the higher is drawn over the lower, as in a notehead key signature.
 

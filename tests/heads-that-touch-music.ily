@@ -60,11 +60,12 @@ touchStaff =
 %% every interval decides for itself.
 touchChord = <c' cis' f' gis' c'' d''>4
 
-%% The chord on staffs of 2, 3 and 4, its stem up, down and up.
+%% The chord on staffs of 2, 3 and 4, on each with its stem up, then down:
+%% six crotchets.
 touchChords = {
-  \touchStaff 2 touch-head solid ##f \stemUp \touchChord
-  \touchStaff 3 touch-head solid ##f \stemDown \touchChord
-  \touchStaff 4 touch-head solid ##f \stemUp \touchChord
+  \touchStaff 2 touch-head solid ##f \stemUp \touchChord \stemDown \touchChord
+  \touchStaff 3 touch-head solid ##f \stemUp \touchChord \stemDown \touchChord
+  \touchStaff 4 touch-head solid ##f \stemUp \touchChord \stemDown \touchChord
 }
 
 touchVoices =

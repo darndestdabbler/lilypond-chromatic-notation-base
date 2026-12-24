@@ -15,7 +15,7 @@
 %% After \touchChords, whole tones of heads 4 semitones high: solid, up,
 %% and with false hollows, down.
 \touch {
-  \time 5/4
+  \time 8/4
   \touchChords
   \touchStaff 3 touch-tall solid ##f \stemUp <c' e' d'>4
   \touchStaff 3 touch-tall false ##f \stemDown <c'' e'' d''>4 |

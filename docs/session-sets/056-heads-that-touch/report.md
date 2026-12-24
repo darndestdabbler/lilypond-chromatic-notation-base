@@ -112,8 +112,10 @@ with 1.13.0's: the two SVGs are byte for byte the same, on 2.24.2 and on
 
 The specs' chord holds all four intervals at once, 1, 4, 3, 4 and 2
 semitones from the bottom up: the major thirds between the close pairs
-start each one afresh. It stands with its stem up on staffs of
-2 and 4 and down on a staff of 3 at every setting, and up there too at 3.
+start each one afresh. Since session 57 it stands with its stem up and down
+on each of the three staffs at every setting. That wider unset render was
+compared with 1.13.0's again, and the two SVGs are byte for byte the same on
+2.24.2 and on 2.26.0.
 
 ## A crash of LilyPond 2.24.2's own
 
@@ -126,4 +128,5 @@ and 3 with this session's (`breve-shape-double.ly`,
 `continued-lines-runs.ly`, `clef-text-anchor.ly`), and one render that hung.
 `continued-lines-runs.ly` alone, 380 times with each, gave none. So it is
 rare, tied to no score, and older than this session. A render lost to it
-passes when run again.
+passes when run again. Since session 57 `tools/run_tests.py` does that once
+by itself and says so.

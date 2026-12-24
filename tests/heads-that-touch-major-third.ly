@@ -11,4 +11,4 @@
 
 \include "tests/heads-that-touch-music.ily"
 
-\touch { \time 3/4 \touchChords | }
+\touch { \time 6/4 \touchChords | }

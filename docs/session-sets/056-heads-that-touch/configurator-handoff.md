@@ -7,7 +7,7 @@ new setting and gives each of the nine reference notations its interval.
 **Origin:** the operator, 2026-12-24: a chord of the interval a notation's
 heads are sized for should stack them in one column, and the Configurator's
 session 107 measured why most did not.
-**Date:** 2026-12-24. **Release:** ships in engine 1.14.0 (session 57).
+**Date:** 2026-12-24. **Release:** ships in engine 1.14.0 (session 58).
 
 > **Cross-repo rule of engagement (unchanged since set 005):** export-spec
 > changes are authored **Configurator-side** from this record. This

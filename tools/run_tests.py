@@ -507,13 +507,21 @@ def baseline_dir(version, spec_dir):
     return os.path.join(spec_dir, f"lilypond-{version}")
 
 
+# The exit code of a LilyPond that Windows stopped for an access violation.
+# 2.24.2 rarely ends so, on any score, and the same score then renders.
+ACCESS_VIOLATION = 3221225477
+
+
 def run_lilypond(input_file, output_dir=None, lilypond="lilypond"):
     """Run LilyPond with SVG backend on the input file.
 
     Runs from the project root directory so that \\include paths resolve.
     Earlier renders of the file ({base}.svg, {base}-N.svg) are deleted
-    first, so only what this run writes can be harvested. Returns the path
-    to the one-page SVG, or None on failure, including a multi-page render.
+    first, so only what this run writes can be harvested; a {base}-N.svg
+    whose own {base}-N.ly stands beside the input is another score's. A
+    render that ends with an access violation is tried once more. Returns
+    the path to the one-page SVG, or None on failure, including a
+    multi-page render.
     """
     if output_dir is None:
         output_dir = os.path.dirname(input_file) or "."
@@ -528,10 +536,10 @@ def run_lilypond(input_file, output_dir=None, lilypond="lilypond"):
 
     def renders():
         return sorted(f for f in os.listdir(output_dir)
-                      if render_name.fullmatch(f))
-
-    for f in renders():
-        os.remove(os.path.join(output_dir, f))
+                      if render_name.fullmatch(f)
+                      and (f == f"{base}.svg" or not os.path.exists(
+                          os.path.join(os.path.dirname(input_file),
+                                       f[:-len(".svg")] + ".ly"))))
 
     # -dno-point-and-click keeps point-and-click links (which embed the
     # absolute path) out of the SVG, so a render is the same from any checkout.
@@ -543,8 +551,10 @@ def run_lilypond(input_file, output_dir=None, lilypond="lilypond"):
         input_file,
     ]
 
-    try:
-        result = subprocess.run(
+    def render():
+        for f in renders():
+            os.remove(os.path.join(output_dir, f))
+        return subprocess.run(
             cmd,
             capture_output=True,
             encoding="utf-8",
@@ -552,6 +562,13 @@ def run_lilypond(input_file, output_dir=None, lilypond="lilypond"):
             timeout=60,
             cwd=PROJECT_ROOT,
         )
+
+    try:
+        result = render()
+        if result.returncode == ACCESS_VIOLATION:
+            print(f"  LilyPond crashed on {base}.ly (exit {ACCESS_VIOLATION}, "
+                  f"an access violation); trying once more", file=sys.stderr)
+            result = render()
         if result.returncode != 0:
             print(f"  LilyPond error (exit {result.returncode}):", file=sys.stderr)
             if result.stderr:
