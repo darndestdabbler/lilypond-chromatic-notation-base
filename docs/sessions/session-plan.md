@@ -1846,6 +1846,44 @@ and `engine-integration-2.26`, whole; `engine-examples` and
 `engine-examples-2.26`, whole, any golden step 2 changes regenerated in
 this session and named in its report.
 
-### Session 57: Release 1.14.0 (release: 1.14.0)
+### Session 57: What session 56 left, before the release
+
+**Why.** The operator, 2026-12-24: fix what needs fixing before 1.14.0.
+Session 56 closed with one wrong sentence in the README, specs narrower
+than its plan, and two faults of the integration runner that cost it two
+refusals. Part of **1.14.0**; nothing in `cnb/` changes.
+
+1. Register.
+2. **README**, *Chords of close notes*: it reads as if the upper of two
+   close heads stood on the right in two voices too. On one stem the upper
+   head stands on the right; in two voices the up stem's head stands on
+   the left and the down stem's on the right, as
+   `docs/session-sets/056-heads-that-touch/configurator-handoff.md` §4
+   says. That handoff names session 58 as the release.
+3. **The specs' stems** (`tests/heads-that-touch-music.ily`): session 56
+   asked for stems up and down on staffs of 2, 3 and 4 at every setting,
+   and the shared chord stands one way on each. `\touchChords` gives it
+   both ways on all three, in the renders at 3, 2, 4 and unset, each head
+   held within 0.001 staff spaces on 2.24 and 2.26. The unset render is
+   compared with engine 1.13.0's again. Only the `heads-that-touch`
+   goldens change.
+4. **The integration runner** (`tools/run_tests.py`), each with a test in
+   `tools/test_run_tests.py`:
+   - It deletes `x-2.svg` before rendering `x.ly`, as an old page of it,
+     even when `x-2.ly` is a spec of its own. A file whose own `.ly`
+     stands beside the input is no page of it, and is neither deleted nor
+     counted.
+   - LilyPond 2.24.2 rarely dies with an access violation (exit
+     3221225477) on any score, with engine 1.13.0's too (session 56's
+     report). A render that ends so is tried once more, and the run says
+     so. A second crash fails, and any other failure is never retried.
+
+**Non-goals.** No change to the engine or to a setting. No retry in the
+other suites' runners.
+
+**Tests.** Suites `engine-tooling`, `engine-integration` and
+`engine-integration-2.26`, whole, and the others as the close runs them.
+
+### Session 58: Release 1.14.0 (release: 1.14.0)
 
 The framework packs and publishes what is on the trunk.
