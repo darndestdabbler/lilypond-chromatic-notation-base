@@ -27,10 +27,12 @@ Configurator, and not writing rendering code.
 |---|---|
 | [Inkscape Music Glyph Toolkit](https://github.com/darndestdabbler/inkscape-music-glyph-toolkit) | An Inkscape extension. You draw a notehead and mark where its stems attach, and it writes the LilyPond path code and the false hollows (cut-outs filled with white, so a small hollow notehead stays visible on a thick staff line). |
 | [Chromatic Notation Configurator](https://github.com/darndestdabbler/chromatic-notation-configurator) | A [web page](https://configurator.darndestdabbler.org/) where the notation becomes one configuration: its noteheads, staff, ledger lines, colours, clef and key signature, previewed as LilyPond engraves them and exported for this engine. |
-| [Chromatic Notation Trainer](https://github.com/darndestdabbler/chromatic-notation-trainer) | An app for the phone and the web that reads the same configuration and drills a student a bar or two at a time, above a piano keyboard or a mandolin fretboard. |
+| [Chromatic Notation Trainer](https://github.com/darndestdabbler/chromatic-notation-trainer) | An app for the phone and the web that reads the same configuration and teaches a student to play from the notation on their own instrument: each bar is heard and then played, with the fingering shown on a picture of the instrument. |
 
-[The guide on the Trainer's site](https://notationtrainer.darndestdabbler.org/guide/)
-joins the four. [How the four tools fit together](#how-the-four-tools-fit-together)
+[Make your own notation and lessons](https://notationtrainer.darndestdabbler.org/guide/make-your-own.html),
+in [the Trainer's guide](https://notationtrainer.darndestdabbler.org/guide/),
+takes you through the four in order.
+[How the four tools fit together](#how-the-four-tools-fit-together)
 says which files they pass.
 
 **Status: 1.15.0.** Stable, and tested on LilyPond 2.24 and 2.26, on

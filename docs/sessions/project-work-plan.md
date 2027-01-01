@@ -75,6 +75,7 @@ The numbered sessions are declared from `session-plan.md`; each one's task is wh
 | 61 | Contributing, CI, and version 1.15.0 | no | 2027-01-01 |
 | 62 | Release 1.15.0 (release: 1.15.0) | yes | 2027-01-01 |
 | 63 | The CI workflow's actions, at their current versions | no | 2027-01-01 |
+| 64 | The Trainer as it is, in the README | no | 2027-01-01 |
 
 ### Session 1 — Author or import the solution plan
 
@@ -494,3 +495,9 @@ Release 1.15.0: the framework packs and publishes what is on the trunk.
 **Releasable: no.**
 
 Move the CI workflow's two actions, actions/checkout and actions/setup-python in .github/workflows/tests.yml, from v4 and v5 to their current major version v7, which runs on Node.js 24, after reading each action's release notes for a change that touches a plain checkout or python-version: "3.11". Nothing else in the workflow changes, and no test, changelog entry or version is added.
+
+### Session 64 — The Trainer as it is, in the README
+
+**Releasable: no.**
+
+Bring the README's description of the Chromatic Notation Trainer up to date: its row in the table of companions says in one sentence what the Trainer does now, with no count of instruments or notations, and the sentence under the table links the Trainer guide's page 'Make your own notation and lessons' as the one that takes a reader through the four tools. README.md, CONTRIBUTING.md, docs/using-with-ai.md, docs/maintaining.md and examples/README.md are searched for any other description of the Trainer. Documentation only: no change to cnb/, the tools, the tests, the changelog or the version.
