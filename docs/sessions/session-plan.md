@@ -2008,11 +2008,11 @@ reads is named in the reference. Suites `engine-tooling`,
 
 ### Session 61: Contributing, CI, and version 1.15.0
 
-**Why.** Nothing tells a person how to contribute, that Dabbler is not
-needed to do so, or that the code may be cloned and taken elsewhere; no
-test runs on a pull request; and a visitor's AI that opens the
-repository reads `AGENTS.md` and takes itself for the orchestrator. No
-release: session 62 publishes.
+**Why.** Nothing tells a person how to contribute, how the maintainer
+would have the work done, or that the code may be cloned and taken
+elsewhere; no test runs on a pull request; and a visitor's AI that opens
+the repository reads `AGENTS.md` and takes itself for the orchestrator.
+No release: session 62 publishes.
 
 **Before it starts**, the operator: turns GitHub Discussions on for the
 repository; gives the address the Code of Conduct names for reports; and
@@ -2025,10 +2025,21 @@ step 2.
    accept a changed baseline. That the engine's own code is CC0 1.0 and
    how that stands beside LilyPond's GPL, as the README says it, so a
    contribution is given to the public domain and anyone may clone the
-   code and build something else from it, with no permission asked. That
-   Dabbler, `AGENTS.md`, `dabbler.yaml` and `docs/sessions/` are the
-   maintainer's own way of working with AI and are needed by no
-   contributor. **Proposed rule for a pull request from outside:** it is
+   code and build something else from it, with no permission asked.
+   **How the maintainer would have the work done**, from the operator's
+   consultation of 2027-01-01: the maintainer strongly prefers that a
+   contributor work with dabbler-ai-orchestration
+   (`https://github.com/darndestdabbler/dabbler-ai-orchestration`), or
+   with something equivalent, which is anything that ensures three
+   things: that all work is cross-verified by another AI agent, one
+   that did not write it; that all work is covered by automated tests;
+   and that all work is sufficiently documented. It is a strong
+   preference and not a condition: a pull request made another way is
+   still read. `AGENTS.md`, `dabbler.yaml` and `docs/sessions/` are how
+   this repository is set up for it. The maintainer is happy to help
+   any developer get started with dabbler-ai-orchestration, and the
+   page says where to ask (Discussions).
+   **Proposed rule for a pull request from outside:** it is
    opened against `main`, CI runs the tooling suite, the maintainer runs
    the LilyPond suites on both versions, reviews it and merges it
    between sessions, and a change too large to review in one reading is
@@ -2038,14 +2049,17 @@ step 2.
    operator's address for reports. **`SECURITY.md`**, short.
 4. **`.github/`**: issue forms for a fault (the LilyPond version, the
    operating system, the notation and a small score) and for an idea; a
-   pull request template; and a workflow that runs the tooling suite on
+   pull request template, which asks how the change was cross-verified,
+   which tests cover it and what documents it; and a workflow that runs
+   the tooling suite on
    every pull request and every push to `main`. The LilyPond suites stay
    on the maintainer's machine, their goldens being engraved on Windows;
    `CONTRIBUTING.md` says so.
 5. **`AGENTS.md`, outside the managed fence**, and `CLAUDE.md`'s tail: a
    paragraph for an AI that was not started by Dabbler. It is not the
    orchestrator; to engrave a score it reads `docs/using-with-ai.md`; to
-   contribute it reads `CONTRIBUTING.md`. The check is that
+   contribute it reads `CONTRIBUTING.md`, whose three things asked of
+   the work hold for it too. The check is that
    `dabbler bootstrap` leaves the paragraph where it is.
 6. **`CHANGELOG.md`** under 1.15.0: the sample sheet, the guides, the
    spec's pointer and the community files, and that the engine engraves
