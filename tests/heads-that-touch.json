@@ -1,0 +1,907 @@
+{
+ "test_name": "Heads that touch: cnb:collision-semitones 3",
+ "input_file": "heads-that-touch.ly",
+ "description": "Session 56. The music is tests/heads-that-touch-music.ily's, heads 1.6 staff spaces wide. An offset is measured from the first head on the stem: 0 in its column, else LilyPond's own parting, the head's right edge less half the stem's thickness (0.8 - 0.065 = 0.735), all within 0.001 staff spaces. Heads less than 3 semitones apart part. Every head is drawn after the one below it.",
+ "assertions": [
+  {
+   "id": "nh-1-0.000-61-0",
+   "description": "staff of 2, stem up, heads 1, 4, 3, 4 and 2 apart: parted, right",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-0.000-60-0', 'visual.bbox.x') - 0.735), 3) <= 0.001",
+     "order('nh-1-0.000-61-0') > order('nh-1-0.000-60-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-0.000-65-0",
+   "description": "staff of 2, stem up, heads 1, 4, 3, 4 and 2 apart: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-0.000-60-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-1-0.000-65-0') > order('nh-1-0.000-61-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-0.000-68-0",
+   "description": "staff of 2, stem up, heads 1, 4, 3, 4 and 2 apart: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-0.000-60-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-1-0.000-68-0') > order('nh-1-0.000-65-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-0.000-72-0",
+   "description": "staff of 2, stem up, heads 1, 4, 3, 4 and 2 apart: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-0.000-60-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-1-0.000-72-0') > order('nh-1-0.000-68-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-0.000-74-0",
+   "description": "staff of 2, stem up, heads 1, 4, 3, 4 and 2 apart: parted, right",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-0.000-60-0', 'visual.bbox.x') - 0.735), 3) <= 0.001",
+     "order('nh-1-0.000-74-0') > order('nh-1-0.000-72-0')"
+    ]
+   }
+  },
+  {
+   "id": "st-1-0.000-0",
+   "description": "staff of 2, stem up, heads 1, 4, 3, 4 and 2 apart: the stem at its first head's side",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-0.000-60-0', 'visual.bbox.x') - (prop('nh-1-0.000-60-0', 'visual.bbox.w') - 0.13)), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-0.250-60-0",
+   "description": "staff of 2, stem down, heads 1, 4, 3, 4 and 2 apart: parted, left",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-0.250-74-0', 'visual.bbox.x') - -0.735), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-0.250-61-0",
+   "description": "staff of 2, stem down, heads 1, 4, 3, 4 and 2 apart: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-0.250-74-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-1-0.250-61-0') > order('nh-1-0.250-60-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-0.250-65-0",
+   "description": "staff of 2, stem down, heads 1, 4, 3, 4 and 2 apart: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-0.250-74-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-1-0.250-65-0') > order('nh-1-0.250-61-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-0.250-68-0",
+   "description": "staff of 2, stem down, heads 1, 4, 3, 4 and 2 apart: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-0.250-74-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-1-0.250-68-0') > order('nh-1-0.250-65-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-0.250-72-0",
+   "description": "staff of 2, stem down, heads 1, 4, 3, 4 and 2 apart: parted, left",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-0.250-74-0', 'visual.bbox.x') - -0.735), 3) <= 0.001",
+     "order('nh-1-0.250-72-0') > order('nh-1-0.250-68-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-0.250-74-0",
+   "description": "staff of 2, stem down, heads 1, 4, 3, 4 and 2 apart: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "order('nh-1-0.250-74-0') > order('nh-1-0.250-72-0')"
+    ]
+   }
+  },
+  {
+   "id": "st-1-0.250-0",
+   "description": "staff of 2, stem down, heads 1, 4, 3, 4 and 2 apart: the stem at its first head's side",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-0.250-74-0', 'visual.bbox.x')), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-0.500-61-0",
+   "description": "staff of 3, stem up, heads 1, 4, 3, 4 and 2 apart: parted, right",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-0.500-60-0', 'visual.bbox.x') - 0.735), 3) <= 0.001",
+     "order('nh-1-0.500-61-0') > order('nh-1-0.500-60-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-0.500-65-0",
+   "description": "staff of 3, stem up, heads 1, 4, 3, 4 and 2 apart: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-0.500-60-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-1-0.500-65-0') > order('nh-1-0.500-61-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-0.500-68-0",
+   "description": "staff of 3, stem up, heads 1, 4, 3, 4 and 2 apart: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-0.500-60-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-1-0.500-68-0') > order('nh-1-0.500-65-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-0.500-72-0",
+   "description": "staff of 3, stem up, heads 1, 4, 3, 4 and 2 apart: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-0.500-60-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-1-0.500-72-0') > order('nh-1-0.500-68-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-0.500-74-0",
+   "description": "staff of 3, stem up, heads 1, 4, 3, 4 and 2 apart: parted, right",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-0.500-60-0', 'visual.bbox.x') - 0.735), 3) <= 0.001",
+     "order('nh-1-0.500-74-0') > order('nh-1-0.500-72-0')"
+    ]
+   }
+  },
+  {
+   "id": "st-1-0.500-0",
+   "description": "staff of 3, stem up, heads 1, 4, 3, 4 and 2 apart: the stem at its first head's side",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-0.500-60-0', 'visual.bbox.x') - (prop('nh-1-0.500-60-0', 'visual.bbox.w') - 0.13)), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-0.750-60-0",
+   "description": "staff of 3, stem down, heads 1, 4, 3, 4 and 2 apart: parted, left",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-0.750-74-0', 'visual.bbox.x') - -0.735), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-0.750-61-0",
+   "description": "staff of 3, stem down, heads 1, 4, 3, 4 and 2 apart: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-0.750-74-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-1-0.750-61-0') > order('nh-1-0.750-60-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-0.750-65-0",
+   "description": "staff of 3, stem down, heads 1, 4, 3, 4 and 2 apart: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-0.750-74-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-1-0.750-65-0') > order('nh-1-0.750-61-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-0.750-68-0",
+   "description": "staff of 3, stem down, heads 1, 4, 3, 4 and 2 apart: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-0.750-74-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-1-0.750-68-0') > order('nh-1-0.750-65-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-0.750-72-0",
+   "description": "staff of 3, stem down, heads 1, 4, 3, 4 and 2 apart: parted, left",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-0.750-74-0', 'visual.bbox.x') - -0.735), 3) <= 0.001",
+     "order('nh-1-0.750-72-0') > order('nh-1-0.750-68-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-0.750-74-0",
+   "description": "staff of 3, stem down, heads 1, 4, 3, 4 and 2 apart: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "order('nh-1-0.750-74-0') > order('nh-1-0.750-72-0')"
+    ]
+   }
+  },
+  {
+   "id": "st-1-0.750-0",
+   "description": "staff of 3, stem down, heads 1, 4, 3, 4 and 2 apart: the stem at its first head's side",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-0.750-74-0', 'visual.bbox.x')), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-1.000-61-0",
+   "description": "staff of 4, stem up, heads 1, 4, 3, 4 and 2 apart: parted, right",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-1.000-60-0', 'visual.bbox.x') - 0.735), 3) <= 0.001",
+     "order('nh-1-1.000-61-0') > order('nh-1-1.000-60-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-1.000-65-0",
+   "description": "staff of 4, stem up, heads 1, 4, 3, 4 and 2 apart: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-1.000-60-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-1-1.000-65-0') > order('nh-1-1.000-61-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-1.000-68-0",
+   "description": "staff of 4, stem up, heads 1, 4, 3, 4 and 2 apart: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-1.000-60-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-1-1.000-68-0') > order('nh-1-1.000-65-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-1.000-72-0",
+   "description": "staff of 4, stem up, heads 1, 4, 3, 4 and 2 apart: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-1.000-60-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-1-1.000-72-0') > order('nh-1-1.000-68-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-1.000-74-0",
+   "description": "staff of 4, stem up, heads 1, 4, 3, 4 and 2 apart: parted, right",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-1.000-60-0', 'visual.bbox.x') - 0.735), 3) <= 0.001",
+     "order('nh-1-1.000-74-0') > order('nh-1-1.000-72-0')"
+    ]
+   }
+  },
+  {
+   "id": "st-1-1.000-0",
+   "description": "staff of 4, stem up, heads 1, 4, 3, 4 and 2 apart: the stem at its first head's side",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-1.000-60-0', 'visual.bbox.x') - (prop('nh-1-1.000-60-0', 'visual.bbox.w') - 0.13)), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-1.250-60-0",
+   "description": "staff of 4, stem down, heads 1, 4, 3, 4 and 2 apart: parted, left",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-1.250-74-0', 'visual.bbox.x') - -0.735), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-1.250-61-0",
+   "description": "staff of 4, stem down, heads 1, 4, 3, 4 and 2 apart: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-1.250-74-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-1-1.250-61-0') > order('nh-1-1.250-60-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-1.250-65-0",
+   "description": "staff of 4, stem down, heads 1, 4, 3, 4 and 2 apart: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-1.250-74-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-1-1.250-65-0') > order('nh-1-1.250-61-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-1.250-68-0",
+   "description": "staff of 4, stem down, heads 1, 4, 3, 4 and 2 apart: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-1.250-74-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-1-1.250-68-0') > order('nh-1-1.250-65-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-1.250-72-0",
+   "description": "staff of 4, stem down, heads 1, 4, 3, 4 and 2 apart: parted, left",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-1.250-74-0', 'visual.bbox.x') - -0.735), 3) <= 0.001",
+     "order('nh-1-1.250-72-0') > order('nh-1-1.250-68-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-1.250-74-0",
+   "description": "staff of 4, stem down, heads 1, 4, 3, 4 and 2 apart: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "order('nh-1-1.250-74-0') > order('nh-1-1.250-72-0')"
+    ]
+   }
+  },
+  {
+   "id": "st-1-1.250-0",
+   "description": "staff of 4, stem down, heads 1, 4, 3, 4 and 2 apart: the stem at its first head's side",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-1-1.250-74-0', 'visual.bbox.x')), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "nh-1-0.000-65-0",
+   "description": "drawn over the lower head, as the same two notes are in the key signature (its last eight fills)",
+   "expect": {
+    "type": [
+     "fills('ks-1')[-8:].index(fills('nh-1-0.000-65-0')[0]) > fills('ks-1')[-8:].index(fills('nh-1-0.000-60-0')[0])",
+     "order('nh-1-0.000-65-0') > order('nh-1-0.000-60-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-2-0.000-66-0",
+   "description": "two voices a whole tone apart, staff of 3: parted, the lower to the right",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(prop('nh-2-0.000-64-0', 'visual.bbox.x') - v - 1.6), 3) <= 0.001",
+     "order('nh-2-0.000-66-0') > order('nh-2-0.000-64-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-2-0.250-67-0",
+   "description": "two voices a minor third apart, staff of 3: one column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(prop('nh-2-0.250-64-0', 'visual.bbox.x') - v - 0), 3) <= 0.001",
+     "order('nh-2-0.250-67-0') > order('nh-2-0.250-64-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-2-0.500-65-0",
+   "description": "two voices a semitone apart, staff of 4: parted, the lower to the right",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(prop('nh-2-0.500-64-0', 'visual.bbox.x') - v - 1.6), 3) <= 0.001",
+     "order('nh-2-0.500-65-0') > order('nh-2-0.500-64-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-2-0.750-68-0",
+   "description": "two voices a major third apart, staff of 4: one column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(prop('nh-2-0.750-64-0', 'visual.bbox.x') - v - 0), 3) <= 0.001",
+     "order('nh-2-0.750-68-0') > order('nh-2-0.750-64-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-3-0.000-65-0",
+   "description": "beamed run, 1 apart: parted, right",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-3-0.000-64-0', 'visual.bbox.x') - 0.735), 3) <= 0.001",
+     "order('nh-3-0.000-65-0') > order('nh-3-0.000-64-0')"
+    ]
+   }
+  },
+  {
+   "id": "st-3-0.000-0",
+   "description": "beamed run, 1 apart: the stem at its first head's side",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-3-0.000-64-0', 'visual.bbox.x') - (prop('nh-3-0.000-64-0', 'visual.bbox.w') - 0.13)), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "nh-3-0.188-67-0",
+   "description": "beamed run, 3 apart: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-3-0.188-64-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-3-0.188-67-0') > order('nh-3-0.188-64-0')"
+    ]
+   }
+  },
+  {
+   "id": "st-3-0.188-0",
+   "description": "beamed run, 3 apart: the stem at its first head's side",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-3-0.188-64-0', 'visual.bbox.x') - (prop('nh-3-0.188-64-0', 'visual.bbox.w') - 0.13)), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "nh-3-0.250-66-0",
+   "description": "beamed run, 2 apart: parted, right",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-3-0.250-64-0', 'visual.bbox.x') - 0.735), 3) <= 0.001",
+     "order('nh-3-0.250-66-0') > order('nh-3-0.250-64-0')"
+    ]
+   }
+  },
+  {
+   "id": "st-3-0.250-0",
+   "description": "beamed run, 2 apart: the stem at its first head's side",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-3-0.250-64-0', 'visual.bbox.x') - (prop('nh-3-0.250-64-0', 'visual.bbox.w') - 0.13)), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "nh-3-0.375-68-0",
+   "description": "beamed run, 4 apart: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-3-0.375-64-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-3-0.375-68-0') > order('nh-3-0.375-64-0')"
+    ]
+   }
+  },
+  {
+   "id": "st-3-0.375-0",
+   "description": "beamed run, 4 apart: the stem at its first head's side",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-3-0.375-64-0', 'visual.bbox.x') - (prop('nh-3-0.375-64-0', 'visual.bbox.w') - 0.13)), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "dt-3-0.000-65-0",
+   "description": "the dots clear the parted head",
+   "expect": {
+    "visual.bbox.x": [
+     "v > prop('nh-3-0.000-65-0', 'visual.bbox.x') + 1.6"
+    ]
+   }
+  },
+  {
+   "id": "nh-3-0.500-65-0",
+   "description": "repeated minims, 1 and 5 apart: parted, right",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-3-0.500-64-0', 'visual.bbox.x') - 1.8017), 3) <= 0.001",
+     "order('nh-3-0.500-65-0') > order('nh-3-0.500-64-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-3-0.500-70-0",
+   "description": "repeated minims, 1 and 5 apart: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-3-0.500-64-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-3-0.500-70-0') > order('nh-3-0.500-65-0')"
+    ]
+   }
+  },
+  {
+   "id": "st-3-0.500-0",
+   "description": "repeated minims, 1 and 5 apart: the stem at its first head's side",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-3-0.500-64-0', 'visual.bbox.x') - (prop('nh-3-0.500-64-0', 'visual.bbox.w') - 0.13)), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "nh-4-0.000-65-0",
+   "description": "semibreves, 1 and 5 apart: parted, right",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-4-0.000-64-0', 'visual.bbox.x') - 3.74), 3) <= 0.001",
+     "order('nh-4-0.000-65-0') > order('nh-4-0.000-64-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-4-0.000-70-0",
+   "description": "semibreves, 1 and 5 apart: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-4-0.000-64-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-4-0.000-70-0') > order('nh-4-0.000-65-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-5-0.000-67-0",
+   "description": "pitch axis, 1 and 3 units apart: parted, right",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-5-0.000-64-0', 'visual.bbox.x') - 0.735), 3) <= 0.001",
+     "order('nh-5-0.000-67-0') > order('nh-5-0.000-64-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-5-0.000-73-0",
+   "description": "pitch axis, 1 and 3 units apart: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-5-0.000-64-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-5-0.000-73-0') > order('nh-5-0.000-67-0')"
+    ]
+   }
+  },
+  {
+   "id": "st-5-0.000-0",
+   "description": "pitch axis, 1 and 3 units apart: the stem at its first head's side",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-5-0.000-64-0', 'visual.bbox.x') - (prop('nh-5-0.000-64-0', 'visual.bbox.w') - 0.13)), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "nh-5-0.250-63-0",
+   "description": "heads 4 semitones high, solid, minor thirds overlapping: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-5-0.250-60-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-5-0.250-63-0') > order('nh-5-0.250-60-0')"
+    ]
+   }
+  },
+  {
+   "id": "st-5-0.250-0",
+   "description": "heads 4 semitones high, solid, minor thirds overlapping: the stem at its first head's side",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-5-0.250-60-0', 'visual.bbox.x') - (prop('nh-5-0.250-60-0', 'visual.bbox.w') - 0.13)), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "nh-5-0.500-69-0",
+   "description": "heads 4 semitones high, solid, minor thirds overlapping: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-5-0.500-75-0', 'visual.bbox.x') - 0), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "nh-5-0.500-72-0",
+   "description": "heads 4 semitones high, solid, minor thirds overlapping: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-5-0.500-75-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-5-0.500-72-0') > order('nh-5-0.500-69-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-5-0.500-75-0",
+   "description": "heads 4 semitones high, solid, minor thirds overlapping: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "order('nh-5-0.500-75-0') > order('nh-5-0.500-72-0')"
+    ]
+   }
+  },
+  {
+   "id": "st-5-0.500-0",
+   "description": "heads 4 semitones high, solid, minor thirds overlapping: the stem at its first head's side",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-5-0.500-75-0', 'visual.bbox.x')), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "nh-5-0.750-63-0",
+   "description": "heads 4 semitones high, true hollow, minor thirds overlapping: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-5-0.750-60-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-5-0.750-63-0') > order('nh-5-0.750-60-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-5-0.750-69-0",
+   "description": "heads 4 semitones high, true hollow, minor thirds overlapping: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-5-0.750-60-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-5-0.750-69-0') > order('nh-5-0.750-63-0')"
+    ]
+   }
+  },
+  {
+   "id": "st-5-0.750-0",
+   "description": "heads 4 semitones high, true hollow, minor thirds overlapping: the stem at its first head's side",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-5-0.750-60-0', 'visual.bbox.x') - (prop('nh-5-0.750-60-0', 'visual.bbox.w') - 0.13)), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "nh-6-0.000-72-0",
+   "description": "heads 4 semitones high, true hollow, minor thirds overlapping: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-6-0.000-75-0', 'visual.bbox.x') - 0), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "nh-6-0.000-75-0",
+   "description": "heads 4 semitones high, true hollow, minor thirds overlapping: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "order('nh-6-0.000-75-0') > order('nh-6-0.000-72-0')"
+    ]
+   }
+  },
+  {
+   "id": "st-6-0.000-0",
+   "description": "heads 4 semitones high, true hollow, minor thirds overlapping: the stem at its first head's side",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-6-0.000-75-0', 'visual.bbox.x')), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "nh-6-0.250-63-0",
+   "description": "heads 4 semitones high, false hollow, minor thirds overlapping: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-6-0.250-60-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-6-0.250-63-0') > order('nh-6-0.250-60-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-6-0.250-66-0",
+   "description": "heads 4 semitones high, false hollow, minor thirds overlapping: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-6-0.250-60-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-6-0.250-66-0') > order('nh-6-0.250-63-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-6-0.250-69-0",
+   "description": "heads 4 semitones high, false hollow, minor thirds overlapping: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-6-0.250-60-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-6-0.250-69-0') > order('nh-6-0.250-66-0')"
+    ]
+   }
+  },
+  {
+   "id": "st-6-0.250-0",
+   "description": "heads 4 semitones high, false hollow, minor thirds overlapping: the stem at its first head's side",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-6-0.250-60-0', 'visual.bbox.x') - (prop('nh-6-0.250-60-0', 'visual.bbox.w') - 0.13)), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "nh-6-0.500-72-0",
+   "description": "heads 4 semitones high, false hollow, minor thirds overlapping: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-6-0.500-81-0', 'visual.bbox.x') - 0), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "nh-6-0.500-75-0",
+   "description": "heads 4 semitones high, false hollow, minor thirds overlapping: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-6-0.500-81-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-6-0.500-75-0') > order('nh-6-0.500-72-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-6-0.500-78-0",
+   "description": "heads 4 semitones high, false hollow, minor thirds overlapping: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-6-0.500-81-0', 'visual.bbox.x') - 0), 3) <= 0.001",
+     "order('nh-6-0.500-78-0') > order('nh-6-0.500-75-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-6-0.500-81-0",
+   "description": "heads 4 semitones high, false hollow, minor thirds overlapping: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "order('nh-6-0.500-81-0') > order('nh-6-0.500-78-0')"
+    ]
+   }
+  },
+  {
+   "id": "st-6-0.500-0",
+   "description": "heads 4 semitones high, false hollow, minor thirds overlapping: the stem at its first head's side",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-6-0.500-81-0', 'visual.bbox.x')), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "nh-6-0.250-63-0",
+   "description": "a false hollow's overlay is drawn with its head, so over the head below",
+   "expect": {
+    "type": [
+     "fills('nh-6-0.250-63-0')[1:] == ['rgb(100.0000%, 100.0000%, 100.0000%)']"
+    ]
+   }
+  },
+  {
+   "id": "nh-6-0.750-63-0",
+   "description": "two voices, false hollows 4 semitones high, a minor third apart: one column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(prop('nh-6-0.750-60-0', 'visual.bbox.x') - v - 0), 3) <= 0.001",
+     "order('nh-6-0.750-63-0') > order('nh-6-0.750-60-0')"
+    ]
+   }
+  },
+  {
+   "id": "nh-7-0.000-65-0",
+   "description": "staff magnified to 7/4: parted, right",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-7-0.000-64-0', 'visual.bbox.x') - 1.2863), 3) <= 0.001",
+     "order('nh-7-0.000-65-0') > order('nh-7-0.000-64-0')"
+    ]
+   }
+  },
+  {
+   "id": "st-7-0.000-0",
+   "description": "staff magnified to 7/4: the stem at its first head's side",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-7-0.000-64-0', 'visual.bbox.x') - (prop('nh-7-0.000-64-0', 'visual.bbox.w') - 0.2275)), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "nh-7-0.250-76-0",
+   "description": "staff magnified to 7/4: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-7-0.250-79-0', 'visual.bbox.x') - 0), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "nh-7-0.250-79-0",
+   "description": "staff magnified to 7/4: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "order('nh-7-0.250-79-0') > order('nh-7-0.250-76-0')"
+    ]
+   }
+  },
+  {
+   "id": "st-7-0.250-0",
+   "description": "staff magnified to 7/4: the stem at its first head's side",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-7-0.250-79-0', 'visual.bbox.x')), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "nh-7-0.500-65-0",
+   "description": "heads at 0.63: parted, right",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-7-0.500-64-0', 'visual.bbox.x') - 0.439), 3) <= 0.001",
+     "order('nh-7-0.500-65-0') > order('nh-7-0.500-64-0')"
+    ]
+   }
+  },
+  {
+   "id": "st-7-0.500-0",
+   "description": "heads at 0.63: the stem at its first head's side",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-7-0.500-64-0', 'visual.bbox.x') - (prop('nh-7-0.500-64-0', 'visual.bbox.w') - 0.13)), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "nh-7-0.750-76-0",
+   "description": "heads at 0.63: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-7-0.750-79-0', 'visual.bbox.x') - 0), 3) <= 0.001"
+    ]
+   }
+  },
+  {
+   "id": "nh-7-0.750-79-0",
+   "description": "heads at 0.63: the stem's own column",
+   "expect": {
+    "visual.bbox.x": [
+     "order('nh-7-0.750-79-0') > order('nh-7-0.750-76-0')"
+    ]
+   }
+  },
+  {
+   "id": "st-7-0.750-0",
+   "description": "heads at 0.63: the stem at its first head's side",
+   "expect": {
+    "visual.bbox.x": [
+     "round(abs(v - prop('nh-7-0.750-79-0', 'visual.bbox.x')), 3) <= 0.001"
+    ]
+   }
+  }
+ ]
+}

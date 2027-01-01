@@ -1,0 +1,28 @@
+# Runs engine-tooling, the one suite that needs no LilyPond, on every pull
+# request and every push to main. tools/test_docs.py holds the `run:` line
+# to the suite's command in dabbler.yaml.
+#
+# The LilyPond suites run on the maintainer's machine: their baselines are
+# engraved on Windows with the LilyPond versions installed there. Windows
+# here too, because that is where the tools are used and tested.
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  engine-tooling:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: engine-tooling
+        run: python -m unittest discover -s tools -p "test_*.py"

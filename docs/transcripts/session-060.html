@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 060 transcript</title>
+<style>
+:root {
+  --page: #ffffff;
+  --ink: #1f1f1f;
+  --faint: #e4e4e4;
+  --panel: #f6f6f6;
+  --tone-milestone: #2a5db0;
+  --tone-good: #256029;
+  --tone-warn: #8a6100;
+  --tone-bad: #a31515;
+  --tone-muted: #6b6b6b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #1e1e1e;
+    --ink: #d4d4d4;
+    --faint: #3a3a3a;
+    --panel: #252526;
+  --tone-milestone: #3874db;
+  --tone-good: #54a33b;
+  --tone-warn: #b79427;
+  --tone-bad: #f14c4c;
+  --tone-muted: #8c8c8c;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px 16px 64px;
+  background: var(--page);
+  color: var(--ink);
+  font: 14px/1.6 ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+}
+main { max-width: 68rem; margin: 0 auto; }
+h1 { font-size: 1.4rem; margin: 0 0 .25rem; }
+h2 { font-size: 1.05rem; margin: 2.5rem 0 .75rem; border-bottom: 1px solid var(--faint); padding-bottom: .3rem; }
+.stamp { color: var(--tone-muted); font-size: .85rem; margin: 0 0 .25rem; }
+.mono, pre, code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+.lines { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13px; }
+.line { white-space: pre-wrap; word-break: break-word; padding-left: 10.5ch; text-indent: -10.5ch; }
+.at { color: var(--tone-muted); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid var(--faint); vertical-align: top; }
+th { color: var(--tone-muted); font-weight: 600; }
+details { margin: .5rem 0; }
+summary { cursor: pointer; }
+td details { margin: 0; }
+tr:has(details:not([open])) + tr.findings { display: none; }
+tr.findings > td { padding: 0 0 .5rem 1.5rem; }
+pre { background: var(--panel); padding: .75rem; overflow-x: auto; white-space: pre-wrap; word-break: break-word; font-size: 12.5px; }
+.stop, .cancelled { border-left: 3px solid var(--tone-bad); background: var(--panel); padding: .6rem .9rem; }
+.milestone { color: var(--tone-milestone); }
+.good { color: var(--tone-good); }
+.warn { color: var(--tone-warn); }
+.bad { color: var(--tone-bad); }
+.muted { color: var(--tone-muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Session 060 transcript</h1>
+<p class="stamp">Rendered 2027-01-01T12:51:08.566Z by dabbler-ai-router 4.3.0 at 677538096d1edb5a8aa65d53b165be53d31dfeb7.</p>
+<p class="stamp">Engine cli, last phase <span class="milestone">log</span>, started 2027-01-01T05:09:18.427-05:00.</p>
+<h2>Session Plan</h2>
+<h3>Session 60: The guide for a person, the guide for an AI, one spec</h3>
+<p><strong>Why.</strong> The README serves the user and the maintainer on one page and its status is four versions old; the export spec kept here misleads whoever follows it; and an AI has no page written for it. Waits for the Configurator's session 120, which writes the one export spec. No release.</p>
+<ol><li>Register.</li><li><strong>The README, for the user.</strong> It opens with what the engine is, the two ways to use it, the three companions and the page on the Trainer's site that joins the four; then *Requirements*, *Quick Start* with the sample sheet, the walkthrough, and the reference (*Configuration Model*, *Registration API*, *Engine Settings*). Its status says the version <code>version.json</code> says, held by a test. What is a maintainer's (the suites, the corpus gate, the goldens) moves to <code>docs/maintaining.md</code>, linked, nothing lost. That a score outside the repository needs <code>-I &lt;the engine's folder&gt;</code> is said where the first score is engraved.</li><li><strong>The export spec.</strong> <code>docs/CNB-LY-EXPORT-SPEC-v1_2.md</code> becomes a short page that names the one document in the Configurator's repository (<code>docs/CNB-LY-EXPORT-SPEC.md</code> there, its address in full) and says that the README's reference is the engine's own account of what it reads. A test compares the settings the README's reference names with those <code>cnb/</code> reads, so the reference cannot fall behind again.</li><li><strong>Using the engine with an AI</strong>, <code>docs/using-with-ai.md</code>: what to give the AI (the README's reference, <code>examples/README.md</code>, the example scores and notations, this page, by their addresses); the loop (get the notation's <code>.ly</code> from the Configurator's command or its Export button; write the music as LilyPond, or convert MusicXML; engrave with the command given in full for PNG, SVG and PDF; read LilyPond's log; correct; look at the picture); what the engine does not do yet, from the README's *Known limitations*; three prompts that work (a sample sheet, a tune typed in, a MusicXML file), each run in the session with its output kept under <code>examples/</code>; and that it is tested on Windows, with what is known of the others.</li><li>**<code>examples/README.md</code>** says for each score which notation, which piece and which features it shows, and that the notations in <code>examples/notations/</code> are the Configurator's exports of its reference notations, with the address of each one's JSON there.</li></ol>
+<p><strong>Non-goals.</strong> No change to <code>cnb/</code>. No new example piece.</p>
+<p><strong>Tests.</strong> <code>tools/test_docs.py</code> (suite <code>engine-tooling</code>): the status equals <code>version.json</code>; every link and picture in the README, the two guides and <code>examples/README.md</code> leads somewhere; every setting <code>cnb/</code> reads is named in the reference. Suites <code>engine-tooling</code>, <code>engine-examples</code> and <code>engine-examples-2.26</code>, whole.</p>
+<h2>Work Plan</h2>
+<p>Give the engine one page for the person who uses it, one for its maintainer and one for an AI, and one export spec: the README is rewritten for the user with its status held to version.json; the suites, the corpus gate and the goldens move to docs/maintaining.md; the stale export spec becomes a pointer to the Configurator's one document; docs/using-with-ai.md gives an AI the files, the loop and three prompts run in the session with their output under examples/ai/; examples/README.md says what each score shows and where each notation's JSON is; and tools/test_docs.py holds the status, the links and the settings reference to the repository. Nothing in cnb/ changes and nothing is released.</p>
+<p>Landed <a href="https://github.com/darndestdabbler/lilypond-chromatic-notation-base/commit/9fd8e254a11013d353b22dbffe04f921a6de5b93"><code>9fd8e254a11013d353b22dbffe04f921a6de5b93</code></a>.</p>
+<table>
+<tr><th>Step</th><th>Ask</th><th>Files</th><th>Reported</th></tr>
+<tr><td>Maintaining guide</td><td><p>Write docs/maintaining.md and move into it, word for word where the words still hold, what the README holds for the maintainer: the project structure, the module dependency order, the suites and how a LilyPond version is chosen for them, the unit and integration tests, the MusicXML smoke tier, the corpus gate, the example scores' suite and the goldens' verification. Take those sections out of the README and link the page from it. Nothing is lost; counts that are out of date are corrected or dated.</p></td><td><span class="mono">README.md</span><br><span class="mono">docs/maintaining.md</span></td><td>done</td></tr>
+<tr><td>Readme for the user</td><td><p>Rewrite the order and the opening of README.md for the user: what the engine is; the two ways to use it (by hand, with an AI); the three companions and the page on the Trainer's site that joins the four; the status line with version.json's version; then Requirements, Quick Start with the sample sheet and with -I &lt;the engine's folder&gt; said where the first score is engraved, the walkthrough, and the reference (Configuration Model, Registration API, Engine Settings). Every setting cnb/config.ly and cnb/score-defaults.ly define is named in the reference. Limitations, known issues, acknowledgments and the licence stay.</p></td><td><span class="mono">README.md</span></td><td>done</td></tr>
+<tr><td>Export spec pointer</td><td><p>Replace docs/CNB-LY-EXPORT-SPEC-v1_2.md with a short page that names the one document, docs/CNB-LY-EXPORT-SPEC.md in the Configurator's repository, by its full address, and says the README's reference is the engine's own account of what it reads. Point the README's own mentions of the spec at the right one of the two.</p></td><td><span class="mono">README.md</span><br><span class="mono">docs/CNB-LY-EXPORT-SPEC-v1_2.md</span><br><span class="mono">docs/maintaining.md</span></td><td>done</td></tr>
+<tr><td>Examples readme</td><td><p>Bring examples/README.md to say for each score which notation, which piece and which features it shows, and that the files in examples/notations/ are the Configurator's exports of its reference notations, with the address of each one's JSON in the Configurator's repository.</p></td><td><span class="mono">README.md</span><br><span class="mono">examples/README.md</span></td><td>done</td></tr>
+<tr><td>Ai prompts run</td><td><p>Write the three prompts (a sample sheet, a tune typed in, a MusicXML file) and run each with the commands the guide will give, on the installed LilyPond, looking at each picture. Keep the input and output of each under examples/ai/, listed in examples/README.md.</p></td><td><span class="mono">examples/README.md</span><br><span class="mono">examples/ai/au-clair-de-la-lune-kite-4-369.ly</span><br><span class="mono">examples/ai/au-clair-de-la-lune-kite-4-369.png</span><br><span class="mono">examples/ai/au-clair-de-la-lune.musicxml</span><br><span class="mono">examples/ai/sample-sheet-oval-4-369.png</span><br><span class="mono">examples/ai/twinkle-oval-3-3579.ly</span><br><span class="mono">examples/ai/twinkle-oval-3-3579.png</span></td><td>done</td></tr>
+<tr><td>Using with ai</td><td><p>Write docs/using-with-ai.md: what to give the AI, by address; the loop, with each command in full for PNG, SVG and PDF; how to read LilyPond's log; what the engine does not do yet, from Known limitations; the three prompts with the output each gave; and what is known of systems other than Windows. Link it from the README.</p></td><td><span class="mono">README.md</span><br><span class="mono">docs/using-with-ai.md</span></td><td>done</td></tr>
+<tr><td>Docs tests</td><td><p>Write tools/test_docs.py for the suite engine-tooling: the README's status equals version.json; every local link, anchor and picture in README.md, docs/maintaining.md, docs/using-with-ai.md and examples/README.md leads somewhere; every setting cnb/ reads is named in the README's reference, and the reference names no setting cnb/ lacks. Declare in dabbler.yaml that the suite covers the files it reads, as far as the file's own rules allow. Run the tooling suite and fix what it finds.</p></td><td><span class="mono">dabbler.yaml</span><br><span class="mono">docs/maintaining.md</span><br><span class="mono">docs/using-with-ai.md</span><br><span class="mono">tools/test_docs.py</span></td><td>done</td></tr>
+</table>
+<h2>What the framework said</h2>
+<div class="lines"><div class="line"><span class="at">[10:09:18]</span> <span class="muted">run-started</span> session=060 mode=pull model=claude-opus-5-6 effort=engine default context_size=engine default</div>
+<div class="line"><span class="at">[10:09:18]</span> <span class="muted">instruction-issued</span> seq=1 kind=step step=plan</div>
+<div class="line"><span class="at">[12:29:25]</span> <span class="muted">run-resumed</span> session=060 phase=<span class="milestone">plan</span> mode=pull</div>
+<div class="line"><span class="at">[12:29:25]</span> <span class="muted">answer-taken</span> seq=1 steps=7</div>
+<div class="line"><span class="at">[12:29:25]</span> <span class="muted">plan-accepted</span> steps=[&quot;maintaining-guide&quot;,&quot;readme-for-the-user&quot;,&quot;export-spec-pointer&quot;,&quot;examples-readme&quot;,&quot;ai-prompts-run&quot;,&quot;using-with-ai&quot;,&quot;docs-tests&quot;]</div>
+<div class="line"><span class="at">[12:29:26]</span> <span class="milestone">phase</span> phase=<span class="milestone">work</span></div>
+<div class="line"><span class="at">[12:29:26]</span> <span class="muted">instruction-issued</span> seq=2 kind=step step=maintaining-guide</div>
+<div class="line"><span class="at">[12:31:45]</span> <span class="muted">run-resumed</span> session=060 phase=<span class="milestone">work</span> mode=pull</div>
+<div class="line"><span class="at">[12:31:45]</span> <span class="muted">answer-taken</span> seq=2 step=maintaining-guide status=done notes=docs/maintaining.md holds the structure, module order, suites, corpus gate, golden verification and 2.24/2.26 differences; counts re-measured 2027-01-01 (707 unit, 2477 integration in 73 specs, both versions)</div>
+<div class="line"><span class="at">[12:31:46]</span> <span class="muted">report-accepted</span> seq=2 step=maintaining-guide files=[&quot;README.md&quot;,&quot;docs/maintaining.md&quot;] notes=docs/maintaining.md holds the structure, module order, suites, corpus gate, golden verification and 2.24/2.26 differences; counts re-measured 2027-01-01 (707 unit, 2477 integration in 73 specs, both versions)</div>
+<div class="line"><span class="at">[12:31:46]</span> <span class="muted">instruction-issued</span> seq=3 kind=step step=readme-for-the-user</div>
+<div class="line"><span class="at">[12:32:52]</span> <span class="muted">run-resumed</span> session=060 phase=<span class="milestone">work</span> mode=pull</div>
+<div class="line"><span class="at">[12:32:52]</span> <span class="muted">answer-taken</span> seq=3 step=readme-for-the-user status=done notes=README opens with what the engine is, two ways, three companions and the Trainer's guide; status 1.14.0; -I said at the first score; six settings added or corrected in the reference (cnb:notation-label, -footnote and file-suffix are read by no engine code); quick start engraved from outside the repo with -I</div>
+<div class="line"><span class="at">[12:32:53]</span> <span class="muted">report-accepted</span> seq=3 step=readme-for-the-user files=[&quot;README.md&quot;] notes=README opens with what the engine is, two ways, three companions and the Trainer's guide; status 1.14.0; -I said at the first score; six settings added or corrected in the reference (cnb:notation-label, -footnote and file-suffix are read by no engine code); quick start engraved from outside the repo with -I</div>
+<div class="line"><span class="at">[12:32:53]</span> <span class="muted">instruction-issued</span> seq=4 kind=step step=export-spec-pointer</div>
+<div class="line"><span class="at">[12:33:18]</span> <span class="muted">run-resumed</span> session=060 phase=<span class="milestone">work</span> mode=pull</div>
+<div class="line"><span class="at">[12:33:18]</span> <span class="muted">answer-taken</span> seq=4 step=export-spec-pointer status=done notes=v1_2 is a pointer to the Configurator's CNB-LY-EXPORT-SPEC.md (on its main, session 120); README mentions link it in full; Accessible Colors corrected, since exports carry one palette since spec 1.3.10; the SVG harvesting known issue moved to maintaining.md</div>
+<div class="line"><span class="at">[12:33:18]</span> <span class="muted">report-accepted</span> seq=4 step=export-spec-pointer files=[&quot;README.md&quot;,&quot;docs/CNB-LY-EXPORT-SPEC-v1_2.md&quot;,&quot;docs/maintaining.md&quot;] notes=v1_2 is a pointer to the Configurator's CNB-LY-EXPORT-SPEC.md (on its main, session 120); README mentions link it in full; Accessible Colors corrected, since exports carry one palette since spec 1.3.10; the SVG harvesting known issue moved to maintaining.md</div>
+<div class="line"><span class="at">[12:33:18]</span> <span class="muted">instruction-issued</span> seq=5 kind=step step=examples-readme</div>
+<div class="line"><span class="at">[12:34:43]</span> <span class="muted">run-resumed</span> session=060 phase=<span class="milestone">work</span> mode=pull</div>
+<div class="line"><span class="at">[12:34:43]</span> <span class="muted">answer-taken</span> seq=5 step=examples-readme status=done notes=Each score's notation, piece and features; each notation's JSON linked as exported (b47e512, re-exported here: identical but for the date) and as it is today. Found and written in Known limitations: an export's ledger table is for the treble clef, so ledgers under a bass clef or ottava are misplaced (pre-existing; cnb/ unchanged)</div>
+<div class="line"><span class="at">[12:34:43]</span> <span class="muted">report-accepted</span> seq=5 step=examples-readme files=[&quot;README.md&quot;,&quot;examples/README.md&quot;] notes=Each score's notation, piece and features; each notation's JSON linked as exported (b47e512, re-exported here: identical but for the date) and as it is today. Found and written in Known limitations: an export's ledger table is for the treble clef, so ledgers under a bass clef or ottava are misplaced (pre-existing; cnb/ unchanged)</div>
+<div class="line"><span class="at">[12:34:43]</span> <span class="muted">instruction-issued</span> seq=6 kind=step step=ai-prompts-run</div>
+<div class="line"><span class="at">[12:35:22]</span> <span class="muted">run-resumed</span> session=060 phase=<span class="milestone">work</span> mode=pull</div>
+<div class="line"><span class="at">[12:35:22]</span> <span class="muted">answer-taken</span> seq=6 step=ai-prompts-run status=done notes=Three prompts run on LilyPond 2.24.2, each picture looked at; inputs and outputs in examples/ai/, listed in examples/README.md. The MusicXML input was written here; the tool writes an absolute include, made relative in the kept copy, which engraves</div>
+<div class="line"><span class="at">[12:35:22]</span> <span class="muted">report-accepted</span> seq=6 step=ai-prompts-run files=[&quot;examples/README.md&quot;,&quot;examples/ai/au-clair-de-la-lune-kite-4-369.ly&quot;,&quot;examples/ai/au-clair-de-la-lune-kite-4-369.png&quot;,&quot;examples/ai/au-clair-de-la-lune.musicxml&quot;,&quot;examples/ai/sample-sheet-oval-4-369.png&quot;,&quot;examples/ai/twinkle-oval-3-3579.ly&quot;,&quot;examples/ai/twinkle-oval-3-3579.png&quot;] notes=Three prompts run on LilyPond 2.24.2, each picture looked at; inputs and outputs in examples/ai/, listed in examples/README.md. The MusicXML input was written here; the tool writes an absolute include, made relative in the kept copy, which engraves</div>
+<div class="line"><span class="at">[12:35:22]</span> <span class="muted">instruction-issued</span> seq=7 kind=step step=using-with-ai</div>
+<div class="line"><span class="at">[12:36:41]</span> <span class="muted">run-resumed</span> session=060 phase=<span class="milestone">work</span> mode=pull</div>
+<div class="line"><span class="at">[12:36:41]</span> <span class="muted">answer-taken</span> seq=7 step=using-with-ai status=done notes=docs/using-with-ai.md written; every command on it run on 2.24.2, its log samples real; every outside address on the five pages answers 200 but this page's own, which is live once pushed</div>
+<div class="line"><span class="at">[12:36:42]</span> <span class="muted">report-accepted</span> seq=7 step=using-with-ai files=[&quot;README.md&quot;,&quot;docs/using-with-ai.md&quot;] notes=docs/using-with-ai.md written; every command on it run on 2.24.2, its log samples real; every outside address on the five pages answers 200 but this page's own, which is live once pushed</div>
+<div class="line"><span class="at">[12:36:42]</span> <span class="muted">instruction-issued</span> seq=8 kind=step step=docs-tests</div>
+<div class="line"><span class="at">[12:37:17]</span> <span class="muted">run-resumed</span> session=060 phase=<span class="milestone">work</span> mode=pull</div>
+<div class="line"><span class="at">[12:37:17]</span> <span class="muted">answer-taken</span> seq=8 step=docs-tests status=done notes=tools/test_docs.py: version, links and anchors, settings both ways; each checked to fail on a planted fault. engine-tooling now covers the documents, and is declared expensive so that it may (as engine-unit is); 162 tests in under 1 s</div>
+<div class="line"><span class="at">[12:37:17]</span> <span class="muted">report-accepted</span> seq=8 step=docs-tests files=[&quot;dabbler.yaml&quot;,&quot;docs/maintaining.md&quot;,&quot;docs/using-with-ai.md&quot;,&quot;tools/test_docs.py&quot;] notes=tools/test_docs.py: version, links and anchors, settings both ways; each checked to fail on a planted fault. engine-tooling now covers the documents, and is declared expensive so that it may (as engine-unit is); 162 tests in under 1 s</div>
+<div class="line"><span class="at">[12:37:17]</span> <span class="milestone">phase</span> phase=<span class="milestone">preverify</span></div>
+<div class="line"><span class="at">[12:37:17]</span> <span class="milestone">phase</span> phase=<span class="milestone">verify</span></div>
+<div class="line"><span class="at">[12:37:18]</span> <span class="muted">job-started</span> name=verification pid=27600 log=.dabbler/runs/s60/driver/jobs/verification.log</div>
+<div class="line"><span class="at">[12:39:07]</span> <span class="muted">job-finished</span> name=verification exit=<span class="bad">4</span> log=.dabbler/runs/s60/driver/jobs/verification.log</div>
+<div class="line"><span class="at">[12:39:07]</span> <span class="muted">verification-blocking</span></div>
+<div class="line"><span class="at">[12:39:07]</span> <span class="milestone">phase</span> phase=<span class="milestone">dispositions</span></div>
+<div class="line"><span class="at">[12:39:07]</span> <span class="muted">instruction-issued</span> seq=9 kind=rejection reasons=2</div>
+<div class="line"><span class="at">[12:39:21]</span> <span class="muted">run-resumed</span> session=060 phase=<span class="milestone">dispositions</span> mode=pull</div>
+<div class="line"><span class="at">[12:39:21]</span> <span class="muted">answer-taken</span> seq=9 round=1 dispositions=2</div>
+<div class="line"><span class="at">[12:39:21]</span> <span class="muted">dispositions-accepted</span> round=1 fix=[0,1] reject=[] answers=[{&quot;finding&quot;:0,&quot;action&quot;:&quot;fix&quot;},{&quot;finding&quot;:1,&quot;action&quot;:&quot;fix&quot;}]</div>
+<div class="line"><span class="at">[12:39:21]</span> <span class="milestone">phase</span> phase=<span class="milestone">fix</span></div>
+<div class="line"><span class="at">[12:39:21]</span> <span class="muted">instruction-issued</span> seq=10 kind=step step=fix-round-1</div>
+<div class="line"><span class="at">[12:39:50]</span> <span class="muted">run-resumed</span> session=060 phase=<span class="milestone">fix</span> mode=pull</div>
+<div class="line"><span class="at">[12:39:50]</span> <span class="muted">answer-taken</span> seq=10 step=fix-round-1 status=done notes=[0] every variable defined in any cnb/ file must be in the README's settings table unless on the list of internal state, so a new setting fails with no list to update; a probe test proves it. [1] every outside address is fetched: 404 or 410 fails, an unreachable one is skipped and named so the suite works offline; 26 addresses answer. Also the status nit: exactly one status line</div>
+<div class="line"><span class="at">[12:39:51]</span> <span class="muted">report-accepted</span> seq=10 step=fix-round-1 files=[&quot;tools/test_docs.py&quot;] notes=[0] every variable defined in any cnb/ file must be in the README's settings table unless on the list of internal state, so a new setting fails with no list to update; a probe test proves it. [1] every outside address is fetched: 404 or 410 fails, an unreachable one is skipped and named so the suite works offline; 26 addresses answer. Also the status nit: exactly one status line</div>
+<div class="line"><span class="at">[12:39:51]</span> <span class="milestone">phase</span> phase=<span class="milestone">preverify</span></div>
+<div class="line"><span class="at">[12:39:51]</span> <span class="milestone">phase</span> phase=<span class="milestone">verify</span></div>
+<div class="line"><span class="at">[12:39:51]</span> <span class="muted">job-started</span> name=verification pid=40488 log=.dabbler/runs/s60/driver/jobs/verification.log</div>
+<div class="line"><span class="at">[12:41:30]</span> <span class="muted">job-finished</span> name=verification exit=<span class="bad">4</span> log=.dabbler/runs/s60/driver/jobs/verification.log</div>
+<div class="line"><span class="at">[12:41:30]</span> <span class="muted">verification-blocking</span></div>
+<div class="line"><span class="at">[12:41:30]</span> <span class="milestone">phase</span> phase=<span class="milestone">dispositions</span></div>
+<div class="line"><span class="at">[12:41:30]</span> <span class="muted">instruction-issued</span> seq=11 kind=rejection reasons=2</div>
+<div class="line"><span class="at">[12:41:44]</span> <span class="muted">run-resumed</span> session=060 phase=<span class="milestone">dispositions</span> mode=pull</div>
+<div class="line"><span class="at">[12:41:44]</span> <span class="muted">answer-taken</span> seq=11 round=2 dispositions=2</div>
+<div class="line"><span class="at">[12:41:44]</span> <span class="muted">dispositions-accepted</span> round=2 fix=[0,1] reject=[] answers=[{&quot;finding&quot;:0,&quot;action&quot;:&quot;fix&quot;},{&quot;finding&quot;:1,&quot;action&quot;:&quot;fix&quot;}]</div>
+<div class="line"><span class="at">[12:41:44]</span> <span class="milestone">phase</span> phase=<span class="milestone">fix</span></div>
+<div class="line"><span class="at">[12:41:44]</span> <span class="muted">instruction-issued</span> seq=12 kind=step step=fix-round-2</div>
+<div class="line"><span class="at">[12:42:07]</span> <span class="muted">run-resumed</span> session=060 phase=<span class="milestone">fix</span> mode=pull</div>
+<div class="line"><span class="at">[12:42:07]</span> <span class="muted">answer-taken</span> seq=12 step=fix-round-2 status=done notes=[0] colors.ly is scanned too, only its hex-string colours left out, and names read through defined? count as well as definitions; probed in two modules. [1] an address not reached in two tries now fails, no skip; the suite needs a network and says so. Both acceptance commands exit 0; 165 tooling tests pass</div>
+<div class="line"><span class="at">[12:42:08]</span> <span class="muted">report-accepted</span> seq=12 step=fix-round-2 files=[&quot;dabbler.yaml&quot;,&quot;docs/maintaining.md&quot;,&quot;tools/test_docs.py&quot;] notes=[0] colors.ly is scanned too, only its hex-string colours left out, and names read through defined? count as well as definitions; probed in two modules. [1] an address not reached in two tries now fails, no skip; the suite needs a network and says so. Both acceptance commands exit 0; 165 tooling tests pass</div>
+<div class="line"><span class="at">[12:42:08]</span> <span class="milestone">phase</span> phase=<span class="milestone">preverify</span></div>
+<div class="line"><span class="at">[12:42:08]</span> <span class="milestone">phase</span> phase=<span class="milestone">verify</span></div>
+<div class="line"><span class="at">[12:42:08]</span> <span class="muted">job-started</span> name=verification pid=76560 log=.dabbler/runs/s60/driver/jobs/verification.log</div>
+<div class="line"><span class="at">[12:43:06]</span> <span class="muted">job-finished</span> name=verification exit=<span class="bad">4</span> log=.dabbler/runs/s60/driver/jobs/verification.log</div>
+<div class="line"><span class="at">[12:43:06]</span> <span class="muted">verification-blocking</span></div>
+<div class="line"><span class="at">[12:43:06]</span> <span class="milestone">phase</span> phase=<span class="milestone">dispositions</span></div>
+<div class="line"><span class="at">[12:43:06]</span> <span class="muted">instruction-issued</span> seq=13 kind=rejection reasons=1</div>
+<div class="line"><span class="at">[12:43:37]</span> <span class="muted">run-resumed</span> session=060 phase=<span class="milestone">dispositions</span> mode=pull</div>
+<div class="line"><span class="at">[12:43:37]</span> <span class="muted">answer-taken</span> seq=13 round=3 dispositions=1</div>
+<div class="line"><span class="at">[12:43:37]</span> <span class="muted">dispute-recorded</span> round=3 finding=0</div>
+<div class="line"><span class="at">[12:43:37]</span> <span class="muted">dispositions-accepted</span> round=3 fix=[] reject=[0] answers=[{&quot;finding&quot;:0,&quot;action&quot;:&quot;reject&quot;,&quot;reason&quot;:&quot;The scenario cannot occur in a working engine. A module that reads cnb:palette-mode without any cnb/ file defining it is not an undocumented setting but an error: in Guile a bare read of an undefined variable stops the score. Run on this tree with LilyPond 2.24.2 and 2.26.0, both '#(if cnb:palette-mode #t #f)' at top level and the same read inside a NoteHead.color callback give 'Unbound variable: cnb:palette-mode' and exit 1, so every score that did not set it, including the integration and example suites, would fail. Nor could an export supply it: exports set values with set! after the engine's include, which needs the variable to exist. The engine can read a setting in only two ways: one it defines with a default (cnb/config.ly's header: 'Defines ALL configurable variables with sensible defaults'), or one a score may have defined beforehand, guarded by (defined? 'cnb:...), as cnb/score-defaults.ly does. undocumented_settings() finds both, in every file of cnb/, and its tests probe both in two modules. A scan of today's cnb/ finds no variable read that no file defines. What remains is a probe string that is not valid engine code. If a person prefers it covered all the same, it is one more regular expression over each file with comments stripped; leaving it out hides no setting today.&quot;}]</div>
+<div class="line"><span class="at">[12:43:37]</span> <span class="muted">judgment-asked</span> round=3 findings=[0]</div>
+<div class="line"><span class="at">[12:43:48]</span> <span class="muted">judgment-given</span> round=3 by=gpt-5.6-sol/openai outcomes=[{&quot;finding&quot;:0,&quot;outcome&quot;:&quot;OVERRULED&quot;,&quot;reasons&quot;:&quot;the cited guard covers valid configurable variables: defaults defined in `cnb/config.ly` and optional predefinitions detected via `defined?`; the proposed bare read is unbound invalid engine code, not an undocumented working setting.&quot;}]</div>
+<div class="line"><span class="at">[12:43:48]</span> <span class="milestone">phase</span> phase=<span class="milestone">verify</span></div>
+<div class="line"><span class="at">[12:43:48]</span> <span class="muted">verification-settled</span> reason=rounds-used-up</div>
+<div class="line"><span class="at">[12:43:48]</span> <span class="milestone">phase</span> phase=<span class="milestone">run-of-record</span></div>
+<div class="line"><span class="at">[12:43:50]</span> <span class="muted">run-of-record</span> suite=engine-integration stage=final-full why=engine-integration declares whole_at_close command=python tools/run_tests.py --lilypond-version 2.24</div>
+<div class="line"><span class="at">[12:43:50]</span> <span class="muted">job-started</span> name=run of record: engine-integration pid=62684 log=.dabbler/runs/s60/driver/jobs/run-of-record-engine-integration.log usual=2:31</div>
+<div class="line"><span class="at">[12:46:20]</span> <span class="muted">job-finished</span> name=run of record: engine-integration exit=<span class="good">0</span> log=.dabbler/runs/s60/driver/jobs/run-of-record-engine-integration.log</div>
+<div class="line"><span class="at">[12:46:21]</span> <span class="muted">run-of-record</span> suite=engine-unit stage=final-full why=engine-unit declares whole_at_close command=python tools/run_unit.py --lilypond-version 2.24</div>
+<div class="line"><span class="at">[12:46:21]</span> <span class="muted">job-started</span> name=run of record: engine-unit pid=49540 log=.dabbler/runs/s60/driver/jobs/run-of-record-engine-unit.log usual=0:01</div>
+<div class="line"><span class="at">[12:46:24]</span> <span class="muted">job-finished</span> name=run of record: engine-unit exit=<span class="good">0</span> log=.dabbler/runs/s60/driver/jobs/run-of-record-engine-unit.log</div>
+<div class="line"><span class="at">[12:46:24]</span> <span class="muted">run-of-record</span> suite=engine-integration-2.26 stage=final-full why=engine-integration-2.26 declares whole_at_close command=python tools/run_tests.py --lilypond-version 2.26</div>
+<div class="line"><span class="at">[12:46:24]</span> <span class="muted">job-started</span> name=run of record: engine-integration-2.26 pid=35572 log=.dabbler/runs/s60/driver/jobs/run-of-record-engine-integration-2-26.log usual=1:26</div>
+<div class="line"><span class="at">[12:48:14]</span> <span class="muted">job-finished</span> name=run of record: engine-integration-2.26 exit=<span class="good">0</span> log=.dabbler/runs/s60/driver/jobs/run-of-record-engine-integration-2-26.log</div>
+<div class="line"><span class="at">[12:48:15]</span> <span class="muted">run-of-record</span> suite=engine-unit-2.26 stage=final-full why=engine-unit-2.26 declares whole_at_close command=python tools/run_unit.py --lilypond-version 2.26</div>
+<div class="line"><span class="at">[12:48:15]</span> <span class="muted">job-started</span> name=run of record: engine-unit-2.26 pid=77168 log=.dabbler/runs/s60/driver/jobs/run-of-record-engine-unit-2-26.log usual=0:01</div>
+<div class="line"><span class="at">[12:48:17]</span> <span class="muted">job-finished</span> name=run of record: engine-unit-2.26 exit=<span class="good">0</span> log=.dabbler/runs/s60/driver/jobs/run-of-record-engine-unit-2-26.log</div>
+<div class="line"><span class="at">[12:48:17]</span> <span class="muted">run-of-record</span> suite=engine-musicxml stage=final-full why=engine-musicxml declares whole_at_close command=python tools/run_musicxml.py --lilypond-version 2.24</div>
+<div class="line"><span class="at">[12:48:17]</span> <span class="muted">job-started</span> name=run of record: engine-musicxml pid=65876 log=.dabbler/runs/s60/driver/jobs/run-of-record-engine-musicxml.log usual=1:05</div>
+<div class="line"><span class="at">[12:49:30]</span> <span class="muted">job-finished</span> name=run of record: engine-musicxml exit=<span class="good">0</span> log=.dabbler/runs/s60/driver/jobs/run-of-record-engine-musicxml.log</div>
+<div class="line"><span class="at">[12:49:30]</span> <span class="muted">run-of-record</span> suite=engine-musicxml-2.26 stage=final-full why=engine-musicxml-2.26 declares whole_at_close command=python tools/run_musicxml.py --lilypond-version 2.26</div>
+<div class="line"><span class="at">[12:49:30]</span> <span class="muted">job-started</span> name=run of record: engine-musicxml-2.26 pid=26264 log=.dabbler/runs/s60/driver/jobs/run-of-record-engine-musicxml-2-26.log usual=0:49</div>
+<div class="line"><span class="at">[12:50:19]</span> <span class="muted">job-finished</span> name=run of record: engine-musicxml-2.26 exit=<span class="good">0</span> log=.dabbler/runs/s60/driver/jobs/run-of-record-engine-musicxml-2-26.log</div>
+<div class="line"><span class="at">[12:50:19]</span> <span class="muted">run-of-record</span> suite=engine-examples stage=final-full why=engine-examples declares whole_at_close command=python tools/build_examples.py --lilypond-version 2.24</div>
+<div class="line"><span class="at">[12:50:19]</span> <span class="muted">job-started</span> name=run of record: engine-examples pid=36592 log=.dabbler/runs/s60/driver/jobs/run-of-record-engine-examples.log usual=0:16</div>
+<div class="line"><span class="at">[12:50:38]</span> <span class="muted">job-finished</span> name=run of record: engine-examples exit=<span class="good">0</span> log=.dabbler/runs/s60/driver/jobs/run-of-record-engine-examples.log</div>
+<div class="line"><span class="at">[12:50:38]</span> <span class="muted">run-of-record</span> suite=engine-examples-2.26 stage=final-full why=engine-examples-2.26 declares whole_at_close command=python tools/build_examples.py --lilypond-version 2.26</div>
+<div class="line"><span class="at">[12:50:38]</span> <span class="muted">job-started</span> name=run of record: engine-examples-2.26 pid=34176 log=.dabbler/runs/s60/driver/jobs/run-of-record-engine-examples-2-26.log usual=0:11</div>
+<div class="line"><span class="at">[12:50:50]</span> <span class="muted">job-finished</span> name=run of record: engine-examples-2.26 exit=<span class="good">0</span> log=.dabbler/runs/s60/driver/jobs/run-of-record-engine-examples-2-26.log</div>
+<div class="line"><span class="at">[12:50:50]</span> <span class="muted">run-of-record</span> suite=engine-tooling stage=final-full why=engine-tooling declares whole_at_close command=python -m unittest discover -s tools -p &quot;test_*.py&quot;</div>
+<div class="line"><span class="at">[12:50:50]</span> <span class="muted">job-started</span> name=run of record: engine-tooling pid=6824 log=.dabbler/runs/s60/driver/jobs/run-of-record-engine-tooling.log</div>
+<div class="line"><span class="at">[12:50:54]</span> <span class="muted">job-finished</span> name=run of record: engine-tooling exit=<span class="good">0</span> log=.dabbler/runs/s60/driver/jobs/run-of-record-engine-tooling.log</div>
+<div class="line"><span class="at">[12:50:54]</span> <span class="milestone">phase</span> phase=<span class="milestone">land</span></div>
+<div class="line"><span class="at">[12:50:56]</span> <span class="muted">committing</span> subject=Session 60: The guide for a person, the guide for an AI, one spec</div>
+<div class="line"><span class="at">[12:50:57]</span> <span class="muted">pushing</span></div>
+<div class="line"><span class="at">[12:50:59]</span> <span class="muted">landed</span> commit=9fd8e254a11013d353b22dbffe04f921a6de5b93</div>
+<div class="line"><span class="at">[12:50:59]</span> <span class="milestone">phase</span> phase=<span class="milestone">publish</span></div>
+<div class="line"><span class="at">[12:50:59]</span> <span class="muted">publish-skipped</span> reason=an ordinary session never publishes</div>
+<div class="line"><span class="at">[12:50:59]</span> <span class="milestone">phase</span> phase=<span class="milestone">close</span></div>
+<div class="line"><span class="at">[12:50:59]</span> <span class="muted">job-started</span> name=close pid=44328 log=.dabbler/runs/s60/driver/jobs/close.log</div>
+<div class="line"><span class="at">[12:51:08]</span> <span class="muted">job-finished</span> name=close exit=<span class="good">0</span> log=.dabbler/runs/s60/driver/jobs/close.log</div>
+<div class="line"><span class="at">[12:51:08]</span> <span class="milestone">phase</span> phase=<span class="milestone">log</span></div>
+<div class="line"><span class="at">[12:51:08]</span> <span class="muted">transcript-rendering</span> carry=outline</div></div>
+<h2>Verification</h2>
+<table>
+<tr><th>Round</th><th>Phase</th><th>Verdict</th><th>Reviewer</th><th>Provider</th><th>Transport</th><th>Findings</th></tr>
+<tr><td>1</td><td>full</td><td><span class="bad">ISSUES_FOUND</span></td><td>mai-code-2</td><td>microsoft</td><td>copilot-cli</td><td><details open><summary>2 findings</summary></details></td></tr><tr class="findings"><td colspan="7"><table>
+<tr><th>#</th><th>Severity</th><th>Finding</th><th>Response</th></tr>
+<tr><td>0</td><td><strong>major</strong> <span class="bad">blocking</span></td><td>The settings-reference guard does not compare against settings read throughout `cnb/`.**</td><td>fixed — [0] every variable defined in any cnb/ file must be in the README's settings table unless on the list of internal state, so a new setting fails with no list to update; a probe test proves it. [1] every outside address is fetched: 404 or 410 fails, an unreachable one is skipped and named so the suite works offline; 26 addresses answer. Also the status nit: exactly one status line — (tools/test_docs.py)</td></tr>
+<tr><td>1</td><td><strong>major</strong> <span class="bad">blocking</span></td><td>The link test explicitly skips every external destination while claiming to validate every link.**</td><td>fixed — [0] every variable defined in any cnb/ file must be in the README's settings table unless on the list of internal state, so a new setting fails with no list to update; a probe test proves it. [1] every outside address is fetched: 404 or 410 fails, an unreachable one is skipped and named so the suite works offline; 26 addresses answer. Also the status nit: exactly one status line — (tools/test_docs.py)</td></tr>
+</table></td></tr>
+<tr><td>2</td><td>full</td><td><span class="bad">ISSUES_FOUND</span></td><td>mai-code-2</td><td>microsoft</td><td>copilot-cli</td><td><details open><summary>2 findings</summary></details></td></tr><tr class="findings"><td colspan="7"><table>
+<tr><th>#</th><th>Severity</th><th>Finding</th><th>Response</th></tr>
+<tr><td>0</td><td><strong>major</strong> <span class="bad">blocking</span></td><td>Round 1’s settings-reference finding remains unresolved**</td><td>fixed — [0] colors.ly is scanned too, only its hex-string colours left out, and names read through defined? count as well as definitions; probed in two modules. [1] an address not reached in two tries now fails, no skip; the suite needs a network and says so. Both acceptance commands exit 0; 165 tooling tests pass — (dabbler.yaml, docs/maintaining.md, tools/test_docs.py)</td></tr>
+<tr><td>1</td><td><strong>major</strong> <span class="bad">blocking</span></td><td>Round 1’s external-link finding remains unresolved**</td><td>fixed — [0] colors.ly is scanned too, only its hex-string colours left out, and names read through defined? count as well as definitions; probed in two modules. [1] an address not reached in two tries now fails, no skip; the suite needs a network and says so. Both acceptance commands exit 0; 165 tooling tests pass — (dabbler.yaml, docs/maintaining.md, tools/test_docs.py)</td></tr>
+</table></td></tr>
+<tr><td>3</td><td>full</td><td><span class="bad">ISSUES_FOUND</span></td><td>mai-code-2</td><td>microsoft</td><td>copilot-cli</td><td><details open><summary>1 finding</summary></details></td></tr><tr class="findings"><td colspan="7"><table>
+<tr><th>#</th><th>Severity</th><th>Finding</th><th>Response</th></tr>
+<tr><td>0</td><td><strong>major</strong> <span class="bad">blocking</span></td><td>Settings read directly from `cnb/` still evade the reference guard.**</td><td>disputed — The scenario cannot occur in a working engine. A module that reads cnb:palette-mode without any cnb/ file defining it is not an undocumented setting but an error: in Guile a bare read of an undefined variable stops the score. Run on this tree with LilyPond 2.24.2 and 2.26.0, both '#(if cnb:palette-mode #t #f)' at top level and the same read inside a NoteHead.color callback give 'Unbound variable: cnb:palette-mode' and exit 1, so every score that did not set it, including the integration and example suites, would fail. Nor could an export supply it: exports set values with set! after the engine's include, which needs the variable to exist. The engine can read a setting in only two ways: one it defines with a default (cnb/config.ly's header: 'Defines ALL configurable variables with sensible defaults'), or one a score may have defined beforehand, guarded by (defined? 'cnb:...), as cnb/score-defaults.ly does. undocumented_settings() finds both, in every file of cnb/, and its tests probe both in two modules. A scan of today's cnb/ finds no variable read that no file defines. What remains is a probe string that is not valid engine code. If a person prefers it covered all the same, it is one more regular expression over each file with comments stripped; leaving it out hides no setting today. — OVERRULED: the cited guard covers valid configurable variables: defaults defined in `cnb/config.ly` and optional predefinitions detected via `defined?`; the proposed bare read is unbound invalid engine code, not an undocumented working setting.</td></tr>
+</table></td></tr>
+<tr><td>4</td><td></td><td><span class="good">VERIFIED</span></td><td>gpt-5.6-sol</td><td>openai</td><td>copilot-cli</td><td>0</td></tr>
+</table>
+<h2>Test runs</h2>
+<table>
+<tr><th>Suite</th><th>Stage</th><th>Outcome</th><th>Duration</th><th>Passed</th><th>Failed</th><th>Skipped</th><th>Command</th></tr>
+<tr><td>engine-integration</td><td>final-full</td><td><span class="good">passed</span></td><td>148s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_tests.py --lilypond-version 2.24</span></td></tr>
+<tr><td>engine-unit</td><td>final-full</td><td><span class="good">passed</span></td><td>2s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_unit.py --lilypond-version 2.24</span></td></tr>
+<tr><td>engine-integration-2.26</td><td>final-full</td><td><span class="good">passed</span></td><td>109s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_tests.py --lilypond-version 2.26</span></td></tr>
+<tr><td>engine-unit-2.26</td><td>final-full</td><td><span class="good">passed</span></td><td>1s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_unit.py --lilypond-version 2.26</span></td></tr>
+<tr><td>engine-musicxml</td><td>final-full</td><td><span class="good">passed</span></td><td>71s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_musicxml.py --lilypond-version 2.24</span></td></tr>
+<tr><td>engine-musicxml-2.26</td><td>final-full</td><td><span class="good">passed</span></td><td>48s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_musicxml.py --lilypond-version 2.26</span></td></tr>
+<tr><td>engine-examples</td><td>final-full</td><td><span class="good">passed</span></td><td>18s</td><td></td><td></td><td></td><td><span class="mono">python tools/build_examples.py --lilypond-version 2.24</span></td></tr>
+<tr><td>engine-examples-2.26</td><td>final-full</td><td><span class="good">passed</span></td><td>11s</td><td></td><td></td><td></td><td><span class="mono">python tools/build_examples.py --lilypond-version 2.26</span></td></tr>
+<tr><td>engine-tooling</td><td>final-full</td><td><span class="good">passed</span></td><td>3s</td><td></td><td></td><td></td><td><span class="mono">python -m unittest discover -s tools -p &quot;test_*.py&quot;</span></td></tr>
+</table>
+<h2>Jobs</h2>
+<div><strong>close</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>run-of-record-engine-examples-2-26</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>run-of-record-engine-examples</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>run-of-record-engine-integration-2-26</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>run-of-record-engine-integration</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>run-of-record-engine-musicxml-2-26</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>run-of-record-engine-musicxml</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>run-of-record-engine-tooling</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>run-of-record-engine-unit-2-26</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>run-of-record-engine-unit</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<details><summary><strong>verification</strong> exit <span class="bad">4</span></summary>
+<pre>verify: round 3 — ISSUES_FOUND with 1 blocking finding(s) (verifier mai-code-2/microsoft). Raw output: D:\Projects\lilypond-chromatic-notation-base\.dabbler\runs\s60\round-3-verifier-output.md
+agency: 13 read(s), 0 search(es), 0 listing(s); 1 read(s) of the transport's own handoff file, not counted
+That was the last of 3 round(s). `dabbler verify --sessions-dir docs/sessions` now leaves each finding still open to a person, as a card, and the session finishes held.
+</pre></details>
+</main>
+</body>
+</html>
