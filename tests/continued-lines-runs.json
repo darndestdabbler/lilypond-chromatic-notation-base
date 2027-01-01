@@ -1,0 +1,1531 @@
+{
+  "test_name": "Continued lines join into runs and break where they should (session 48)",
+  "input_file": "continued-lines-runs.ly",
+  "description": "Kite 4-369 with the Configurator's tables from cnb/fixtures/lines-beyond-the-staff.json. At each height a run of neighbouring note columns that take the line is one line, from half a head width before its first head's left edge to half a head width after its last head's right edge (a head width being the end column's widest head: a repeat-mode minim's is its two-head group). A run continues across a chord's heads either side of the stem, eighths and sixteenths, an ordinary bar line, an accidental, a rest in one of two voices, and any distance; it breaks at a column that does not take its height, a rest in every voice, a clef change, a key change, a double bar, a final bar and a system break. Heights join independently. Each line is the staff line's thickness, 0.175 at cnb:default-magnify 7/4. Heights are staff positions from each line's centre, measured from its first head's centre (on Kite, at the head's staff position; a staff position is 7/8 at 7/4); x and widths are the harvest's bounding boxes, Kite's straight-sided heads' being their extents.",
+  "assertions": [
+    {
+      "id": "nh-1-0.000-57-0",
+      "description": "72 continued lines in all: no line but these",
+      "expect": {
+        "type": [
+          "count('continued-line') == 72"
+        ]
+      }
+    },
+    {
+      "_comment": "=== THE LINES, RUN BY RUN ==="
+    },
+    {
+      "id": "ll-cl-0--14-0",
+      "description": "m1: the second <a b>, one line across both heads: the line at -14, from half a head before nh-1-0.000-57-0 to half a head after nh-1-0.000-59-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--14-0', 'visual.bbox.h') / 2 - (prop('nh-1-0.000-57-0', 'visual.bbox.y') + prop('nh-1-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-1-0.000-57-0', 'visual.bbox.x') + prop('nh-1-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-1-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--14-0', 'visual.bbox.x') + v - (prop('nh-1-0.000-59-0', 'visual.bbox.x') + prop('nh-1-0.000-59-0', 'visual.bbox.w') / 2 + prop('nh-1-0.000-59-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--12-0",
+      "description": "m1: the second <a b>, one line across both heads: the line at -12, from half a head before nh-1-0.000-57-0 to half a head after nh-1-0.000-59-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--12-0', 'visual.bbox.h') / 2 - (prop('nh-1-0.000-57-0', 'visual.bbox.y') + prop('nh-1-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-1-0.000-57-0', 'visual.bbox.x') + prop('nh-1-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-1-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--12-0', 'visual.bbox.x') + v - (prop('nh-1-0.000-59-0', 'visual.bbox.x') + prop('nh-1-0.000-59-0', 'visual.bbox.w') / 2 + prop('nh-1-0.000-59-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--10-0",
+      "description": "m1: the second <a b>, one line across both heads: the line at -10, from half a head before nh-1-0.000-57-0 to half a head after nh-1-0.000-59-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--10-0', 'visual.bbox.h') / 2 - (prop('nh-1-0.000-57-0', 'visual.bbox.y') + prop('nh-1-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-1-0.000-57-0', 'visual.bbox.x') + prop('nh-1-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-1-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--10-0', 'visual.bbox.x') + v - (prop('nh-1-0.000-59-0', 'visual.bbox.x') + prop('nh-1-0.000-59-0', 'visual.bbox.w') / 2 + prop('nh-1-0.000-59-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0-10-0",
+      "description": "m1: the second <c''' d'''>, one line across both heads: the line at 10, from half a head before nh-1-0.500-84-0 to half a head after nh-1-0.500-86-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0-10-0', 'visual.bbox.h') / 2 - (prop('nh-1-0.500-84-0', 'visual.bbox.y') + prop('nh-1-0.500-84-0', 'visual.bbox.h') / 2) - (8.0 - (10)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-1-0.500-84-0', 'visual.bbox.x') + prop('nh-1-0.500-84-0', 'visual.bbox.w') / 2 - prop('nh-1-0.500-84-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0-10-0', 'visual.bbox.x') + v - (prop('nh-1-0.500-86-0', 'visual.bbox.x') + prop('nh-1-0.500-86-0', 'visual.bbox.w') / 2 + prop('nh-1-0.500-86-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0-12-0",
+      "description": "m1: the second <c''' d'''>, one line across both heads: the line at 12, from half a head before nh-1-0.500-84-0 to half a head after nh-1-0.500-86-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0-12-0', 'visual.bbox.h') / 2 - (prop('nh-1-0.500-84-0', 'visual.bbox.y') + prop('nh-1-0.500-84-0', 'visual.bbox.h') / 2) - (8.0 - (12)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-1-0.500-84-0', 'visual.bbox.x') + prop('nh-1-0.500-84-0', 'visual.bbox.w') / 2 - prop('nh-1-0.500-84-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0-12-0', 'visual.bbox.x') + v - (prop('nh-1-0.500-86-0', 'visual.bbox.x') + prop('nh-1-0.500-86-0', 'visual.bbox.w') / 2 + prop('nh-1-0.500-86-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0-14-0",
+      "description": "m1: the second <c''' d'''>, one line across both heads: the line at 14, from half a head before nh-1-0.500-84-0 to half a head after nh-1-0.500-86-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0-14-0', 'visual.bbox.h') / 2 - (prop('nh-1-0.500-84-0', 'visual.bbox.y') + prop('nh-1-0.500-84-0', 'visual.bbox.h') / 2) - (8.0 - (14)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-1-0.500-84-0', 'visual.bbox.x') + prop('nh-1-0.500-84-0', 'visual.bbox.w') / 2 - prop('nh-1-0.500-84-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0-14-0', 'visual.bbox.x') + v - (prop('nh-1-0.500-86-0', 'visual.bbox.x') + prop('nh-1-0.500-86-0', 'visual.bbox.w') / 2 + prop('nh-1-0.500-86-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--14-1",
+      "description": "m2: eight eighths, one line: the line at -14, from half a head before nh-2-0.000-57-0 to half a head after nh-2-0.875-55-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--14-1', 'visual.bbox.h') / 2 - (prop('nh-2-0.000-57-0', 'visual.bbox.y') + prop('nh-2-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-2-0.000-57-0', 'visual.bbox.x') + prop('nh-2-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-2-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--14-1', 'visual.bbox.x') + v - (prop('nh-2-0.875-55-0', 'visual.bbox.x') + prop('nh-2-0.875-55-0', 'visual.bbox.w') / 2 + prop('nh-2-0.875-55-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--12-1",
+      "description": "m2: eight eighths, one line: the line at -12, from half a head before nh-2-0.000-57-0 to half a head after nh-2-0.875-55-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--12-1', 'visual.bbox.h') / 2 - (prop('nh-2-0.000-57-0', 'visual.bbox.y') + prop('nh-2-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-2-0.000-57-0', 'visual.bbox.x') + prop('nh-2-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-2-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--12-1', 'visual.bbox.x') + v - (prop('nh-2-0.875-55-0', 'visual.bbox.x') + prop('nh-2-0.875-55-0', 'visual.bbox.w') / 2 + prop('nh-2-0.875-55-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--10-1",
+      "description": "m2: eight eighths, one line: the line at -10, from half a head before nh-2-0.000-57-0 to half a head after nh-2-0.875-55-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--10-1', 'visual.bbox.h') / 2 - (prop('nh-2-0.000-57-0', 'visual.bbox.y') + prop('nh-2-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-2-0.000-57-0', 'visual.bbox.x') + prop('nh-2-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-2-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--10-1', 'visual.bbox.x') + v - (prop('nh-2-0.875-55-0', 'visual.bbox.x') + prop('nh-2-0.875-55-0', 'visual.bbox.w') / 2 + prop('nh-2-0.875-55-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0-10-1",
+      "description": "m3: eight sixteenths, one line: the line at 10, from half a head before nh-3-0.000-84-0 to half a head after nh-3-0.438-86-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0-10-1', 'visual.bbox.h') / 2 - (prop('nh-3-0.000-84-0', 'visual.bbox.y') + prop('nh-3-0.000-84-0', 'visual.bbox.h') / 2) - (8.0 - (10)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-3-0.000-84-0', 'visual.bbox.x') + prop('nh-3-0.000-84-0', 'visual.bbox.w') / 2 - prop('nh-3-0.000-84-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0-10-1', 'visual.bbox.x') + v - (prop('nh-3-0.438-86-0', 'visual.bbox.x') + prop('nh-3-0.438-86-0', 'visual.bbox.w') / 2 + prop('nh-3-0.438-86-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0-12-1",
+      "description": "m3: eight sixteenths, one line: the line at 12, from half a head before nh-3-0.000-84-0 to half a head after nh-3-0.438-86-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0-12-1', 'visual.bbox.h') / 2 - (prop('nh-3-0.000-84-0', 'visual.bbox.y') + prop('nh-3-0.000-84-0', 'visual.bbox.h') / 2) - (8.0 - (12)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-3-0.000-84-0', 'visual.bbox.x') + prop('nh-3-0.000-84-0', 'visual.bbox.w') / 2 - prop('nh-3-0.000-84-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0-12-1', 'visual.bbox.x') + v - (prop('nh-3-0.438-86-0', 'visual.bbox.x') + prop('nh-3-0.438-86-0', 'visual.bbox.w') / 2 + prop('nh-3-0.438-86-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0-14-1",
+      "description": "m3: eight sixteenths, one line: the line at 14, from half a head before nh-3-0.000-84-0 to half a head after nh-3-0.438-86-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0-14-1', 'visual.bbox.h') / 2 - (prop('nh-3-0.000-84-0', 'visual.bbox.y') + prop('nh-3-0.000-84-0', 'visual.bbox.h') / 2) - (8.0 - (14)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-3-0.000-84-0', 'visual.bbox.x') + prop('nh-3-0.000-84-0', 'visual.bbox.w') / 2 - prop('nh-3-0.000-84-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0-14-1', 'visual.bbox.x') + v - (prop('nh-3-0.438-86-0', 'visual.bbox.x') + prop('nh-3-0.438-86-0', 'visual.bbox.w') / 2 + prop('nh-3-0.438-86-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-1--14-0",
+      "description": "m4-m5: across the bar line and ais, one line: the line at -14, from half a head before nh-4-0.000-57-0 to half a head after nh-5-0.000-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-1--14-0', 'visual.bbox.h') / 2 - (prop('nh-4-0.000-57-0', 'visual.bbox.y') + prop('nh-4-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-4-0.000-57-0', 'visual.bbox.x') + prop('nh-4-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-4-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-1--14-0', 'visual.bbox.x') + v - (prop('nh-5-0.000-57-0', 'visual.bbox.x') + prop('nh-5-0.000-57-0', 'visual.bbox.w') / 2 + prop('nh-5-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-1--12-0",
+      "description": "m4-m5: across the bar line and ais, one line: the line at -12, from half a head before nh-4-0.000-57-0 to half a head after nh-5-0.000-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-1--12-0', 'visual.bbox.h') / 2 - (prop('nh-4-0.000-57-0', 'visual.bbox.y') + prop('nh-4-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-4-0.000-57-0', 'visual.bbox.x') + prop('nh-4-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-4-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-1--12-0', 'visual.bbox.x') + v - (prop('nh-5-0.000-57-0', 'visual.bbox.x') + prop('nh-5-0.000-57-0', 'visual.bbox.w') / 2 + prop('nh-5-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-1--10-0",
+      "description": "m4-m5: across the bar line and ais, one line: the line at -10, from half a head before nh-4-0.000-57-0 to half a head after nh-5-0.000-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-1--10-0', 'visual.bbox.h') / 2 - (prop('nh-4-0.000-57-0', 'visual.bbox.y') + prop('nh-4-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-4-0.000-57-0', 'visual.bbox.x') + prop('nh-4-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-4-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-1--10-0', 'visual.bbox.x') + v - (prop('nh-5-0.000-57-0', 'visual.bbox.x') + prop('nh-5-0.000-57-0', 'visual.bbox.w') / 2 + prop('nh-5-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-1--14-1",
+      "description": "m6: c a c, the heights all three take continue: the line at -14, from half a head before nh-6-0.000-48-0 to half a head after nh-6-0.500-48-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-1--14-1', 'visual.bbox.h') / 2 - (prop('nh-6-0.000-48-0', 'visual.bbox.y') + prop('nh-6-0.000-48-0', 'visual.bbox.h') / 2) - (-16.0 - (-14)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-6-0.000-48-0', 'visual.bbox.x') + prop('nh-6-0.000-48-0', 'visual.bbox.w') / 2 - prop('nh-6-0.000-48-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-1--14-1', 'visual.bbox.x') + v - (prop('nh-6-0.500-48-0', 'visual.bbox.x') + prop('nh-6-0.500-48-0', 'visual.bbox.w') / 2 + prop('nh-6-0.500-48-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-1--12-1",
+      "description": "m6: c a c, the heights all three take continue: the line at -12, from half a head before nh-6-0.000-48-0 to half a head after nh-6-0.500-48-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-1--12-1', 'visual.bbox.h') / 2 - (prop('nh-6-0.000-48-0', 'visual.bbox.y') + prop('nh-6-0.000-48-0', 'visual.bbox.h') / 2) - (-16.0 - (-12)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-6-0.000-48-0', 'visual.bbox.x') + prop('nh-6-0.000-48-0', 'visual.bbox.w') / 2 - prop('nh-6-0.000-48-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-1--12-1', 'visual.bbox.x') + v - (prop('nh-6-0.500-48-0', 'visual.bbox.x') + prop('nh-6-0.500-48-0', 'visual.bbox.w') / 2 + prop('nh-6-0.500-48-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-1--10-1",
+      "description": "m6: c a c, the heights all three take continue: the line at -10, from half a head before nh-6-0.000-48-0 to half a head after nh-6-0.500-48-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-1--10-1', 'visual.bbox.h') / 2 - (prop('nh-6-0.000-48-0', 'visual.bbox.y') + prop('nh-6-0.000-48-0', 'visual.bbox.h') / 2) - (-16.0 - (-10)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-6-0.000-48-0', 'visual.bbox.x') + prop('nh-6-0.000-48-0', 'visual.bbox.w') / 2 - prop('nh-6-0.000-48-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-1--10-1', 'visual.bbox.x') + v - (prop('nh-6-0.500-48-0', 'visual.bbox.x') + prop('nh-6-0.500-48-0', 'visual.bbox.w') / 2 + prop('nh-6-0.500-48-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-1--22-0",
+      "description": "m6: the first c's lower group, broken at a: the line at -22, from half a head before nh-6-0.000-48-0 to half a head after nh-6-0.000-48-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-1--22-0', 'visual.bbox.h') / 2 - (prop('nh-6-0.000-48-0', 'visual.bbox.y') + prop('nh-6-0.000-48-0', 'visual.bbox.h') / 2) - (-16.0 - (-22)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-6-0.000-48-0', 'visual.bbox.x') + prop('nh-6-0.000-48-0', 'visual.bbox.w') / 2 - prop('nh-6-0.000-48-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-1--22-0', 'visual.bbox.x') + v - (prop('nh-6-0.000-48-0', 'visual.bbox.x') + prop('nh-6-0.000-48-0', 'visual.bbox.w') / 2 + prop('nh-6-0.000-48-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-1--20-0",
+      "description": "m6: the first c's lower group, broken at a: the line at -20, from half a head before nh-6-0.000-48-0 to half a head after nh-6-0.000-48-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-1--20-0', 'visual.bbox.h') / 2 - (prop('nh-6-0.000-48-0', 'visual.bbox.y') + prop('nh-6-0.000-48-0', 'visual.bbox.h') / 2) - (-16.0 - (-20)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-6-0.000-48-0', 'visual.bbox.x') + prop('nh-6-0.000-48-0', 'visual.bbox.w') / 2 - prop('nh-6-0.000-48-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-1--20-0', 'visual.bbox.x') + v - (prop('nh-6-0.000-48-0', 'visual.bbox.x') + prop('nh-6-0.000-48-0', 'visual.bbox.w') / 2 + prop('nh-6-0.000-48-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-1--18-0",
+      "description": "m6: the first c's lower group, broken at a: the line at -18, from half a head before nh-6-0.000-48-0 to half a head after nh-6-0.000-48-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-1--18-0', 'visual.bbox.h') / 2 - (prop('nh-6-0.000-48-0', 'visual.bbox.y') + prop('nh-6-0.000-48-0', 'visual.bbox.h') / 2) - (-16.0 - (-18)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-6-0.000-48-0', 'visual.bbox.x') + prop('nh-6-0.000-48-0', 'visual.bbox.w') / 2 - prop('nh-6-0.000-48-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-1--18-0', 'visual.bbox.x') + v - (prop('nh-6-0.000-48-0', 'visual.bbox.x') + prop('nh-6-0.000-48-0', 'visual.bbox.w') / 2 + prop('nh-6-0.000-48-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-1--22-1",
+      "description": "m6: the second c's lower group: the line at -22, from half a head before nh-6-0.500-48-0 to half a head after nh-6-0.500-48-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-1--22-1', 'visual.bbox.h') / 2 - (prop('nh-6-0.500-48-0', 'visual.bbox.y') + prop('nh-6-0.500-48-0', 'visual.bbox.h') / 2) - (-16.0 - (-22)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-6-0.500-48-0', 'visual.bbox.x') + prop('nh-6-0.500-48-0', 'visual.bbox.w') / 2 - prop('nh-6-0.500-48-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-1--22-1', 'visual.bbox.x') + v - (prop('nh-6-0.500-48-0', 'visual.bbox.x') + prop('nh-6-0.500-48-0', 'visual.bbox.w') / 2 + prop('nh-6-0.500-48-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-1--20-1",
+      "description": "m6: the second c's lower group: the line at -20, from half a head before nh-6-0.500-48-0 to half a head after nh-6-0.500-48-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-1--20-1', 'visual.bbox.h') / 2 - (prop('nh-6-0.500-48-0', 'visual.bbox.y') + prop('nh-6-0.500-48-0', 'visual.bbox.h') / 2) - (-16.0 - (-20)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-6-0.500-48-0', 'visual.bbox.x') + prop('nh-6-0.500-48-0', 'visual.bbox.w') / 2 - prop('nh-6-0.500-48-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-1--20-1', 'visual.bbox.x') + v - (prop('nh-6-0.500-48-0', 'visual.bbox.x') + prop('nh-6-0.500-48-0', 'visual.bbox.w') / 2 + prop('nh-6-0.500-48-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-1--18-1",
+      "description": "m6: the second c's lower group: the line at -18, from half a head before nh-6-0.500-48-0 to half a head after nh-6-0.500-48-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-1--18-1', 'visual.bbox.h') / 2 - (prop('nh-6-0.500-48-0', 'visual.bbox.y') + prop('nh-6-0.500-48-0', 'visual.bbox.h') / 2) - (-16.0 - (-18)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-6-0.500-48-0', 'visual.bbox.x') + prop('nh-6-0.500-48-0', 'visual.bbox.w') / 2 - prop('nh-6-0.500-48-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-1--18-1', 'visual.bbox.x') + v - (prop('nh-6-0.500-48-0', 'visual.bbox.x') + prop('nh-6-0.500-48-0', 'visual.bbox.w') / 2 + prop('nh-6-0.500-48-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-1--14-2",
+      "description": "m7: a, broken at cis': the line at -14, from half a head before nh-7-0.000-57-0 to half a head after nh-7-0.000-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-1--14-2', 'visual.bbox.h') / 2 - (prop('nh-7-0.000-57-0', 'visual.bbox.y') + prop('nh-7-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-7-0.000-57-0', 'visual.bbox.x') + prop('nh-7-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-7-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-1--14-2', 'visual.bbox.x') + v - (prop('nh-7-0.000-57-0', 'visual.bbox.x') + prop('nh-7-0.000-57-0', 'visual.bbox.w') / 2 + prop('nh-7-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-1--12-2",
+      "description": "m7: a, broken at cis': the line at -12, from half a head before nh-7-0.000-57-0 to half a head after nh-7-0.000-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-1--12-2', 'visual.bbox.h') / 2 - (prop('nh-7-0.000-57-0', 'visual.bbox.y') + prop('nh-7-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-7-0.000-57-0', 'visual.bbox.x') + prop('nh-7-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-7-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-1--12-2', 'visual.bbox.x') + v - (prop('nh-7-0.000-57-0', 'visual.bbox.x') + prop('nh-7-0.000-57-0', 'visual.bbox.w') / 2 + prop('nh-7-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-1--10-2",
+      "description": "m7: a, broken at cis': the line at -10, from half a head before nh-7-0.000-57-0 to half a head after nh-7-0.000-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-1--10-2', 'visual.bbox.h') / 2 - (prop('nh-7-0.000-57-0', 'visual.bbox.y') + prop('nh-7-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-7-0.000-57-0', 'visual.bbox.x') + prop('nh-7-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-7-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-1--10-2', 'visual.bbox.x') + v - (prop('nh-7-0.000-57-0', 'visual.bbox.x') + prop('nh-7-0.000-57-0', 'visual.bbox.w') / 2 + prop('nh-7-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-1--14-3",
+      "description": "m7: the a after cis': the line at -14, from half a head before nh-7-0.500-57-0 to half a head after nh-7-0.500-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-1--14-3', 'visual.bbox.h') / 2 - (prop('nh-7-0.500-57-0', 'visual.bbox.y') + prop('nh-7-0.500-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-7-0.500-57-0', 'visual.bbox.x') + prop('nh-7-0.500-57-0', 'visual.bbox.w') / 2 - prop('nh-7-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-1--14-3', 'visual.bbox.x') + v - (prop('nh-7-0.500-57-0', 'visual.bbox.x') + prop('nh-7-0.500-57-0', 'visual.bbox.w') / 2 + prop('nh-7-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-1--12-3",
+      "description": "m7: the a after cis': the line at -12, from half a head before nh-7-0.500-57-0 to half a head after nh-7-0.500-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-1--12-3', 'visual.bbox.h') / 2 - (prop('nh-7-0.500-57-0', 'visual.bbox.y') + prop('nh-7-0.500-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-7-0.500-57-0', 'visual.bbox.x') + prop('nh-7-0.500-57-0', 'visual.bbox.w') / 2 - prop('nh-7-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-1--12-3', 'visual.bbox.x') + v - (prop('nh-7-0.500-57-0', 'visual.bbox.x') + prop('nh-7-0.500-57-0', 'visual.bbox.w') / 2 + prop('nh-7-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-1--10-3",
+      "description": "m7: the a after cis': the line at -10, from half a head before nh-7-0.500-57-0 to half a head after nh-7-0.500-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-1--10-3', 'visual.bbox.h') / 2 - (prop('nh-7-0.500-57-0', 'visual.bbox.y') + prop('nh-7-0.500-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-7-0.500-57-0', 'visual.bbox.x') + prop('nh-7-0.500-57-0', 'visual.bbox.w') / 2 - prop('nh-7-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-1--10-3', 'visual.bbox.x') + v - (prop('nh-7-0.500-57-0', 'visual.bbox.x') + prop('nh-7-0.500-57-0', 'visual.bbox.w') / 2 + prop('nh-7-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-2--14-0",
+      "description": "m8: two voices, a rest in one at each step: one line: the line at -14, from half a head before nh-8-0.000-57-0 to half a head after nh-8-0.500-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-2--14-0', 'visual.bbox.h') / 2 - (prop('nh-8-0.000-57-0', 'visual.bbox.y') + prop('nh-8-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-8-0.000-57-0', 'visual.bbox.x') + prop('nh-8-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-8-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-2--14-0', 'visual.bbox.x') + v - (prop('nh-8-0.500-57-0', 'visual.bbox.x') + prop('nh-8-0.500-57-0', 'visual.bbox.w') / 2 + prop('nh-8-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-2--12-0",
+      "description": "m8: two voices, a rest in one at each step: one line: the line at -12, from half a head before nh-8-0.000-57-0 to half a head after nh-8-0.500-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-2--12-0', 'visual.bbox.h') / 2 - (prop('nh-8-0.000-57-0', 'visual.bbox.y') + prop('nh-8-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-8-0.000-57-0', 'visual.bbox.x') + prop('nh-8-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-8-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-2--12-0', 'visual.bbox.x') + v - (prop('nh-8-0.500-57-0', 'visual.bbox.x') + prop('nh-8-0.500-57-0', 'visual.bbox.w') / 2 + prop('nh-8-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-2--10-0",
+      "description": "m8: two voices, a rest in one at each step: one line: the line at -10, from half a head before nh-8-0.000-57-0 to half a head after nh-8-0.500-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-2--10-0', 'visual.bbox.h') / 2 - (prop('nh-8-0.000-57-0', 'visual.bbox.y') + prop('nh-8-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-8-0.000-57-0', 'visual.bbox.x') + prop('nh-8-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-8-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-2--10-0', 'visual.bbox.x') + v - (prop('nh-8-0.500-57-0', 'visual.bbox.x') + prop('nh-8-0.500-57-0', 'visual.bbox.w') / 2 + prop('nh-8-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-2--14-1",
+      "description": "m9: before the rest in every voice: the line at -14, from half a head before nh-9-0.000-57-0 to half a head after nh-9-0.000-55-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-2--14-1', 'visual.bbox.h') / 2 - (prop('nh-9-0.000-57-0', 'visual.bbox.y') + prop('nh-9-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-9-0.000-57-0', 'visual.bbox.x') + prop('nh-9-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-9-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-2--14-1', 'visual.bbox.x') + v - (prop('nh-9-0.000-55-0', 'visual.bbox.x') + prop('nh-9-0.000-55-0', 'visual.bbox.w') / 2 + prop('nh-9-0.000-55-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-2--12-1",
+      "description": "m9: before the rest in every voice: the line at -12, from half a head before nh-9-0.000-57-0 to half a head after nh-9-0.000-55-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-2--12-1', 'visual.bbox.h') / 2 - (prop('nh-9-0.000-57-0', 'visual.bbox.y') + prop('nh-9-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-9-0.000-57-0', 'visual.bbox.x') + prop('nh-9-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-9-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-2--12-1', 'visual.bbox.x') + v - (prop('nh-9-0.000-55-0', 'visual.bbox.x') + prop('nh-9-0.000-55-0', 'visual.bbox.w') / 2 + prop('nh-9-0.000-55-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-2--10-1",
+      "description": "m9: before the rest in every voice: the line at -10, from half a head before nh-9-0.000-57-0 to half a head after nh-9-0.000-55-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-2--10-1', 'visual.bbox.h') / 2 - (prop('nh-9-0.000-57-0', 'visual.bbox.y') + prop('nh-9-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-9-0.000-57-0', 'visual.bbox.x') + prop('nh-9-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-9-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-2--10-1', 'visual.bbox.x') + v - (prop('nh-9-0.000-55-0', 'visual.bbox.x') + prop('nh-9-0.000-55-0', 'visual.bbox.w') / 2 + prop('nh-9-0.000-55-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-2--14-2",
+      "description": "m9: after it: the line at -14, from half a head before nh-9-0.500-59-0 to half a head after nh-9-0.500-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-2--14-2', 'visual.bbox.h') / 2 - (prop('nh-9-0.500-59-0', 'visual.bbox.y') + prop('nh-9-0.500-59-0', 'visual.bbox.h') / 2) - (-8.666667 - (-14)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-9-0.500-59-0', 'visual.bbox.x') + prop('nh-9-0.500-59-0', 'visual.bbox.w') / 2 - prop('nh-9-0.500-59-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-2--14-2', 'visual.bbox.x') + v - (prop('nh-9-0.500-57-0', 'visual.bbox.x') + prop('nh-9-0.500-57-0', 'visual.bbox.w') / 2 + prop('nh-9-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-2--12-2",
+      "description": "m9: after it: the line at -12, from half a head before nh-9-0.500-59-0 to half a head after nh-9-0.500-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-2--12-2', 'visual.bbox.h') / 2 - (prop('nh-9-0.500-59-0', 'visual.bbox.y') + prop('nh-9-0.500-59-0', 'visual.bbox.h') / 2) - (-8.666667 - (-12)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-9-0.500-59-0', 'visual.bbox.x') + prop('nh-9-0.500-59-0', 'visual.bbox.w') / 2 - prop('nh-9-0.500-59-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-2--12-2', 'visual.bbox.x') + v - (prop('nh-9-0.500-57-0', 'visual.bbox.x') + prop('nh-9-0.500-57-0', 'visual.bbox.w') / 2 + prop('nh-9-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-2--10-2",
+      "description": "m9: after it: the line at -10, from half a head before nh-9-0.500-59-0 to half a head after nh-9-0.500-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-2--10-2', 'visual.bbox.h') / 2 - (prop('nh-9-0.500-59-0', 'visual.bbox.y') + prop('nh-9-0.500-59-0', 'visual.bbox.h') / 2) - (-8.666667 - (-10)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-9-0.500-59-0', 'visual.bbox.x') + prop('nh-9-0.500-59-0', 'visual.bbox.w') / 2 - prop('nh-9-0.500-59-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-2--10-2', 'visual.bbox.x') + v - (prop('nh-9-0.500-57-0', 'visual.bbox.x') + prop('nh-9-0.500-57-0', 'visual.bbox.w') / 2 + prop('nh-9-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-2--14-3",
+      "description": "m10: before the clef change: the line at -14, from half a head before nh-10-0.000-57-0 to half a head after nh-10-0.250-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-2--14-3', 'visual.bbox.h') / 2 - (prop('nh-10-0.000-57-0', 'visual.bbox.y') + prop('nh-10-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-10-0.000-57-0', 'visual.bbox.x') + prop('nh-10-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-10-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-2--14-3', 'visual.bbox.x') + v - (prop('nh-10-0.250-57-0', 'visual.bbox.x') + prop('nh-10-0.250-57-0', 'visual.bbox.w') / 2 + prop('nh-10-0.250-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-2--12-3",
+      "description": "m10: before the clef change: the line at -12, from half a head before nh-10-0.000-57-0 to half a head after nh-10-0.250-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-2--12-3', 'visual.bbox.h') / 2 - (prop('nh-10-0.000-57-0', 'visual.bbox.y') + prop('nh-10-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-10-0.000-57-0', 'visual.bbox.x') + prop('nh-10-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-10-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-2--12-3', 'visual.bbox.x') + v - (prop('nh-10-0.250-57-0', 'visual.bbox.x') + prop('nh-10-0.250-57-0', 'visual.bbox.w') / 2 + prop('nh-10-0.250-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-2--10-3",
+      "description": "m10: before the clef change: the line at -10, from half a head before nh-10-0.000-57-0 to half a head after nh-10-0.250-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-2--10-3', 'visual.bbox.h') / 2 - (prop('nh-10-0.000-57-0', 'visual.bbox.y') + prop('nh-10-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-10-0.000-57-0', 'visual.bbox.x') + prop('nh-10-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-10-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-2--10-3', 'visual.bbox.x') + v - (prop('nh-10-0.250-57-0', 'visual.bbox.x') + prop('nh-10-0.250-57-0', 'visual.bbox.w') / 2 + prop('nh-10-0.250-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-2--14-4",
+      "description": "m10: after it: the line at -14, from half a head before nh-10-0.500-57-0 to half a head after nh-10-0.500-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-2--14-4', 'visual.bbox.h') / 2 - (prop('nh-10-0.500-57-0', 'visual.bbox.y') + prop('nh-10-0.500-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-10-0.500-57-0', 'visual.bbox.x') + prop('nh-10-0.500-57-0', 'visual.bbox.w') / 2 - prop('nh-10-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-2--14-4', 'visual.bbox.x') + v - (prop('nh-10-0.500-57-0', 'visual.bbox.x') + prop('nh-10-0.500-57-0', 'visual.bbox.w') / 2 + prop('nh-10-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-2--12-4",
+      "description": "m10: after it: the line at -12, from half a head before nh-10-0.500-57-0 to half a head after nh-10-0.500-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-2--12-4', 'visual.bbox.h') / 2 - (prop('nh-10-0.500-57-0', 'visual.bbox.y') + prop('nh-10-0.500-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-10-0.500-57-0', 'visual.bbox.x') + prop('nh-10-0.500-57-0', 'visual.bbox.w') / 2 - prop('nh-10-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-2--12-4', 'visual.bbox.x') + v - (prop('nh-10-0.500-57-0', 'visual.bbox.x') + prop('nh-10-0.500-57-0', 'visual.bbox.w') / 2 + prop('nh-10-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-2--10-4",
+      "description": "m10: after it: the line at -10, from half a head before nh-10-0.500-57-0 to half a head after nh-10-0.500-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-2--10-4', 'visual.bbox.h') / 2 - (prop('nh-10-0.500-57-0', 'visual.bbox.y') + prop('nh-10-0.500-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-10-0.500-57-0', 'visual.bbox.x') + prop('nh-10-0.500-57-0', 'visual.bbox.w') / 2 - prop('nh-10-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-2--10-4', 'visual.bbox.x') + v - (prop('nh-10-0.500-57-0', 'visual.bbox.x') + prop('nh-10-0.500-57-0', 'visual.bbox.w') / 2 + prop('nh-10-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-2--14-5",
+      "description": "m11: before the key change: the line at -14, from half a head before nh-11-0.000-57-0 to half a head after nh-11-0.250-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-2--14-5', 'visual.bbox.h') / 2 - (prop('nh-11-0.000-57-0', 'visual.bbox.y') + prop('nh-11-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-11-0.000-57-0', 'visual.bbox.x') + prop('nh-11-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-11-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-2--14-5', 'visual.bbox.x') + v - (prop('nh-11-0.250-57-0', 'visual.bbox.x') + prop('nh-11-0.250-57-0', 'visual.bbox.w') / 2 + prop('nh-11-0.250-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-2--12-5",
+      "description": "m11: before the key change: the line at -12, from half a head before nh-11-0.000-57-0 to half a head after nh-11-0.250-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-2--12-5', 'visual.bbox.h') / 2 - (prop('nh-11-0.000-57-0', 'visual.bbox.y') + prop('nh-11-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-11-0.000-57-0', 'visual.bbox.x') + prop('nh-11-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-11-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-2--12-5', 'visual.bbox.x') + v - (prop('nh-11-0.250-57-0', 'visual.bbox.x') + prop('nh-11-0.250-57-0', 'visual.bbox.w') / 2 + prop('nh-11-0.250-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-2--10-5",
+      "description": "m11: before the key change: the line at -10, from half a head before nh-11-0.000-57-0 to half a head after nh-11-0.250-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-2--10-5', 'visual.bbox.h') / 2 - (prop('nh-11-0.000-57-0', 'visual.bbox.y') + prop('nh-11-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-11-0.000-57-0', 'visual.bbox.x') + prop('nh-11-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-11-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-2--10-5', 'visual.bbox.x') + v - (prop('nh-11-0.250-57-0', 'visual.bbox.x') + prop('nh-11-0.250-57-0', 'visual.bbox.w') / 2 + prop('nh-11-0.250-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-2--14-6",
+      "description": "m11: after it: the line at -14, from half a head before nh-11-0.500-57-0 to half a head after nh-11-0.500-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-2--14-6', 'visual.bbox.h') / 2 - (prop('nh-11-0.500-57-0', 'visual.bbox.y') + prop('nh-11-0.500-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-11-0.500-57-0', 'visual.bbox.x') + prop('nh-11-0.500-57-0', 'visual.bbox.w') / 2 - prop('nh-11-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-2--14-6', 'visual.bbox.x') + v - (prop('nh-11-0.500-57-0', 'visual.bbox.x') + prop('nh-11-0.500-57-0', 'visual.bbox.w') / 2 + prop('nh-11-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-2--12-6",
+      "description": "m11: after it: the line at -12, from half a head before nh-11-0.500-57-0 to half a head after nh-11-0.500-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-2--12-6', 'visual.bbox.h') / 2 - (prop('nh-11-0.500-57-0', 'visual.bbox.y') + prop('nh-11-0.500-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-11-0.500-57-0', 'visual.bbox.x') + prop('nh-11-0.500-57-0', 'visual.bbox.w') / 2 - prop('nh-11-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-2--12-6', 'visual.bbox.x') + v - (prop('nh-11-0.500-57-0', 'visual.bbox.x') + prop('nh-11-0.500-57-0', 'visual.bbox.w') / 2 + prop('nh-11-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-2--10-6",
+      "description": "m11: after it: the line at -10, from half a head before nh-11-0.500-57-0 to half a head after nh-11-0.500-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-2--10-6', 'visual.bbox.h') / 2 - (prop('nh-11-0.500-57-0', 'visual.bbox.y') + prop('nh-11-0.500-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-11-0.500-57-0', 'visual.bbox.x') + prop('nh-11-0.500-57-0', 'visual.bbox.w') / 2 - prop('nh-11-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-2--10-6', 'visual.bbox.x') + v - (prop('nh-11-0.500-57-0', 'visual.bbox.x') + prop('nh-11-0.500-57-0', 'visual.bbox.w') / 2 + prop('nh-11-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-3--14-0",
+      "description": "m12: before the double bar: the line at -14, from half a head before nh-12-0.000-57-0 to half a head after nh-12-0.500-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-3--14-0', 'visual.bbox.h') / 2 - (prop('nh-12-0.000-57-0', 'visual.bbox.y') + prop('nh-12-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-12-0.000-57-0', 'visual.bbox.x') + prop('nh-12-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-12-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-3--14-0', 'visual.bbox.x') + v - (prop('nh-12-0.500-57-0', 'visual.bbox.x') + prop('nh-12-0.500-57-0', 'visual.bbox.w') / 2 + prop('nh-12-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-3--12-0",
+      "description": "m12: before the double bar: the line at -12, from half a head before nh-12-0.000-57-0 to half a head after nh-12-0.500-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-3--12-0', 'visual.bbox.h') / 2 - (prop('nh-12-0.000-57-0', 'visual.bbox.y') + prop('nh-12-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-12-0.000-57-0', 'visual.bbox.x') + prop('nh-12-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-12-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-3--12-0', 'visual.bbox.x') + v - (prop('nh-12-0.500-57-0', 'visual.bbox.x') + prop('nh-12-0.500-57-0', 'visual.bbox.w') / 2 + prop('nh-12-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-3--10-0",
+      "description": "m12: before the double bar: the line at -10, from half a head before nh-12-0.000-57-0 to half a head after nh-12-0.500-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-3--10-0', 'visual.bbox.h') / 2 - (prop('nh-12-0.000-57-0', 'visual.bbox.y') + prop('nh-12-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-12-0.000-57-0', 'visual.bbox.x') + prop('nh-12-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-12-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-3--10-0', 'visual.bbox.x') + v - (prop('nh-12-0.500-57-0', 'visual.bbox.x') + prop('nh-12-0.500-57-0', 'visual.bbox.w') / 2 + prop('nh-12-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-3--14-1",
+      "description": "m13: after it: the line at -14, from half a head before nh-13-0.000-57-0 to half a head after nh-13-0.000-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-3--14-1', 'visual.bbox.h') / 2 - (prop('nh-13-0.000-57-0', 'visual.bbox.y') + prop('nh-13-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-13-0.000-57-0', 'visual.bbox.x') + prop('nh-13-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-13-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-3--14-1', 'visual.bbox.x') + v - (prop('nh-13-0.000-57-0', 'visual.bbox.x') + prop('nh-13-0.000-57-0', 'visual.bbox.w') / 2 + prop('nh-13-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-3--12-1",
+      "description": "m13: after it: the line at -12, from half a head before nh-13-0.000-57-0 to half a head after nh-13-0.000-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-3--12-1', 'visual.bbox.h') / 2 - (prop('nh-13-0.000-57-0', 'visual.bbox.y') + prop('nh-13-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-13-0.000-57-0', 'visual.bbox.x') + prop('nh-13-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-13-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-3--12-1', 'visual.bbox.x') + v - (prop('nh-13-0.000-57-0', 'visual.bbox.x') + prop('nh-13-0.000-57-0', 'visual.bbox.w') / 2 + prop('nh-13-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-3--10-1",
+      "description": "m13: after it: the line at -10, from half a head before nh-13-0.000-57-0 to half a head after nh-13-0.000-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-3--10-1', 'visual.bbox.h') / 2 - (prop('nh-13-0.000-57-0', 'visual.bbox.y') + prop('nh-13-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-13-0.000-57-0', 'visual.bbox.x') + prop('nh-13-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-13-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-3--10-1', 'visual.bbox.x') + v - (prop('nh-13-0.000-57-0', 'visual.bbox.x') + prop('nh-13-0.000-57-0', 'visual.bbox.w') / 2 + prop('nh-13-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-3--14-2",
+      "description": "m14: before the final bar: the line at -14, from half a head before nh-14-0.000-57-0 to half a head after nh-14-0.500-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-3--14-2', 'visual.bbox.h') / 2 - (prop('nh-14-0.000-57-0', 'visual.bbox.y') + prop('nh-14-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-14-0.000-57-0', 'visual.bbox.x') + prop('nh-14-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-14-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-3--14-2', 'visual.bbox.x') + v - (prop('nh-14-0.500-57-0', 'visual.bbox.x') + prop('nh-14-0.500-57-0', 'visual.bbox.w') / 2 + prop('nh-14-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-3--12-2",
+      "description": "m14: before the final bar: the line at -12, from half a head before nh-14-0.000-57-0 to half a head after nh-14-0.500-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-3--12-2', 'visual.bbox.h') / 2 - (prop('nh-14-0.000-57-0', 'visual.bbox.y') + prop('nh-14-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-14-0.000-57-0', 'visual.bbox.x') + prop('nh-14-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-14-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-3--12-2', 'visual.bbox.x') + v - (prop('nh-14-0.500-57-0', 'visual.bbox.x') + prop('nh-14-0.500-57-0', 'visual.bbox.w') / 2 + prop('nh-14-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-3--10-2",
+      "description": "m14: before the final bar: the line at -10, from half a head before nh-14-0.000-57-0 to half a head after nh-14-0.500-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-3--10-2', 'visual.bbox.h') / 2 - (prop('nh-14-0.000-57-0', 'visual.bbox.y') + prop('nh-14-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-14-0.000-57-0', 'visual.bbox.x') + prop('nh-14-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-14-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-3--10-2', 'visual.bbox.x') + v - (prop('nh-14-0.500-57-0', 'visual.bbox.x') + prop('nh-14-0.500-57-0', 'visual.bbox.w') / 2 + prop('nh-14-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-3--14-3",
+      "description": "m15: after it: the line at -14, from half a head before nh-15-0.000-57-0 to half a head after nh-15-0.000-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-3--14-3', 'visual.bbox.h') / 2 - (prop('nh-15-0.000-57-0', 'visual.bbox.y') + prop('nh-15-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-15-0.000-57-0', 'visual.bbox.x') + prop('nh-15-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-15-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-3--14-3', 'visual.bbox.x') + v - (prop('nh-15-0.000-57-0', 'visual.bbox.x') + prop('nh-15-0.000-57-0', 'visual.bbox.w') / 2 + prop('nh-15-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-3--12-3",
+      "description": "m15: after it: the line at -12, from half a head before nh-15-0.000-57-0 to half a head after nh-15-0.000-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-3--12-3', 'visual.bbox.h') / 2 - (prop('nh-15-0.000-57-0', 'visual.bbox.y') + prop('nh-15-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-15-0.000-57-0', 'visual.bbox.x') + prop('nh-15-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-15-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-3--12-3', 'visual.bbox.x') + v - (prop('nh-15-0.000-57-0', 'visual.bbox.x') + prop('nh-15-0.000-57-0', 'visual.bbox.w') / 2 + prop('nh-15-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-3--10-3",
+      "description": "m15: after it: the line at -10, from half a head before nh-15-0.000-57-0 to half a head after nh-15-0.000-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-3--10-3', 'visual.bbox.h') / 2 - (prop('nh-15-0.000-57-0', 'visual.bbox.y') + prop('nh-15-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-15-0.000-57-0', 'visual.bbox.x') + prop('nh-15-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-15-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-3--10-3', 'visual.bbox.x') + v - (prop('nh-15-0.000-57-0', 'visual.bbox.x') + prop('nh-15-0.000-57-0', 'visual.bbox.w') / 2 + prop('nh-15-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-3--14-4",
+      "description": "m16: the last notes of a system, ending half a head after its last head: the line at -14, from half a head before nh-16-0.000-57-0 to half a head after nh-16-0.500-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-3--14-4', 'visual.bbox.h') / 2 - (prop('nh-16-0.000-57-0', 'visual.bbox.y') + prop('nh-16-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-16-0.000-57-0', 'visual.bbox.x') + prop('nh-16-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-16-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-3--14-4', 'visual.bbox.x') + v - (prop('nh-16-0.500-57-0', 'visual.bbox.x') + prop('nh-16-0.500-57-0', 'visual.bbox.w') / 2 + prop('nh-16-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-3--12-4",
+      "description": "m16: the last notes of a system, ending half a head after its last head: the line at -12, from half a head before nh-16-0.000-57-0 to half a head after nh-16-0.500-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-3--12-4', 'visual.bbox.h') / 2 - (prop('nh-16-0.000-57-0', 'visual.bbox.y') + prop('nh-16-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-16-0.000-57-0', 'visual.bbox.x') + prop('nh-16-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-16-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-3--12-4', 'visual.bbox.x') + v - (prop('nh-16-0.500-57-0', 'visual.bbox.x') + prop('nh-16-0.500-57-0', 'visual.bbox.w') / 2 + prop('nh-16-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-3--10-4",
+      "description": "m16: the last notes of a system, ending half a head after its last head: the line at -10, from half a head before nh-16-0.000-57-0 to half a head after nh-16-0.500-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-3--10-4', 'visual.bbox.h') / 2 - (prop('nh-16-0.000-57-0', 'visual.bbox.y') + prop('nh-16-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-16-0.000-57-0', 'visual.bbox.x') + prop('nh-16-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-16-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-3--10-4', 'visual.bbox.x') + v - (prop('nh-16-0.500-57-0', 'visual.bbox.x') + prop('nh-16-0.500-57-0', 'visual.bbox.w') / 2 + prop('nh-16-0.500-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-4--14-0",
+      "description": "m17: the first note of the next system, starting half a head before it: the line at -14, from half a head before nh-17-0.000-57-0 to half a head after nh-17-0.000-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-4--14-0', 'visual.bbox.h') / 2 - (prop('nh-17-0.000-57-0', 'visual.bbox.y') + prop('nh-17-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-17-0.000-57-0', 'visual.bbox.x') + prop('nh-17-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-17-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-4--14-0', 'visual.bbox.x') + v - (prop('nh-17-0.000-57-0', 'visual.bbox.x') + prop('nh-17-0.000-57-0', 'visual.bbox.w') / 2 + prop('nh-17-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-4--12-0",
+      "description": "m17: the first note of the next system, starting half a head before it: the line at -12, from half a head before nh-17-0.000-57-0 to half a head after nh-17-0.000-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-4--12-0', 'visual.bbox.h') / 2 - (prop('nh-17-0.000-57-0', 'visual.bbox.y') + prop('nh-17-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-17-0.000-57-0', 'visual.bbox.x') + prop('nh-17-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-17-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-4--12-0', 'visual.bbox.x') + v - (prop('nh-17-0.000-57-0', 'visual.bbox.x') + prop('nh-17-0.000-57-0', 'visual.bbox.w') / 2 + prop('nh-17-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-4--10-0",
+      "description": "m17: the first note of the next system, starting half a head before it: the line at -10, from half a head before nh-17-0.000-57-0 to half a head after nh-17-0.000-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-4--10-0', 'visual.bbox.h') / 2 - (prop('nh-17-0.000-57-0', 'visual.bbox.y') + prop('nh-17-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-17-0.000-57-0', 'visual.bbox.x') + prop('nh-17-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-17-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-4--10-0', 'visual.bbox.x') + v - (prop('nh-17-0.000-57-0', 'visual.bbox.x') + prop('nh-17-0.000-57-0', 'visual.bbox.w') / 2 + prop('nh-17-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-4--14-1",
+      "description": "m18: two notes set far apart, one line: the line at -14, from half a head before nh-18-0.000-57-0 to half a head after nh-18-0.250-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-4--14-1', 'visual.bbox.h') / 2 - (prop('nh-18-0.000-57-0', 'visual.bbox.y') + prop('nh-18-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-18-0.000-57-0', 'visual.bbox.x') + prop('nh-18-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-18-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-4--14-1', 'visual.bbox.x') + v - (prop('nh-18-0.250-57-0', 'visual.bbox.x') + prop('nh-18-0.250-57-0', 'visual.bbox.w') / 2 + prop('nh-18-0.250-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-4--12-1",
+      "description": "m18: two notes set far apart, one line: the line at -12, from half a head before nh-18-0.000-57-0 to half a head after nh-18-0.250-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-4--12-1', 'visual.bbox.h') / 2 - (prop('nh-18-0.000-57-0', 'visual.bbox.y') + prop('nh-18-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-18-0.000-57-0', 'visual.bbox.x') + prop('nh-18-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-18-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-4--12-1', 'visual.bbox.x') + v - (prop('nh-18-0.250-57-0', 'visual.bbox.x') + prop('nh-18-0.250-57-0', 'visual.bbox.w') / 2 + prop('nh-18-0.250-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-4--10-1",
+      "description": "m18: two notes set far apart, one line: the line at -10, from half a head before nh-18-0.000-57-0 to half a head after nh-18-0.250-57-0, the staff line's thickness",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-4--10-1', 'visual.bbox.h') / 2 - (prop('nh-18-0.000-57-0', 'visual.bbox.y') + prop('nh-18-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 7 / 8) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.175) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-18-0.000-57-0', 'visual.bbox.x') + prop('nh-18-0.000-57-0', 'visual.bbox.w') / 2 - prop('nh-18-0.000-57-0', 'visual.bbox.w'))) < 0.002"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-4--10-1', 'visual.bbox.x') + v - (prop('nh-18-0.250-57-0', 'visual.bbox.x') + prop('nh-18-0.250-57-0', 'visual.bbox.w') / 2 + prop('nh-18-0.250-57-0', 'visual.bbox.w'))) < 0.002"
+        ]
+      }
+    }
+  ]
+}
