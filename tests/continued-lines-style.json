@@ -1,0 +1,184 @@
+{
+  "test_name": "Continued lines copy a styled staff line, and layout reserves their extent (session 48)",
+  "input_file": "continued-lines-style.ly",
+  "description": "A staff whose StaffSymbol is twice as thick and red draws its continued lines as thick as its staff lines (0.2: the override replaces the 7/4 magnification's 0.175) and red: the lines take the StaffSymbol's thickness and colour, live. The same staff pushes the staff close under it down to clear its lines: the same two staves with the upper staff's continued-lines engraver removed sit closer, by the lines' reach below the heads less the padding they already had. Kite 4-369 with the Configurator's tables from cnb/fixtures/lines-beyond-the-staff.json. Heights are staff positions from each line's centre, measured from its first head's centre (a Kite head's box is centred on its staff position); x, widths and thicknesses are the harvest's bounding boxes, Kite's straight-sided heads' being their extents.",
+  "assertions": [
+    {
+      "id": "nh-1-0.000-57-0",
+      "description": "6 continued lines in all: no line but these",
+      "expect": {
+        "type": [
+          "count('continued-line') == 6"
+        ]
+      }
+    },
+    {
+      "_comment": "=== THE LINES ==="
+    },
+    {
+      "id": "ll-cl-0--14-0",
+      "description": "a alone, on the styled staff: the line at -14",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--14-0', 'visual.bbox.h') / 2 - (prop('nh-1-0.000-57-0', 'visual.bbox.y') + prop('nh-1-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.2) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-1-0.000-57-0', 'visual.bbox.x') - 0.5 * prop('nh-1-0.000-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--14-0', 'visual.bbox.x') + v - (prop('nh-1-0.000-57-0', 'visual.bbox.x') + 1.5 * prop('nh-1-0.000-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.color": [
+          "== 'rgb(80.0000%, 0.0000%, 0.0000%)'"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--12-0",
+      "description": "a alone, on the styled staff: the line at -12",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--12-0', 'visual.bbox.h') / 2 - (prop('nh-1-0.000-57-0', 'visual.bbox.y') + prop('nh-1-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.2) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-1-0.000-57-0', 'visual.bbox.x') - 0.5 * prop('nh-1-0.000-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--12-0', 'visual.bbox.x') + v - (prop('nh-1-0.000-57-0', 'visual.bbox.x') + 1.5 * prop('nh-1-0.000-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.color": [
+          "== 'rgb(80.0000%, 0.0000%, 0.0000%)'"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--10-0",
+      "description": "a alone, on the styled staff: the line at -10",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--10-0', 'visual.bbox.h') / 2 - (prop('nh-1-0.000-57-0', 'visual.bbox.y') + prop('nh-1-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.2) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-1-0.000-57-0', 'visual.bbox.x') - 0.5 * prop('nh-1-0.000-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--10-0', 'visual.bbox.x') + v - (prop('nh-1-0.000-57-0', 'visual.bbox.x') + 1.5 * prop('nh-1-0.000-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.color": [
+          "== 'rgb(80.0000%, 0.0000%, 0.0000%)'"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--14-1",
+      "description": "a run of two, on the styled staff: the line at -14, its height measured from the a alone on the same staff (nh-1-0.000-57-0, at the same pitch): nh-1-0.500-57-0 is on two staves, and which one prop() reads depends on drawing order",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--14-1', 'visual.bbox.h') / 2 - (prop('nh-1-0.000-57-0', 'visual.bbox.y') + prop('nh-1-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.2) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-1-0.500-57-0', 'visual.bbox.x') - 0.5 * prop('nh-1-0.500-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--14-1', 'visual.bbox.x') + v - (prop('nh-1-0.750-57-0', 'visual.bbox.x') + 1.5 * prop('nh-1-0.750-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.color": [
+          "== 'rgb(80.0000%, 0.0000%, 0.0000%)'"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--12-1",
+      "description": "a run of two, on the styled staff: the line at -12, its height measured from the a alone on the same staff (nh-1-0.000-57-0, at the same pitch): nh-1-0.500-57-0 is on two staves, and which one prop() reads depends on drawing order",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--12-1', 'visual.bbox.h') / 2 - (prop('nh-1-0.000-57-0', 'visual.bbox.y') + prop('nh-1-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.2) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-1-0.500-57-0', 'visual.bbox.x') - 0.5 * prop('nh-1-0.500-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--12-1', 'visual.bbox.x') + v - (prop('nh-1-0.750-57-0', 'visual.bbox.x') + 1.5 * prop('nh-1-0.750-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.color": [
+          "== 'rgb(80.0000%, 0.0000%, 0.0000%)'"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--10-1",
+      "description": "a run of two, on the styled staff: the line at -10, its height measured from the a alone on the same staff (nh-1-0.000-57-0, at the same pitch): nh-1-0.500-57-0 is on two staves, and which one prop() reads depends on drawing order",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--10-1', 'visual.bbox.h') / 2 - (prop('nh-1-0.000-57-0', 'visual.bbox.y') + prop('nh-1-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 0.875) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.2) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-1-0.500-57-0', 'visual.bbox.x') - 0.5 * prop('nh-1-0.500-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--10-1', 'visual.bbox.x') + v - (prop('nh-1-0.750-57-0', 'visual.bbox.x') + 1.5 * prop('nh-1-0.750-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.color": [
+          "== 'rgb(80.0000%, 0.0000%, 0.0000%)'"
+        ]
+      }
+    },
+    {
+      "_comment": "=== THE EXTENT RESERVED ==="
+    },
+    {
+      "id": "nh-1-0.000-72-0",
+      "description": "The staff under the lines sits 2.434 further from its upper staff than the same staff under the staff without them",
+      "expect": {
+        "visual.bbox.y": [
+          "abs((v - prop('nh-1-0.000-57-0', 'visual.bbox.y')) - (prop('nh-1-0.125-72-0', 'visual.bbox.y') - prop('nh-1-0.125-57-0', 'visual.bbox.y')) - 2.434) < 0.01"
+        ]
+      }
+    },
+    {
+      "id": "nh-1-0.000-72-0",
+      "description": "and its head clears the lowest line",
+      "expect": {
+        "visual.bbox.y": [
+          "v > prop('ll-cl-0--14-0', 'visual.bbox.y') + prop('ll-cl-0--14-0', 'visual.bbox.h')"
+        ]
+      }
+    }
+  ]
+}
