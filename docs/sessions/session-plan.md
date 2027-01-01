@@ -1887,3 +1887,179 @@ other suites' runners.
 ### Session 58: Release 1.14.0 (release: 1.14.0)
 
 The framework packs and publishes what is on the trunk.
+
+---
+
+## 1.15.0: used by hand or by an AI, and open to contributors (sessions 59–62)
+
+From the operator's consultation of 2027-01-01, held in the Trainer with a
+survey of the four repositories. The operator wants each of the four tools
+usable in two ways: by a person working in the application, and by an AI
+that works from published formats, documents and commands. And the four
+are to be a community's: people contribute, or clone them and make
+something better. What the survey found here: a score engraves from the
+command line with stock LilyPond, and the examples are good; but no
+command takes a notation and shows what it looks like
+(`tools/build_examples.py` engraves only the fixed examples, and
+overwrites the committed pictures with `--write`); the copy of the export
+spec here (`docs/CNB-LY-EXPORT-SPEC-v1_2.md`) leaves out more than twenty
+settings the README documents; the README's status says 1.10.0 where
+`version.json` says 1.14.0, and it is one page of 760 lines for the user
+and the maintainer alike; there is no guide for an AI, no CONTRIBUTING, no
+CI, and `AGENTS.md` tells a visitor's AI that it is the orchestrator.
+Proposed as **1.15.0**, a minor version: a tool and documents are added
+and nothing in `cnb/` changes. The toolkit's sessions 19–22, the
+Configurator's 116–123 and the Trainer's 141–146 are the same work in
+those repositories; session 60 here waits for the Configurator's session
+120, and the Trainer's session 143, the page that joins the four, waits
+for this release.
+
+### Session 59: A sample sheet for any notation
+
+**Why.** A designer, or an AI working for one, has a notation's
+LilyPond file and wants to see it: the scale, the accidentals, the
+chords, the clef and the key signatures, on one page, before engraving a
+piece. Today that takes writing a score by hand. The Configurator's
+`render --engrave` (its session 117) calls this. No release: session 62
+publishes.
+
+1. Register.
+2. **`tools/sample_sheet.py <notation.ly>`**, with `--out <folder>`
+   (default the ignored `out/sample-sheet/`), `--format png|svg|pdf`
+   (default `png`), `--lilypond-version` as the other tools take it, and
+   `--music <file.ily>` to engrave a piece of the designer's in place of
+   the built-in one. It writes a small score that includes the engine
+   and the notation, with the repository root on the include path, and
+   engraves it. The built-in sheet, `tools/sample-sheet-music.ily`,
+   shows: the chromatic scale over the notation's range, up and down
+   stems; each duration from the breve to the sixteenth, with a rest;
+   the intervals from a minor second to an octave as chords, and the
+   close ones in two voices; each key signature style the notation sets;
+   and eight bars of a tune. It prints the files it wrote, and exits 1
+   with LilyPond's own lines on an error or a `programming error`.
+   Nothing under `examples/` or `docs/images/` is written.
+3. **From MusicXML, in one command.** `--musicxml <file>` converts with
+   the `musicxml2ly` beside the chosen LilyPond, with the options
+   `tools/run_musicxml.py` uses, adds the notation's include, and
+   engraves it, so the README's four hand steps are one.
+4. The README's *Quick Start* gains the command, with the picture it
+   makes for Kite 4-369, in `docs/images/`.
+
+**Non-goals.** No change to the engine. No reading of the Configurator's
+JSON: its own command exports it. No comparison of the sheet with a
+golden: a picture is looked at.
+
+**Tests.** `tools/test_sample_sheet.py` (suite `engine-tooling`): the
+score it writes for each of `examples/notations/`, the arguments, the
+refusals. A new step in `engine-examples` and `engine-examples-2.26`
+engraves the sheet for each example notation and fails on an error line.
+Suites `engine-tooling`, `engine-examples` and `engine-examples-2.26`,
+whole.
+
+### Session 60: The guide for a person, the guide for an AI, one spec
+
+**Why.** The README serves the user and the maintainer on one page and
+its status is four versions old; the export spec kept here misleads
+whoever follows it; and an AI has no page written for it. Waits for the
+Configurator's session 120, which writes the one export spec. No
+release.
+
+1. Register.
+2. **The README, for the user.** It opens with what the engine is, the
+   two ways to use it, the three companions and the page on the
+   Trainer's site that joins the four; then *Requirements*, *Quick
+   Start* with the sample sheet, the walkthrough, and the reference
+   (*Configuration Model*, *Registration API*, *Engine Settings*). Its
+   status says the version `version.json` says, held by a test. What is
+   a maintainer's (the suites, the corpus gate, the goldens) moves to
+   `docs/maintaining.md`, linked, nothing lost. That a score outside the
+   repository needs `-I <the engine's folder>` is said where the first
+   score is engraved.
+3. **The export spec.** `docs/CNB-LY-EXPORT-SPEC-v1_2.md` becomes a
+   short page that names the one document in the Configurator's
+   repository (`docs/CNB-LY-EXPORT-SPEC.md` there, its address in full)
+   and says that the README's reference is the engine's own account of
+   what it reads. A test compares the settings the README's reference
+   names with those `cnb/` reads, so the reference cannot fall behind
+   again.
+4. **Using the engine with an AI**, `docs/using-with-ai.md`: what to
+   give the AI (the README's reference, `examples/README.md`, the
+   example scores and notations, this page, by their addresses); the
+   loop (get the notation's `.ly` from the Configurator's command or its
+   Export button; write the music as LilyPond, or convert MusicXML;
+   engrave with the command given in full for PNG, SVG and PDF; read
+   LilyPond's log; correct; look at the picture); what the engine does
+   not do yet, from the README's *Known limitations*; three prompts that
+   work (a sample sheet, a tune typed in, a MusicXML file), each run in
+   the session with its output kept under `examples/`; and that it is
+   tested on Windows, with what is known of the others.
+5. **`examples/README.md`** says for each score which notation, which
+   piece and which features it shows, and that the notations in
+   `examples/notations/` are the Configurator's exports of its reference
+   notations, with the address of each one's JSON there.
+
+**Non-goals.** No change to `cnb/`. No new example piece.
+
+**Tests.** `tools/test_docs.py` (suite `engine-tooling`): the status
+equals `version.json`; every link and picture in the README, the two
+guides and `examples/README.md` leads somewhere; every setting `cnb/`
+reads is named in the reference. Suites `engine-tooling`,
+`engine-examples` and `engine-examples-2.26`, whole.
+
+### Session 61: Contributing, CI, and version 1.15.0
+
+**Why.** Nothing tells a person how to contribute, that Dabbler is not
+needed to do so, or that the code may be cloned and taken elsewhere; no
+test runs on a pull request; and a visitor's AI that opens the
+repository reads `AGENTS.md` and takes itself for the orchestrator. No
+release: session 62 publishes.
+
+**Before it starts**, the operator: turns GitHub Discussions on for the
+repository; gives the address the Code of Conduct names for reports; and
+confirms or changes the rule for outside pull requests proposed in
+step 2.
+
+1. Register.
+2. **`CONTRIBUTING.md`.** How to set up (LilyPond 2.24 and 2.26, Python,
+   the `CNB_LILYPOND_X_Y` variables), run each suite, add a spec and
+   accept a changed baseline. That the engine's own code is CC0 1.0 and
+   how that stands beside LilyPond's GPL, as the README says it, so a
+   contribution is given to the public domain and anyone may clone the
+   code and build something else from it, with no permission asked. That
+   Dabbler, `AGENTS.md`, `dabbler.yaml` and `docs/sessions/` are the
+   maintainer's own way of working with AI and are needed by no
+   contributor. **Proposed rule for a pull request from outside:** it is
+   opened against `main`, CI runs the tooling suite, the maintainer runs
+   the LilyPond suites on both versions, reviews it and merges it
+   between sessions, and a change too large to review in one reading is
+   asked for in parts. Where to ask a question (Discussions) and report
+   a fault (Issues). A short map of `cnb/` for a newcomer.
+3. **`CODE_OF_CONDUCT.md`**, the Contributor Covenant 2.1, with the
+   operator's address for reports. **`SECURITY.md`**, short.
+4. **`.github/`**: issue forms for a fault (the LilyPond version, the
+   operating system, the notation and a small score) and for an idea; a
+   pull request template; and a workflow that runs the tooling suite on
+   every pull request and every push to `main`. The LilyPond suites stay
+   on the maintainer's machine, their goldens being engraved on Windows;
+   `CONTRIBUTING.md` says so.
+5. **`AGENTS.md`, outside the managed fence**, and `CLAUDE.md`'s tail: a
+   paragraph for an AI that was not started by Dabbler. It is not the
+   orchestrator; to engrave a score it reads `docs/using-with-ai.md`; to
+   contribute it reads `CONTRIBUTING.md`. The check is that
+   `dabbler bootstrap` leaves the paragraph where it is.
+6. **`CHANGELOG.md`** under 1.15.0: the sample sheet, the guides, the
+   spec's pointer and the community files, and that the engine engraves
+   as 1.14.0 does. `version.json` says 1.15.0.
+
+**Non-goals.** No change to `cnb/`. No GitHub Release page: a clone is
+how the engine is installed, and the README says so.
+
+**Tests.** The workflow's command is the suite's own, compared by a test
+with `dabbler.yaml`. Every suite, whole, as before a release.
+
+### Session 62: Release 1.15.0 (release: 1.15.0)
+
+The framework packs and publishes what is on the trunk.
+
+**After it:** the Configurator's `render --engrave` and the Trainer's
+session 143 may name this release.
