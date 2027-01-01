@@ -1281,9 +1281,9 @@
     {
       "number": 64,
       "title": "The Trainer as it is, in the README",
-      "status": "in-progress",
+      "status": "complete",
       "startedAt": "2027-01-01T13:57:06.829000-05:00",
-      "completedAt": null,
+      "completedAt": "2027-01-01T13:58:35.174000-05:00",
       "orchestrator": {
         "engine": "claude-code",
         "provider": "anthropic",
@@ -1300,11 +1300,18 @@
         "verifierModel": "mai-code-2",
         "verifierProvider": "microsoft",
         "transport": "copilot-cli"
+      },
+      "outcome": {
+        "finished": true,
+        "passed": true,
+        "approved": false,
+        "committed": "5b2948f3a2ca5890666d96cbcd34851d3c785c15",
+        "pushed": true
       }
     }
   ],
   "outsideCommits": {
-    "lookedAt": "a9f7a62aa83019ecb5afe545d0660e682d548653",
+    "lookedAt": "5b2948f3a2ca5890666d96cbcd34851d3c785c15",
     "commits": []
   }
 }
