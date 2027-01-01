@@ -2151,3 +2151,55 @@ versions would only repeat the file. Suite `engine-tooling`, whole.
 **After it:** the workflow is proved by its own run on the push to
 `main`, which comes after the session closes: that run passes and carries
 no Node.js warning.
+
+---
+
+## After 1.15.0: upkeep (session 64)
+
+From the operator's request of 2027-01-01, in a consult on his blog post
+about the four tools, on the day it went live with links that lead here.
+
+### Session 64: The Trainer as it is, in the README
+
+**Why.** The README's table of companions says that the Trainer "drills a
+student a bar or two at a time, above a piano keyboard or a mandolin
+fretboard". That was written before the Trainer's 1.0.0. At its 1.1.0 it
+teaches four instruments (mandolin, piano, soprano recorder and ukulele)
+and Touch, an instrument on the screen, through a training program, songs
+and a teacher's own programs. The sentence under the table calls
+`https://notationtrainer.darndestdabbler.org/guide/` the guide that joins
+the four tools; the page there that does so is
+`https://notationtrainer.darndestdabbler.org/guide/make-your-own.html`,
+*Make your own notation and lessons*. No release: nothing a user of the
+engine receives changes, and the next release carries the words.
+
+1. Register.
+2. **The Trainer's row.** Read the Trainer's `README.md`, in its
+   repository beside this one or on GitHub, for what it does now. The row
+   says it in one sentence that names no count of instruments or
+   notations, so it does not go out of date at the Trainer's next release.
+   Proposed: "An app for the phone and the web that reads the same
+   configuration and teaches a student to play from the notation on their
+   own instrument: each bar is heard and then played, with the fingering
+   shown on a picture of the instrument."
+3. **The guide's link.** The sentence under the table links *Make your own
+   notation and lessons* at its own address, as the page that takes a
+   reader through the four tools; the guide's front page may stay linked
+   beside it, as the Trainer's guide.
+4. **The same words elsewhere.** Look through `README.md`,
+   `CONTRIBUTING.md`, `docs/using-with-ai.md`, `docs/maintaining.md` and
+   `examples/README.md` for another description of the Trainer, and bring
+   each into line with the row. *How the four tools fit together* says
+   only that the Trainer reads the same configuration, which holds.
+
+**Non-goals.** No change to `cnb/`, to the tools or to any test's
+baseline. No change to what the README says of the engine, the
+Configurator or the Toolkit. No changelog entry and no new version.
+Nothing is written in the Trainer's repository.
+
+**Tests.** `tools/test_docs.py` already holds the README's links and
+headings; no new test, since one that named the row's words would only
+repeat the file. Suite `engine-tooling`, whole.
+
+**After it:** the operator opens the README on GitHub and follows the
+guide's link to the page with the four tools.
