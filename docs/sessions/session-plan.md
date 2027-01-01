@@ -2020,31 +2020,69 @@ confirms or changes the rule for outside pull requests proposed in
 step 2.
 
 1. Register.
-2. **`CONTRIBUTING.md`.** How to set up (LilyPond 2.24 and 2.26, Python,
-   the `CNB_LILYPOND_X_Y` variables), run each suite, add a spec and
-   accept a changed baseline. That the engine's own code is CC0 1.0 and
-   how that stands beside LilyPond's GPL, as the README says it, so a
-   contribution is given to the public domain and anyone may clone the
-   code and build something else from it, with no permission asked.
-   **How the maintainer would have the work done**, from the operator's
-   consultation of 2027-01-01: the maintainer strongly prefers that a
-   contributor work with dabbler-ai-orchestration
-   (`https://github.com/darndestdabbler/dabbler-ai-orchestration`), or
-   with something equivalent, which is anything that ensures three
-   things: that all work is cross-verified by another AI agent, one
-   that did not write it; that all work is covered by automated tests;
-   and that all work is sufficiently documented. It is a strong
-   preference and not a condition: a pull request made another way is
-   still read. `AGENTS.md`, `dabbler.yaml` and `docs/sessions/` are how
-   this repository is set up for it. The maintainer is happy to help
-   any developer get started with dabbler-ai-orchestration, and the
-   page says where to ask (Discussions).
-   **Proposed rule for a pull request from outside:** it is
-   opened against `main`, CI runs the tooling suite, the maintainer runs
-   the LilyPond suites on both versions, reviews it and merges it
-   between sessions, and a change too large to review in one reading is
-   asked for in parts. Where to ask a question (Discussions) and report
-   a fault (Issues). A short map of `cnb/` for a newcomer.
+2. **`CONTRIBUTING.md`, modelled on the Music Glyph Toolkit's**
+   (`CONTRIBUTING.md` in
+   `https://github.com/darndestdabbler/inkscape-music-glyph-toolkit`,
+   beside this repository as `../inkscape-music-glyph-toolkit`), from
+   the operator's consultations of 2027-01-01: the same opening
+   sentence of what the page says, the same linked list of its
+   sections, and the same sections in the same order, each written for
+   this engine. Where the toolkit's wording fits, it is kept, so the
+   two pages read as one maintainer's.
+   - **Where to ask, and where to report.** A question, or help getting
+     started: Discussions. A fault or an idea: an issue, and a fault
+     says which LilyPond version, which operating system, which
+     notation, and a small score that shows it. A security fault:
+     privately, as `SECURITY.md` says. Everyone keeps the Code of
+     Conduct.
+   - **The licence: CC0 1.0.** A contribution is given to the public
+     domain; anyone may clone the code and build something else from
+     it, with no permission asked and none needed, and a fork does not
+     have to come back. How that stands beside LilyPond's GPL, as the
+     README says it, in the place of the toolkit's note on `inkex`.
+   - **Setting up.** LilyPond 2.24 and 2.26, Python, git, the clone,
+     and the `CNB_LILYPOND_X_Y` variables that say where each LilyPond
+     is.
+   - **Running the tests.** A table of every suite `dabbler.yaml`
+     names under `testing.suites`: the suite, what it covers, and its
+     command. It says which one CI runs (`engine-tooling`) and that the
+     LilyPond suites are run on the maintainer's machine, their goldens
+     being engraved on Windows, so a contributor runs what their own
+     LilyPond allows and the maintainer runs the rest. A test holds the
+     table to `dabbler.yaml`.
+   - **Adding a test.** A tool's tests are in the file named after it
+     (`tools/sample_sheet.py`, `tools/test_sample_sheet.py`); a new
+     function gets a test there, a changed one has its tests updated, a
+     removed one takes its tests with it. How to add a spec, and how to
+     accept a changed baseline when the change to the engraving is
+     meant. A spec is not named with a number suffix beside another of
+     the same name.
+   - **How the maintainer would have the work done.** The maintainer
+     **strongly prefers** that a contributor work with
+     dabbler-ai-orchestration
+     (`https://github.com/darndestdabbler/dabbler-ai-orchestration`), or
+     with something equivalent, which is anything that ensures three
+     things, set out as the toolkit's page numbers them: that all work
+     is cross-verified by another AI agent, one that did not write it;
+     that all work is covered by automated tests; and that all work is
+     sufficiently documented, for the person who uses the engine and
+     for the next person who changes it. `AGENTS.md`, `dabbler.yaml` and
+     `docs/sessions/` are how this repository is already set up for it.
+     It is a strong preference and not a condition: a pull request made
+     another way is still read. The maintainer is happy to help any
+     developer get started with dabbler-ai-orchestration, and the page
+     says where to ask (Discussions).
+   - **A pull request from outside**, the **proposed rule**: it is
+     opened against `main`, and the template asks how the change was
+     cross-verified, which tests cover it and what documents it; CI
+     runs the tooling suite, and the maintainer runs the LilyPond suites
+     on both versions; the maintainer reviews it and merges it between
+     sessions, never in the middle of one; and a change too large to
+     review in one reading is asked for in parts. A change to what the
+     engine engraves also says so in `CHANGELOG.md` and in the README's
+     reference.
+   - **A short map of `cnb/`** for a newcomer, last: the one section
+     the toolkit's page has no counterpart for.
 3. **`CODE_OF_CONDUCT.md`**, the Contributor Covenant 2.1, with the
    operator's address for reports. **`SECURITY.md`**, short.
 4. **`.github/`**: issue forms for a fault (the LilyPond version, the
@@ -2069,7 +2107,8 @@ step 2.
 how the engine is installed, and the README says so.
 
 **Tests.** The workflow's command is the suite's own, compared by a test
-with `dabbler.yaml`. Every suite, whole, as before a release.
+with `dabbler.yaml`, and so are the suites and commands in
+`CONTRIBUTING.md`'s table. Every suite, whole, as before a release.
 
 ### Session 62: Release 1.15.0 (release: 1.15.0)
 
