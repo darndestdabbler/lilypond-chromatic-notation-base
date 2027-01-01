@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 059 transcript</title>
+<style>
+:root {
+  --page: #ffffff;
+  --ink: #1f1f1f;
+  --faint: #e4e4e4;
+  --panel: #f6f6f6;
+  --tone-milestone: #2a5db0;
+  --tone-good: #256029;
+  --tone-warn: #8a6100;
+  --tone-bad: #a31515;
+  --tone-muted: #6b6b6b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #1e1e1e;
+    --ink: #d4d4d4;
+    --faint: #3a3a3a;
+    --panel: #252526;
+  --tone-milestone: #3874db;
+  --tone-good: #54a33b;
+  --tone-warn: #b79427;
+  --tone-bad: #f14c4c;
+  --tone-muted: #8c8c8c;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px 16px 64px;
+  background: var(--page);
+  color: var(--ink);
+  font: 14px/1.6 ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+}
+main { max-width: 68rem; margin: 0 auto; }
+h1 { font-size: 1.4rem; margin: 0 0 .25rem; }
+h2 { font-size: 1.05rem; margin: 2.5rem 0 .75rem; border-bottom: 1px solid var(--faint); padding-bottom: .3rem; }
+.stamp { color: var(--tone-muted); font-size: .85rem; margin: 0 0 .25rem; }
+.mono, pre, code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+.lines { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13px; }
+.line { white-space: pre-wrap; word-break: break-word; padding-left: 10.5ch; text-indent: -10.5ch; }
+.at { color: var(--tone-muted); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid var(--faint); vertical-align: top; }
+th { color: var(--tone-muted); font-weight: 600; }
+details { margin: .5rem 0; }
+summary { cursor: pointer; }
+td details { margin: 0; }
+tr:has(details:not([open])) + tr.findings { display: none; }
+tr.findings > td { padding: 0 0 .5rem 1.5rem; }
+pre { background: var(--panel); padding: .75rem; overflow-x: auto; white-space: pre-wrap; word-break: break-word; font-size: 12.5px; }
+.stop, .cancelled { border-left: 3px solid var(--tone-bad); background: var(--panel); padding: .6rem .9rem; }
+.milestone { color: var(--tone-milestone); }
+.good { color: var(--tone-good); }
+.warn { color: var(--tone-warn); }
+.bad { color: var(--tone-bad); }
+.muted { color: var(--tone-muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Session 059 transcript</h1>
+<p class="stamp">Rendered 2027-01-01T10:06:45.314Z by dabbler-ai-router 4.3.0 at e2136800c58f1d3137481aaece929d18f67e7902.</p>
+<p class="stamp">Engine cli, last phase <span class="milestone">log</span>, started 2027-01-01T04:34:06.556-05:00.</p>
+<h2>Session Plan</h2>
+<h3>Session 59: A sample sheet for any notation</h3>
+<p><strong>Why.</strong> A designer, or an AI working for one, has a notation's LilyPond file and wants to see it: the scale, the accidentals, the chords, the clef and the key signatures, on one page, before engraving a piece. Today that takes writing a score by hand. The Configurator's <code>render --engrave</code> (its session 117) calls this. No release: session 62 publishes.</p>
+<ol><li>Register.</li><li>**<code>tools/sample_sheet.py &lt;notation.ly&gt;</code>**, with <code>--out &lt;folder&gt;</code> (default the ignored <code>out/sample-sheet/</code>), <code>--format png|svg|pdf</code> (default <code>png</code>), <code>--lilypond-version</code> as the other tools take it, and <code>--music &lt;file.ily&gt;</code> to engrave a piece of the designer's in place of the built-in one. It writes a small score that includes the engine and the notation, with the repository root on the include path, and engraves it. The built-in sheet, <code>tools/sample-sheet-music.ily</code>, shows: the chromatic scale over the notation's range, up and down stems; each duration from the breve to the sixteenth, with a rest; the intervals from a minor second to an octave as chords, and the close ones in two voices; each key signature style the notation sets; and eight bars of a tune. It prints the files it wrote, and exits 1 with LilyPond's own lines on an error or a <code>programming error</code>. Nothing under <code>examples/</code> or <code>docs/images/</code> is written.</li><li><strong>From MusicXML, in one command.</strong> <code>--musicxml &lt;file&gt;</code> converts with the <code>musicxml2ly</code> beside the chosen LilyPond, with the options <code>tools/run_musicxml.py</code> uses, adds the notation's include, and engraves it, so the README's four hand steps are one.</li><li>The README's *Quick Start* gains the command, with the picture it makes for Kite 4-369, in <code>docs/images/</code>.</li></ol>
+<p><strong>Non-goals.</strong> No change to the engine. No reading of the Configurator's JSON: its own command exports it. No comparison of the sheet with a golden: a picture is looked at.</p>
+<p><strong>Tests.</strong> <code>tools/test_sample_sheet.py</code> (suite <code>engine-tooling</code>): the score it writes for each of <code>examples/notations/</code>, the arguments, the refusals. A new step in <code>engine-examples</code> and <code>engine-examples-2.26</code> engraves the sheet for each example notation and fails on an error line. Suites <code>engine-tooling</code>, <code>engine-examples</code> and <code>engine-examples-2.26</code>, whole.</p>
+<h2>Work Plan</h2>
+<p>Add tools/sample_sheet.py, one command that engraves a sample sheet for any notation's LilyPond file: a built-in page (tools/sample-sheet-music.ily: the chromatic scale over the notation's range with up and down stems, each duration from breve to sixteenth with a rest, the intervals as chords and the close ones in two voices, key signatures in the style the notation sets, eight bars of a tune), a designer's own music with --music, or a MusicXML file with --musicxml, converted as tools/run_musicxml.py converts. It writes PNG, SVG or PDF to an ignored folder, prints the files written, and exits 1 with LilyPond's own lines on an error. The example suites engrave the sheet for each example notation on LilyPond 2.24 and 2.26, and the README's Quick Start shows the command and its Kite 4-369 picture. The engine itself does not change.</p>
+<p>Landed <a href="https://github.com/darndestdabbler/lilypond-chromatic-notation-base/commit/29ef8d7fc8861035fbee67baa5bad8d4b47e7954"><code>29ef8d7fc8861035fbee67baa5bad8d4b47e7954</code></a>.</p>
+<table>
+<tr><th>Step</th><th>Ask</th><th>Files</th><th>Reported</th></tr>
+<tr><td>Sample sheet</td><td><p>Write tools/sample-sheet-music.ily (the built-in sheet) and tools/sample_sheet.py with &lt;notation.ly&gt;, --out, --format png|svg|pdf, --lilypond-version and --music: it writes a small score including the notation (which includes the engine) and the music, engraves it with the repository root on the include path, prints the files written, and exits 1 with LilyPond's own lines on an error or programming error; it refuses missing files and an --out under examples/ or docs/images/. Write tools/test_sample_sheet.py for the score written for each of examples/notations/, the arguments and the refusals. Engrave the four example notations on both LilyPond versions and look at the pictures.</p></td><td><span class="mono">tools/run_musicxml.py</span><br><span class="mono">tools/sample-sheet-music.ily</span><br><span class="mono">tools/sample_sheet.py</span><br><span class="mono">tools/test_sample_sheet.py</span></td><td>done</td></tr>
+<tr><td>From musicxml</td><td><p>Add --musicxml &lt;file&gt; to tools/sample_sheet.py: convert with the musicxml2ly beside the chosen LilyPond and run_musicxml.py's options, add the notation's include in place of the Kite one (run_musicxml.py's convert and add_include take the include line, Kite's by default), and engrave. It excludes --music. Add tests to tools/test_sample_sheet.py and tools/test_run_musicxml.py, and run it on a file of tests/musicxml/.</p></td><td><span class="mono">tools/run_musicxml.py</span><br><span class="mono">tools/sample_sheet.py</span><br><span class="mono">tools/test_run_musicxml.py</span><br><span class="mono">tools/test_sample_sheet.py</span></td><td>done</td></tr>
+<tr><td>Examples suite</td><td><p>Make tools/build_examples.py also engrave the sample sheet for each examples/notations/*.ly into its ignored output folder and fail on an error line, with its tests in tools/test_build_examples.py; in dabbler.yaml add the sample sheet's two files to what engine-examples and engine-examples-2.26 cover, and say so in the comment there. Run it on both versions.</p></td><td><span class="mono">dabbler.yaml</span><br><span class="mono">tools/build_examples.py</span><br><span class="mono">tools/test_build_examples.py</span></td><td>done</td></tr>
+<tr><td>Readme</td><td><p>Add the command to the README's Quick Start with the picture it makes for Kite 4-369, saved as docs/images/sample-sheet-kite-4-369.png, name the --musicxml form in Starting from MusicXML, and bring the README's Project Structure and Example scores sections up to date with the new tool and suite step.</p></td><td><span class="mono">README.md</span><br><span class="mono">docs/images/sample-sheet-kite-4-369.png</span></td><td>done</td></tr>
+</table>
+<h2>What the framework said</h2>
+<div class="lines"><div class="line"><span class="at">[09:34:06]</span> <span class="muted">run-started</span> session=059 mode=pull model=claude-opus-5-6 effort=engine default context_size=engine default</div>
+<div class="line"><span class="at">[09:34:09]</span> <span class="muted">instruction-issued</span> seq=1 kind=step step=plan</div>
+<div class="line"><span class="at">[09:37:17]</span> <span class="muted">run-resumed</span> session=059 phase=<span class="milestone">plan</span> mode=pull</div>
+<div class="line"><span class="at">[09:37:17]</span> <span class="muted">answer-taken</span> seq=1 steps=4</div>
+<div class="line"><span class="at">[09:37:18]</span> <span class="muted">plan-accepted</span> steps=[&quot;sample-sheet&quot;,&quot;from-musicxml&quot;,&quot;examples-suite&quot;,&quot;readme&quot;]</div>
+<div class="line"><span class="at">[09:37:18]</span> <span class="milestone">phase</span> phase=<span class="milestone">work</span></div>
+<div class="line"><span class="at">[09:37:18]</span> <span class="muted">instruction-issued</span> seq=2 kind=step step=sample-sheet</div>
+<div class="line"><span class="at">[09:39:45]</span> <span class="muted">run-resumed</span> session=059 phase=<span class="milestone">work</span> mode=pull</div>
+<div class="line"><span class="at">[09:39:45]</span> <span class="muted">answer-taken</span> seq=2 step=sample-sheet status=done notes=sample_sheet.py and its built-in sheet written; engraved for the four example notations on 2.24 and 2.26 without an error line and looked at; run_musicxml.py's _run is now run, which the tool shares</div>
+<div class="line"><span class="at">[09:39:46]</span> <span class="muted">report-accepted</span> seq=2 step=sample-sheet files=[&quot;tools/run_musicxml.py&quot;,&quot;tools/sample-sheet-music.ily&quot;,&quot;tools/sample_sheet.py&quot;,&quot;tools/test_sample_sheet.py&quot;] notes=sample_sheet.py and its built-in sheet written; engraved for the four example notations on 2.24 and 2.26 without an error line and looked at; run_musicxml.py's _run is now run, which the tool shares</div>
+<div class="line"><span class="at">[09:39:46]</span> <span class="muted">instruction-issued</span> seq=3 kind=step step=from-musicxml</div>
+<div class="line"><span class="at">[09:42:07]</span> <span class="muted">run-resumed</span> session=059 phase=<span class="milestone">work</span> mode=pull</div>
+<div class="line"><span class="at">[09:42:07]</span> <span class="muted">answer-taken</span> seq=3 step=from-musicxml status=done notes=The musicxml option converts with musicxml2ly beside the chosen LilyPond and the notation's own include; run on a smoke file on 2.24 and 2.26, on a compressed .mxl, and on a file musicxml2ly 2.24 cannot convert (exit 1 with its error); the 2.24 MusicXML tier still passes 71 of 71</div>
+<div class="line"><span class="at">[09:42:08]</span> <span class="muted">report-accepted</span> seq=3 step=from-musicxml files=[&quot;tools/run_musicxml.py&quot;,&quot;tools/sample_sheet.py&quot;,&quot;tools/test_run_musicxml.py&quot;,&quot;tools/test_sample_sheet.py&quot;] notes=The musicxml option converts with musicxml2ly beside the chosen LilyPond and the notation's own include; run on a smoke file on 2.24 and 2.26, on a compressed .mxl, and on a file musicxml2ly 2.24 cannot convert (exit 1 with its error); the 2.24 MusicXML tier still passes 71 of 71</div>
+<div class="line"><span class="at">[09:42:08]</span> <span class="muted">instruction-issued</span> seq=4 kind=step step=examples-suite</div>
+<div class="line"><span class="at">[09:43:07]</span> <span class="muted">run-resumed</span> session=059 phase=<span class="milestone">work</span> mode=pull</div>
+<div class="line"><span class="at">[09:43:07]</span> <span class="muted">answer-taken</span> seq=4 step=examples-suite status=done notes=build_examples.py engraves the sample sheet for each example notation after the scores; 12 of 12 pass on 2.24 and on 2.26; dabbler.yaml covers the two new files in both suites</div>
+<div class="line"><span class="at">[09:43:08]</span> <span class="muted">report-accepted</span> seq=4 step=examples-suite files=[&quot;dabbler.yaml&quot;,&quot;tools/build_examples.py&quot;,&quot;tools/test_build_examples.py&quot;] notes=build_examples.py engraves the sample sheet for each example notation after the scores; 12 of 12 pass on 2.24 and on 2.26; dabbler.yaml covers the two new files in both suites</div>
+<div class="line"><span class="at">[09:43:08]</span> <span class="muted">instruction-issued</span> seq=5 kind=step step=readme</div>
+<div class="line"><span class="at">[09:43:31]</span> <span class="muted">run-resumed</span> session=059 phase=<span class="milestone">work</span> mode=pull</div>
+<div class="line"><span class="at">[09:43:31]</span> <span class="muted">answer-taken</span> seq=5 step=readme status=done notes=Quick Start shows the command, its options and the Kite 4-369 picture (LilyPond 2.24.2); Starting from MusicXML gives the one-command form; the suites table, Example scores and Project Structure name the new tool; the documented commands were run</div>
+<div class="line"><span class="at">[09:43:32]</span> <span class="muted">report-accepted</span> seq=5 step=readme files=[&quot;README.md&quot;,&quot;docs/images/sample-sheet-kite-4-369.png&quot;] notes=Quick Start shows the command, its options and the Kite 4-369 picture (LilyPond 2.24.2); Starting from MusicXML gives the one-command form; the suites table, Example scores and Project Structure name the new tool; the documented commands were run</div>
+<div class="line"><span class="at">[09:43:32]</span> <span class="milestone">phase</span> phase=<span class="milestone">preverify</span></div>
+<div class="line"><span class="at">[09:43:32]</span> <span class="milestone">phase</span> phase=<span class="milestone">verify</span></div>
+<div class="line"><span class="at">[09:43:33]</span> <span class="muted">job-started</span> name=verification pid=67632 log=.dabbler/runs/s59/driver/jobs/verification.log</div>
+<div class="line"><span class="at">[09:45:13]</span> <span class="muted">job-finished</span> name=verification exit=<span class="bad">4</span> log=.dabbler/runs/s59/driver/jobs/verification.log</div>
+<div class="line"><span class="at">[09:45:13]</span> <span class="muted">verification-blocking</span></div>
+<div class="line"><span class="at">[09:45:13]</span> <span class="milestone">phase</span> phase=<span class="milestone">dispositions</span></div>
+<div class="line"><span class="at">[09:45:13]</span> <span class="muted">instruction-issued</span> seq=6 kind=rejection reasons=1</div>
+<div class="line"><span class="at">[09:45:38]</span> <span class="muted">run-resumed</span> session=059 phase=<span class="milestone">dispositions</span> mode=pull</div>
+<div class="line"><span class="at">[09:45:38]</span> <span class="muted">answer-taken</span> seq=6 round=1 dispositions=1</div>
+<div class="line"><span class="at">[09:45:38]</span> <span class="muted">dispute-recorded</span> round=1 finding=0</div>
+<div class="line"><span class="at">[09:45:38]</span> <span class="muted">dispositions-accepted</span> round=1 fix=[] reject=[0] answers=[{&quot;finding&quot;:0,&quot;action&quot;:&quot;reject&quot;,&quot;reason&quot;:&quot;The premise is false: LilyPond evaluates an embedded bare pitch to a pitch, not to music. (ly:pitch? #{ c'' #}) with no duration prints #t, run on 2.24.2 and on 2.26.0. The non-none path is also engraved already: examples/notations/oval-4-369.ly sets no cnb:keysig-style, so it keeps the engine's default 'chord, and its sample sheet, looked at on both versions, shows all twelve major key signatures each with its tonic note. The automated real-engraving check the finding asks for exists: build_examples.py (suites engine-examples and engine-examples-2.26) engraves that notation's sheet and fails on any error line, and it passed 12 of 12 on both versions. A wrong type given to \\key is an error line, so it would fail there.&quot;}]</div>
+<div class="line"><span class="at">[09:45:38]</span> <span class="milestone">phase</span> phase=<span class="milestone">verify</span></div>
+<div class="line"><span class="at">[09:45:38]</span> <span class="muted">job-started</span> name=verification pid=70140 log=.dabbler/runs/s59/driver/jobs/verification.log</div>
+<div class="line"><span class="at">[09:46:41]</span> <span class="muted">job-finished</span> name=verification exit=<span class="good">0</span> log=.dabbler/runs/s59/driver/jobs/verification.log</div>
+<div class="line"><span class="at">[09:46:41]</span> <span class="muted">verification-passed</span></div>
+<div class="line"><span class="at">[09:46:41]</span> <span class="milestone">phase</span> phase=<span class="milestone">run-of-record</span></div>
+<div class="line"><span class="at">[09:46:45]</span> <span class="muted">run-of-record</span> suite=engine-integration stage=final-full why=engine-integration declares whole_at_close command=python tools/run_tests.py --lilypond-version 2.24</div>
+<div class="line"><span class="at">[09:46:45]</span> <span class="muted">job-started</span> name=run of record: engine-integration pid=70112 log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-integration.log usual=2:42</div>
+<div class="line"><span class="at">[09:50:37]</span> <span class="muted">job-finished</span> name=run of record: engine-integration exit=<span class="good">0</span> log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-integration.log</div>
+<div class="line"><span class="at">[09:50:37]</span> <span class="muted">run-of-record</span> suite=engine-unit stage=final-full why=engine-unit declares whole_at_close command=python tools/run_unit.py --lilypond-version 2.24</div>
+<div class="line"><span class="at">[09:50:37]</span> <span class="muted">job-started</span> name=run of record: engine-unit pid=38468 log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-unit.log usual=0:11</div>
+<div class="line"><span class="at">[09:50:39]</span> <span class="muted">job-finished</span> name=run of record: engine-unit exit=<span class="good">0</span> log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-unit.log</div>
+<div class="line"><span class="at">[09:50:39]</span> <span class="muted">run-of-record</span> suite=engine-integration-2.26 stage=final-full why=engine-integration-2.26 declares whole_at_close command=python tools/run_tests.py --lilypond-version 2.26</div>
+<div class="line"><span class="at">[09:50:39]</span> <span class="muted">job-started</span> name=run of record: engine-integration-2.26 pid=74160 log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-integration-2-26.log usual=2:09</div>
+<div class="line"><span class="at">[09:52:38]</span> <span class="muted">job-finished</span> name=run of record: engine-integration-2.26 exit=<span class="good">0</span> log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-integration-2-26.log</div>
+<div class="line"><span class="at">[09:52:38]</span> <span class="muted">run-of-record</span> suite=engine-unit-2.26 stage=final-full why=engine-unit-2.26 declares whole_at_close command=python tools/run_unit.py --lilypond-version 2.26</div>
+<div class="line"><span class="at">[09:52:38]</span> <span class="muted">job-started</span> name=run of record: engine-unit-2.26 pid=13852 log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-unit-2-26.log usual=0:13</div>
+<div class="line"><span class="at">[09:52:46]</span> <span class="muted">job-finished</span> name=run of record: engine-unit-2.26 exit=<span class="good">0</span> log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-unit-2-26.log</div>
+<div class="line"><span class="at">[09:52:46]</span> <span class="muted">run-of-record</span> suite=engine-musicxml stage=final-full why=engine-musicxml declares whole_at_close command=python tools/run_musicxml.py --lilypond-version 2.24</div>
+<div class="line"><span class="at">[09:52:46]</span> <span class="muted">job-started</span> name=run of record: engine-musicxml pid=33316 log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-musicxml.log usual=6:51</div>
+<div class="line"><span class="at">[09:55:12]</span> <span class="muted">job-finished</span> name=run of record: engine-musicxml exit=<span class="good">0</span> log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-musicxml.log</div>
+<div class="line"><span class="at">[09:55:12]</span> <span class="muted">run-of-record</span> suite=engine-musicxml-2.26 stage=final-full why=engine-musicxml-2.26 declares whole_at_close command=python tools/run_musicxml.py --lilypond-version 2.26</div>
+<div class="line"><span class="at">[09:55:12]</span> <span class="muted">job-started</span> name=run of record: engine-musicxml-2.26 pid=13192 log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-musicxml-2-26.log usual=3:34</div>
+<div class="line"><span class="at">[09:56:36]</span> <span class="muted">job-finished</span> name=run of record: engine-musicxml-2.26 exit=<span class="good">0</span> log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-musicxml-2-26.log</div>
+<div class="line"><span class="at">[09:56:36]</span> <span class="muted">run-of-record</span> suite=engine-examples stage=final-full why=engine-examples declares whole_at_close command=python tools/build_examples.py --lilypond-version 2.24</div>
+<div class="line"><span class="at">[09:56:36]</span> <span class="muted">job-started</span> name=run of record: engine-examples pid=69004 log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-examples.log usual=0:39</div>
+<div class="line"><span class="at">[09:56:52]</span> <span class="muted">job-finished</span> name=run of record: engine-examples exit=<span class="good">0</span> log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-examples.log</div>
+<div class="line"><span class="at">[09:56:52]</span> <span class="muted">run-of-record</span> suite=engine-examples-2.26 stage=final-full why=engine-examples-2.26 declares whole_at_close command=python tools/build_examples.py --lilypond-version 2.26</div>
+<div class="line"><span class="at">[09:56:52]</span> <span class="muted">job-started</span> name=run of record: engine-examples-2.26 pid=36060 log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-examples-2-26.log usual=0:31</div>
+<div class="line"><span class="at">[09:57:05]</span> <span class="muted">job-finished</span> name=run of record: engine-examples-2.26 exit=<span class="bad">1</span> log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-examples-2-26.log</div>
+<div class="line"><span class="at">[09:57:05]</span> <span class="muted">tests-failed</span> command=python tools/build_examples.py --lilypond-version 2.26</div>
+<div class="line"><span class="at">[09:57:05]</span> <span class="muted">instruction-issued</span> seq=7 kind=step step=fix-run-of-record</div>
+<div class="line"><span class="at">[09:59:10]</span> <span class="muted">run-resumed</span> session=059 phase=<span class="milestone">run-of-record</span> mode=pull</div>
+<div class="line"><span class="at">[09:59:10]</span> <span class="muted">answer-taken</span> seq=7 step=fix-run-of-record status=done notes=LilyPond 2.26.0 ended with an access violation (3221225477) on one sheet, the rare Windows crash run_tests.py already retries once; it did not recur in 35 runs of that sheet on 2.26 nor in 209 runs in all, so its cause is not identified in the tree. sample_sheet.py now retries such an exit once, saying so on stderr, and a second one fails; 12 of 12 pass on both versions</div>
+<div class="line"><span class="at">[09:59:11]</span> <span class="muted">report-accepted</span> seq=7 step=fix-run-of-record files=[&quot;tools/run_tests.py&quot;,&quot;tools/sample_sheet.py&quot;,&quot;tools/test_sample_sheet.py&quot;] notes=LilyPond 2.26.0 ended with an access violation (3221225477) on one sheet, the rare Windows crash run_tests.py already retries once; it did not recur in 35 runs of that sheet on 2.26 nor in 209 runs in all, so its cause is not identified in the tree. sample_sheet.py now retries such an exit once, saying so on stderr, and a second one fails; 12 of 12 pass on both versions</div>
+<div class="line"><span class="at">[09:59:11]</span> <span class="milestone">phase</span> phase=<span class="milestone">preverify</span></div>
+<div class="line"><span class="at">[09:59:11]</span> <span class="milestone">phase</span> phase=<span class="milestone">verify</span></div>
+<div class="line"><span class="at">[09:59:11]</span> <span class="muted">job-started</span> name=verification pid=59168 log=.dabbler/runs/s59/driver/jobs/verification.log</div>
+<div class="line"><span class="at">[10:00:03]</span> <span class="muted">job-finished</span> name=verification exit=<span class="good">0</span> log=.dabbler/runs/s59/driver/jobs/verification.log</div>
+<div class="line"><span class="at">[10:00:03]</span> <span class="muted">verification-passed</span></div>
+<div class="line"><span class="at">[10:00:03]</span> <span class="milestone">phase</span> phase=<span class="milestone">run-of-record</span></div>
+<div class="line"><span class="at">[10:00:04]</span> <span class="muted">run-of-record</span> suite=engine-integration stage=final-full why=engine-integration declares whole_at_close command=python tools/run_tests.py --lilypond-version 2.24</div>
+<div class="line"><span class="at">[10:00:04]</span> <span class="muted">job-started</span> name=run of record: engine-integration pid=48468 log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-integration.log usual=3:49</div>
+<div class="line"><span class="at">[10:02:36]</span> <span class="muted">job-finished</span> name=run of record: engine-integration exit=<span class="good">0</span> log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-integration.log</div>
+<div class="line"><span class="at">[10:02:36]</span> <span class="muted">run-of-record</span> suite=engine-unit stage=final-full why=engine-unit declares whole_at_close command=python tools/run_unit.py --lilypond-version 2.24</div>
+<div class="line"><span class="at">[10:02:36]</span> <span class="muted">job-started</span> name=run of record: engine-unit pid=38320 log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-unit.log usual=0:01</div>
+<div class="line"><span class="at">[10:02:38]</span> <span class="muted">job-finished</span> name=run of record: engine-unit exit=<span class="good">0</span> log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-unit.log</div>
+<div class="line"><span class="at">[10:02:38]</span> <span class="muted">run-of-record</span> suite=engine-integration-2.26 stage=final-full why=engine-integration-2.26 declares whole_at_close command=python tools/run_tests.py --lilypond-version 2.26</div>
+<div class="line"><span class="at">[10:02:38]</span> <span class="muted">job-started</span> name=run of record: engine-integration-2.26 pid=28020 log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-integration-2-26.log usual=1:56</div>
+<div class="line"><span class="at">[10:04:04]</span> <span class="muted">job-finished</span> name=run of record: engine-integration-2.26 exit=<span class="good">0</span> log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-integration-2-26.log</div>
+<div class="line"><span class="at">[10:04:04]</span> <span class="muted">run-of-record</span> suite=engine-unit-2.26 stage=final-full why=engine-unit-2.26 declares whole_at_close command=python tools/run_unit.py --lilypond-version 2.26</div>
+<div class="line"><span class="at">[10:04:04]</span> <span class="muted">job-started</span> name=run of record: engine-unit-2.26 pid=46628 log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-unit-2-26.log usual=0:05</div>
+<div class="line"><span class="at">[10:04:05]</span> <span class="muted">job-finished</span> name=run of record: engine-unit-2.26 exit=<span class="good">0</span> log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-unit-2-26.log</div>
+<div class="line"><span class="at">[10:04:06]</span> <span class="muted">run-of-record</span> suite=engine-musicxml stage=final-full why=engine-musicxml declares whole_at_close command=python tools/run_musicxml.py --lilypond-version 2.24</div>
+<div class="line"><span class="at">[10:04:06]</span> <span class="muted">job-started</span> name=run of record: engine-musicxml pid=34852 log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-musicxml.log usual=2:23</div>
+<div class="line"><span class="at">[10:05:11]</span> <span class="muted">job-finished</span> name=run of record: engine-musicxml exit=<span class="good">0</span> log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-musicxml.log</div>
+<div class="line"><span class="at">[10:05:12]</span> <span class="muted">run-of-record</span> suite=engine-musicxml-2.26 stage=final-full why=engine-musicxml-2.26 declares whole_at_close command=python tools/run_musicxml.py --lilypond-version 2.26</div>
+<div class="line"><span class="at">[10:05:12]</span> <span class="muted">job-started</span> name=run of record: engine-musicxml-2.26 pid=16492 log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-musicxml-2-26.log usual=1:23</div>
+<div class="line"><span class="at">[10:06:02]</span> <span class="muted">job-finished</span> name=run of record: engine-musicxml-2.26 exit=<span class="good">0</span> log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-musicxml-2-26.log</div>
+<div class="line"><span class="at">[10:06:02]</span> <span class="muted">run-of-record</span> suite=engine-examples stage=final-full why=engine-examples declares whole_at_close command=python tools/build_examples.py --lilypond-version 2.24</div>
+<div class="line"><span class="at">[10:06:02]</span> <span class="muted">job-started</span> name=run of record: engine-examples pid=58256 log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-examples.log usual=0:16</div>
+<div class="line"><span class="at">[10:06:21]</span> <span class="muted">job-finished</span> name=run of record: engine-examples exit=<span class="good">0</span> log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-examples.log</div>
+<div class="line"><span class="at">[10:06:21]</span> <span class="muted">run-of-record</span> suite=engine-examples-2.26 stage=final-full why=engine-examples-2.26 declares whole_at_close command=python tools/build_examples.py --lilypond-version 2.26</div>
+<div class="line"><span class="at">[10:06:21]</span> <span class="muted">job-started</span> name=run of record: engine-examples-2.26 pid=26416 log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-examples-2-26.log usual=0:31</div>
+<div class="line"><span class="at">[10:06:33]</span> <span class="muted">job-finished</span> name=run of record: engine-examples-2.26 exit=<span class="good">0</span> log=.dabbler/runs/s59/driver/jobs/run-of-record-engine-examples-2-26.log</div>
+<div class="line"><span class="at">[10:06:33]</span> <span class="milestone">phase</span> phase=<span class="milestone">land</span></div>
+<div class="line"><span class="at">[10:06:34]</span> <span class="muted">committing</span> subject=Session 59: A sample sheet for any notation</div>
+<div class="line"><span class="at">[10:06:35]</span> <span class="muted">pushing</span></div>
+<div class="line"><span class="at">[10:06:37]</span> <span class="muted">landed</span> commit=29ef8d7fc8861035fbee67baa5bad8d4b47e7954</div>
+<div class="line"><span class="at">[10:06:37]</span> <span class="milestone">phase</span> phase=<span class="milestone">publish</span></div>
+<div class="line"><span class="at">[10:06:37]</span> <span class="muted">publish-skipped</span> reason=an ordinary session never publishes</div>
+<div class="line"><span class="at">[10:06:37]</span> <span class="milestone">phase</span> phase=<span class="milestone">close</span></div>
+<div class="line"><span class="at">[10:06:37]</span> <span class="muted">job-started</span> name=close pid=21884 log=.dabbler/runs/s59/driver/jobs/close.log</div>
+<div class="line"><span class="at">[10:06:45]</span> <span class="muted">job-finished</span> name=close exit=<span class="good">0</span> log=.dabbler/runs/s59/driver/jobs/close.log</div>
+<div class="line"><span class="at">[10:06:45]</span> <span class="milestone">phase</span> phase=<span class="milestone">log</span></div>
+<div class="line"><span class="at">[10:06:45]</span> <span class="muted">transcript-rendering</span> carry=outline</div></div>
+<h2>Verification</h2>
+<table>
+<tr><th>Round</th><th>Phase</th><th>Verdict</th><th>Reviewer</th><th>Provider</th><th>Transport</th><th>Findings</th></tr>
+<tr><td>1</td><td>full</td><td><span class="bad">ISSUES_FOUND</span></td><td>mai-code-2</td><td>microsoft</td><td>copilot-cli</td><td><details open><summary>1 finding</summary></details></td></tr><tr class="findings"><td colspan="7"><table>
+<tr><th>#</th><th>Severity</th><th>Finding</th><th>Response</th></tr>
+<tr><td>0</td><td><strong>major</strong> <span class="bad">blocking</span></td><td>Non-empty key-signature styles pass music objects where LilyPond requires pitches**</td><td>disputed — The premise is false: LilyPond evaluates an embedded bare pitch to a pitch, not to music. (ly:pitch? #{ c'' #}) with no duration prints #t, run on 2.24.2 and on 2.26.0. The non-none path is also engraved already: examples/notations/oval-4-369.ly sets no cnb:keysig-style, so it keeps the engine's default 'chord, and its sample sheet, looked at on both versions, shows all twelve major key signatures each with its tonic note. The automated real-engraving check the finding asks for exists: build_examples.py (suites engine-examples and engine-examples-2.26) engraves that notation's sheet and fails on any error line, and it passed 12 of 12 on both versions. A wrong type given to \key is an error line, so it would fail there.</td></tr>
+</table></td></tr>
+<tr><td>2</td><td>full</td><td><span class="good">VERIFIED</span></td><td>mai-code-2</td><td>microsoft</td><td>copilot-cli</td><td>0</td></tr>
+<tr><td>3</td><td>full</td><td><span class="good">VERIFIED</span></td><td>mai-code-2</td><td>microsoft</td><td>copilot-cli</td><td>0</td></tr>
+</table>
+<h2>Test runs</h2>
+<table>
+<tr><th>Suite</th><th>Stage</th><th>Outcome</th><th>Duration</th><th>Passed</th><th>Failed</th><th>Skipped</th><th>Command</th></tr>
+<tr><td>engine-integration</td><td>final-full</td><td><span class="good">passed</span></td><td>229s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_tests.py --lilypond-version 2.24</span></td></tr>
+<tr><td>engine-unit</td><td>final-full</td><td><span class="good">passed</span></td><td>1s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_unit.py --lilypond-version 2.24</span></td></tr>
+<tr><td>engine-integration-2.26</td><td>final-full</td><td><span class="good">passed</span></td><td>116s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_tests.py --lilypond-version 2.26</span></td></tr>
+<tr><td>engine-unit-2.26</td><td>final-full</td><td><span class="good">passed</span></td><td>5s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_unit.py --lilypond-version 2.26</span></td></tr>
+<tr><td>engine-musicxml</td><td>final-full</td><td><span class="good">passed</span></td><td>143s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_musicxml.py --lilypond-version 2.24</span></td></tr>
+<tr><td>engine-musicxml-2.26</td><td>final-full</td><td><span class="good">passed</span></td><td>83s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_musicxml.py --lilypond-version 2.26</span></td></tr>
+<tr><td>engine-examples</td><td>final-full</td><td><span class="good">passed</span></td><td>16s</td><td></td><td></td><td></td><td><span class="mono">python tools/build_examples.py --lilypond-version 2.24</span></td></tr>
+<tr><td>engine-examples-2.26</td><td>final-full</td><td><span class="bad">failed</span></td><td>11s</td><td></td><td></td><td></td><td><span class="mono">python tools/build_examples.py --lilypond-version 2.26</span></td></tr>
+<tr><td>engine-integration</td><td>final-full</td><td><span class="good">passed</span></td><td>151s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_tests.py --lilypond-version 2.24</span></td></tr>
+<tr><td>engine-unit</td><td>final-full</td><td><span class="good">passed</span></td><td>1s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_unit.py --lilypond-version 2.24</span></td></tr>
+<tr><td>engine-integration-2.26</td><td>final-full</td><td><span class="good">passed</span></td><td>85s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_tests.py --lilypond-version 2.26</span></td></tr>
+<tr><td>engine-unit-2.26</td><td>final-full</td><td><span class="good">passed</span></td><td>1s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_unit.py --lilypond-version 2.26</span></td></tr>
+<tr><td>engine-musicxml</td><td>final-full</td><td><span class="good">passed</span></td><td>65s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_musicxml.py --lilypond-version 2.24</span></td></tr>
+<tr><td>engine-musicxml-2.26</td><td>final-full</td><td><span class="good">passed</span></td><td>49s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_musicxml.py --lilypond-version 2.26</span></td></tr>
+<tr><td>engine-examples</td><td>final-full</td><td><span class="good">passed</span></td><td>19s</td><td></td><td></td><td></td><td><span class="mono">python tools/build_examples.py --lilypond-version 2.24</span></td></tr>
+<tr><td>engine-examples-2.26</td><td>final-full</td><td><span class="good">passed</span></td><td>11s</td><td></td><td></td><td></td><td><span class="mono">python tools/build_examples.py --lilypond-version 2.26</span></td></tr>
+</table>
+<h2>Jobs</h2>
+<div><strong>close</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>run-of-record-engine-examples-2-26</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>run-of-record-engine-examples</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>run-of-record-engine-integration-2-26</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>run-of-record-engine-integration</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>run-of-record-engine-musicxml-2-26</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>run-of-record-engine-musicxml</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>run-of-record-engine-unit-2-26</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>run-of-record-engine-unit</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>verification</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+</main>
+</body>
+</html>
