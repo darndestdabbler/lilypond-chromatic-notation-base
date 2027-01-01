@@ -59,7 +59,12 @@ schema_version: 1
 # because the scores exercise the whole engine.
 #
 # The tooling suite is the Python tooling's own tests (stdlib unittest, no
-# LilyPond): tools/test_<name>.py tests tools/<name>.py.
+# LilyPond): tools/test_<name>.py tests tools/<name>.py, and
+# tools/test_docs.py holds the documents to the repository (the README's
+# version, every link, the settings reference); it fetches the links to
+# other sites, so it needs a network. It takes seconds, and is
+# declared expensive only because it alone covers those documents, so its
+# run must be a run of record.
 testing:
   suites:
     - name: engine-integration
@@ -160,8 +165,17 @@ testing:
         - tools/sample-sheet-music.ily
     - name: engine-tooling
       command: python -m unittest discover -s tools -p "test_*.py"
+      expensive: true
+      whole_at_close: true
       runs_whole: true
-      covers: [tools/]
+      covers:
+        - tools/
+        - README.md
+        - version.json
+        - docs/maintaining.md
+        - docs/using-with-ai.md
+        - docs/CNB-LY-EXPORT-SPEC-v1_2.md
+        - examples/README.md
       test_roots: [tools]
       test_glob: "test_*.py"
       test_name: "test_{name}.py"

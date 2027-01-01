@@ -71,7 +71,7 @@ The numbered sessions are declared from `session-plan.md`; each one's task is wh
 | 57 | What session 56 left, before the release | no | 2026-12-24 |
 | 58 | Release 1.14.0 (release: 1.14.0) | yes | 2026-12-24 |
 | 59 | A sample sheet for any notation | no | 2027-01-01 |
-| 60 | The guide for a person, the guide for an AI, one spec | — | not declared |
+| 60 | The guide for a person, the guide for an AI, one spec | no | 2027-01-01 |
 | 61 | Contributing, CI, and version 1.15.0 | — | not declared |
 | 62 | Release 1.15.0 (release: 1.15.0) | — | not declared |
 
@@ -469,3 +469,9 @@ Release 1.14.0: the framework packs and publishes what is on the trunk.
 **Releasable: no.**
 
 Add tools/sample_sheet.py, one command that engraves a sample sheet for any notation's LilyPond file: a built-in page (tools/sample-sheet-music.ily: the chromatic scale over the notation's range with up and down stems, each duration from breve to sixteenth with a rest, the intervals as chords and the close ones in two voices, key signatures in the style the notation sets, eight bars of a tune), a designer's own music with --music, or a MusicXML file with --musicxml, converted as tools/run_musicxml.py converts. It writes PNG, SVG or PDF to an ignored folder, prints the files written, and exits 1 with LilyPond's own lines on an error. The example suites engrave the sheet for each example notation on LilyPond 2.24 and 2.26, and the README's Quick Start shows the command and its Kite 4-369 picture. The engine itself does not change.
+
+### Session 60 — The guide for a person, the guide for an AI, one spec
+
+**Releasable: no.**
+
+Give the engine one page for the person who uses it, one for its maintainer and one for an AI, and one export spec: the README is rewritten for the user with its status held to version.json; the suites, the corpus gate and the goldens move to docs/maintaining.md; the stale export spec becomes a pointer to the Configurator's one document; docs/using-with-ai.md gives an AI the files, the loop and three prompts run in the session with their output under examples/ai/; examples/README.md says what each score shows and where each notation's JSON is; and tools/test_docs.py holds the status, the links and the settings reference to the repository. Nothing in cnb/ changes and nothing is released.
