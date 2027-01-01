@@ -1167,9 +1167,9 @@
     {
       "number": 60,
       "title": "The guide for a person, the guide for an AI, one spec",
-      "status": "in-progress",
+      "status": "complete",
       "startedAt": "2027-01-01T05:09:13.317000-05:00",
-      "completedAt": null,
+      "completedAt": "2027-01-01T07:51:05.035000-05:00",
       "orchestrator": {
         "engine": "claude-code",
         "provider": "anthropic",
@@ -1186,6 +1186,13 @@
         "verifierModel": "gpt-5.6-sol",
         "verifierProvider": "openai",
         "transport": "copilot-cli"
+      },
+      "outcome": {
+        "finished": true,
+        "passed": true,
+        "approved": false,
+        "committed": "9fd8e254a11013d353b22dbffe04f921a6de5b93",
+        "pushed": true
       }
     },
     {
@@ -1208,7 +1215,7 @@
     }
   ],
   "outsideCommits": {
-    "lookedAt": "c5d9035a0d2d124c0b3d4c70a6f157af59ef87bf",
+    "lookedAt": "9fd8e254a11013d353b22dbffe04f921a6de5b93",
     "commits": []
   }
 }
