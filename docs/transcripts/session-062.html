@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 062 transcript</title>
+<style>
+:root {
+  --page: #ffffff;
+  --ink: #1f1f1f;
+  --faint: #e4e4e4;
+  --panel: #f6f6f6;
+  --tone-milestone: #2a5db0;
+  --tone-good: #256029;
+  --tone-warn: #8a6100;
+  --tone-bad: #a31515;
+  --tone-muted: #6b6b6b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #1e1e1e;
+    --ink: #d4d4d4;
+    --faint: #3a3a3a;
+    --panel: #252526;
+  --tone-milestone: #3874db;
+  --tone-good: #54a33b;
+  --tone-warn: #b79427;
+  --tone-bad: #f14c4c;
+  --tone-muted: #8c8c8c;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px 16px 64px;
+  background: var(--page);
+  color: var(--ink);
+  font: 14px/1.6 ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+}
+main { max-width: 68rem; margin: 0 auto; }
+h1 { font-size: 1.4rem; margin: 0 0 .25rem; }
+h2 { font-size: 1.05rem; margin: 2.5rem 0 .75rem; border-bottom: 1px solid var(--faint); padding-bottom: .3rem; }
+.stamp { color: var(--tone-muted); font-size: .85rem; margin: 0 0 .25rem; }
+.mono, pre, code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+.lines { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13px; }
+.line { white-space: pre-wrap; word-break: break-word; padding-left: 10.5ch; text-indent: -10.5ch; }
+.at { color: var(--tone-muted); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid var(--faint); vertical-align: top; }
+th { color: var(--tone-muted); font-weight: 600; }
+details { margin: .5rem 0; }
+summary { cursor: pointer; }
+td details { margin: 0; }
+tr:has(details:not([open])) + tr.findings { display: none; }
+tr.findings > td { padding: 0 0 .5rem 1.5rem; }
+pre { background: var(--panel); padding: .75rem; overflow-x: auto; white-space: pre-wrap; word-break: break-word; font-size: 12.5px; }
+.stop, .cancelled { border-left: 3px solid var(--tone-bad); background: var(--panel); padding: .6rem .9rem; }
+.milestone { color: var(--tone-milestone); }
+.good { color: var(--tone-good); }
+.warn { color: var(--tone-warn); }
+.bad { color: var(--tone-bad); }
+.muted { color: var(--tone-muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Session 062 transcript</h1>
+<p class="stamp">Rendered 2027-01-01T13:07:50.944Z by dabbler-ai-router 4.3.0 at 72a636e5e055e5d8b026431da2e8e8b07035f211.</p>
+<p class="stamp">Engine cli, last phase <span class="milestone">log</span>, started 2027-01-01T08:02:47.126-05:00.</p>
+<h2>Session Plan</h2>
+<h3>Session 62: Release 1.15.0 (release: 1.15.0)</h3>
+<p>The framework packs and publishes what is on the trunk.</p>
+<p><strong>After it:</strong> the Configurator's <code>render --engrave</code> and the Trainer's session 143 may name this release.</p>
+<h2>What the framework said</h2>
+<div class="lines"><div class="line"><span class="at">[13:02:47]</span> <span class="muted">run-started</span> session=062 mode=pull</div>
+<div class="line"><span class="at">[13:02:47]</span> <span class="muted">release-declared</span> version=1.15.0</div>
+<div class="line"><span class="at">[13:02:47]</span> <span class="milestone">phase</span> phase=<span class="milestone">publish</span></div>
+<div class="line"><span class="at">[13:02:47]</span> <span class="muted">whole-run-before-release</span> suite=engine-integration command=python tools/run_tests.py --lilypond-version 2.24</div>
+<div class="line"><span class="at">[13:02:47]</span> <span class="muted">job-started</span> name=whole run before release: engine-integration pid=67556 log=.dabbler/runs/s62/driver/jobs/whole-run-before-release-engine-integration.log usual=2:28</div>
+<div class="line"><span class="at">[13:03:33]</span> <span class="muted">instruction-issued</span> seq=1 kind=wait</div>
+<div class="line"><span class="at">[13:03:33]</span> <span class="muted">run-resumed</span> session=062 phase=<span class="milestone">publish</span> mode=pull</div>
+<div class="line"><span class="at">[13:03:33]</span> <span class="muted">whole-run-before-release</span> suite=engine-integration command=python tools/run_tests.py --lilypond-version 2.24</div>
+<div class="line"><span class="at">[13:04:17]</span> <span class="muted">job-finished</span> name=whole run before release: engine-integration exit=<span class="good">0</span> log=.dabbler/runs/s62/driver/jobs/whole-run-before-release-engine-integration.log</div>
+<div class="line"><span class="at">[13:04:17]</span> <span class="muted">whole-run-before-release</span> suite=engine-unit command=python tools/run_unit.py --lilypond-version 2.24</div>
+<div class="line"><span class="at">[13:04:17]</span> <span class="muted">job-started</span> name=whole run before release: engine-unit pid=72988 log=.dabbler/runs/s62/driver/jobs/whole-run-before-release-engine-unit.log usual=0:01</div>
+<div class="line"><span class="at">[13:04:19]</span> <span class="muted">job-finished</span> name=whole run before release: engine-unit exit=<span class="good">0</span> log=.dabbler/runs/s62/driver/jobs/whole-run-before-release-engine-unit.log</div>
+<div class="line"><span class="at">[13:04:19]</span> <span class="muted">whole-run-before-release</span> suite=engine-integration-2.26 command=python tools/run_tests.py --lilypond-version 2.26</div>
+<div class="line"><span class="at">[13:04:19]</span> <span class="muted">job-started</span> name=whole run before release: engine-integration-2.26 pid=47200 log=.dabbler/runs/s62/driver/jobs/whole-run-before-release-engine-integration-2-26.log usual=1:26</div>
+<div class="line"><span class="at">[13:05:04]</span> <span class="muted">instruction-issued</span> seq=2 kind=wait</div>
+<div class="line"><span class="at">[13:05:05]</span> <span class="muted">run-resumed</span> session=062 phase=<span class="milestone">publish</span> mode=pull</div>
+<div class="line"><span class="at">[13:05:05]</span> <span class="muted">whole-run-standing</span> suite=engine-integration reason=proved by the whole run recorded 2027-01-01T08:04:17.332000-05:00 by session 62</div>
+<div class="line"><span class="at">[13:05:05]</span> <span class="muted">whole-run-standing</span> suite=engine-unit reason=proved by the whole run recorded 2027-01-01T08:04:19.286000-05:00 by session 62</div>
+<div class="line"><span class="at">[13:05:05]</span> <span class="muted">whole-run-before-release</span> suite=engine-integration-2.26 command=python tools/run_tests.py --lilypond-version 2.26</div>
+<div class="line"><span class="at">[13:05:36]</span> <span class="muted">job-finished</span> name=whole run before release: engine-integration-2.26 exit=<span class="good">0</span> log=.dabbler/runs/s62/driver/jobs/whole-run-before-release-engine-integration-2-26.log</div>
+<div class="line"><span class="at">[13:05:36]</span> <span class="muted">whole-run-before-release</span> suite=engine-unit-2.26 command=python tools/run_unit.py --lilypond-version 2.26</div>
+<div class="line"><span class="at">[13:05:36]</span> <span class="muted">job-started</span> name=whole run before release: engine-unit-2.26 pid=36532 log=.dabbler/runs/s62/driver/jobs/whole-run-before-release-engine-unit-2-26.log usual=0:01</div>
+<div class="line"><span class="at">[13:05:38]</span> <span class="muted">job-finished</span> name=whole run before release: engine-unit-2.26 exit=<span class="good">0</span> log=.dabbler/runs/s62/driver/jobs/whole-run-before-release-engine-unit-2-26.log</div>
+<div class="line"><span class="at">[13:05:38]</span> <span class="muted">whole-run-before-release</span> suite=engine-musicxml command=python tools/run_musicxml.py --lilypond-version 2.24</div>
+<div class="line"><span class="at">[13:05:38]</span> <span class="muted">job-started</span> name=whole run before release: engine-musicxml pid=5620 log=.dabbler/runs/s62/driver/jobs/whole-run-before-release-engine-musicxml.log usual=1:05</div>
+<div class="line"><span class="at">[13:06:23]</span> <span class="muted">instruction-issued</span> seq=3 kind=wait</div>
+<div class="line"><span class="at">[13:06:23]</span> <span class="muted">run-resumed</span> session=062 phase=<span class="milestone">publish</span> mode=pull</div>
+<div class="line"><span class="at">[13:06:24]</span> <span class="muted">whole-run-standing</span> suite=engine-integration reason=proved by the whole run recorded 2027-01-01T08:04:17.332000-05:00 by session 62</div>
+<div class="line"><span class="at">[13:06:24]</span> <span class="muted">whole-run-standing</span> suite=engine-unit reason=proved by the whole run recorded 2027-01-01T08:04:19.286000-05:00 by session 62</div>
+<div class="line"><span class="at">[13:06:24]</span> <span class="muted">whole-run-standing</span> suite=engine-integration-2.26 reason=proved by the whole run recorded 2027-01-01T08:05:36.092000-05:00 by session 62</div>
+<div class="line"><span class="at">[13:06:25]</span> <span class="muted">whole-run-standing</span> suite=engine-unit-2.26 reason=proved by the whole run recorded 2027-01-01T08:05:37.822000-05:00 by session 62</div>
+<div class="line"><span class="at">[13:06:25]</span> <span class="muted">whole-run-before-release</span> suite=engine-musicxml command=python tools/run_musicxml.py --lilypond-version 2.24</div>
+<div class="line"><span class="at">[13:06:29]</span> <span class="muted">job-finished</span> name=whole run before release: engine-musicxml exit=<span class="good">0</span> log=.dabbler/runs/s62/driver/jobs/whole-run-before-release-engine-musicxml.log</div>
+<div class="line"><span class="at">[13:06:29]</span> <span class="muted">whole-run-before-release</span> suite=engine-musicxml-2.26 command=python tools/run_musicxml.py --lilypond-version 2.26</div>
+<div class="line"><span class="at">[13:06:29]</span> <span class="muted">job-started</span> name=whole run before release: engine-musicxml-2.26 pid=33960 log=.dabbler/runs/s62/driver/jobs/whole-run-before-release-engine-musicxml-2-26.log usual=0:48</div>
+<div class="line"><span class="at">[13:07:10]</span> <span class="muted">job-finished</span> name=whole run before release: engine-musicxml-2.26 exit=<span class="good">0</span> log=.dabbler/runs/s62/driver/jobs/whole-run-before-release-engine-musicxml-2-26.log</div>
+<div class="line"><span class="at">[13:07:11]</span> <span class="muted">whole-run-before-release</span> suite=engine-examples command=python tools/build_examples.py --lilypond-version 2.24</div>
+<div class="line"><span class="at">[13:07:11]</span> <span class="muted">job-started</span> name=whole run before release: engine-examples pid=21100 log=.dabbler/runs/s62/driver/jobs/whole-run-before-release-engine-examples.log usual=0:16</div>
+<div class="line"><span class="at">[13:07:27]</span> <span class="muted">job-finished</span> name=whole run before release: engine-examples exit=<span class="good">0</span> log=.dabbler/runs/s62/driver/jobs/whole-run-before-release-engine-examples.log</div>
+<div class="line"><span class="at">[13:07:27]</span> <span class="muted">whole-run-before-release</span> suite=engine-examples-2.26 command=python tools/build_examples.py --lilypond-version 2.26</div>
+<div class="line"><span class="at">[13:07:27]</span> <span class="muted">job-started</span> name=whole run before release: engine-examples-2.26 pid=77124 log=.dabbler/runs/s62/driver/jobs/whole-run-before-release-engine-examples-2-26.log usual=0:10</div>
+<div class="line"><span class="at">[13:07:39]</span> <span class="muted">job-finished</span> name=whole run before release: engine-examples-2.26 exit=<span class="good">0</span> log=.dabbler/runs/s62/driver/jobs/whole-run-before-release-engine-examples-2-26.log</div>
+<div class="line"><span class="at">[13:07:39]</span> <span class="muted">whole-run-before-release</span> suite=engine-tooling command=python -m unittest discover -s tools -p &quot;test_*.py&quot;</div>
+<div class="line"><span class="at">[13:07:39]</span> <span class="muted">job-started</span> name=whole run before release: engine-tooling pid=32764 log=.dabbler/runs/s62/driver/jobs/whole-run-before-release-engine-tooling.log usual=0:03</div>
+<div class="line"><span class="at">[13:07:43]</span> <span class="muted">job-finished</span> name=whole run before release: engine-tooling exit=<span class="good">0</span> log=.dabbler/runs/s62/driver/jobs/whole-run-before-release-engine-tooling.log</div>
+<div class="line"><span class="at">[13:07:43]</span> <span class="muted">job-started</span> name=publish pid=11808 log=.dabbler/runs/s62/driver/jobs/publish.log</div>
+<div class="line"><span class="at">[13:07:47]</span> <span class="muted">job-finished</span> name=publish exit=<span class="good">0</span> log=.dabbler/runs/s62/driver/jobs/publish.log</div>
+<div class="line"><span class="at">[13:07:47]</span> <span class="muted">published</span> session=062</div>
+<div class="line"><span class="at">[13:07:47]</span> <span class="milestone">phase</span> phase=<span class="milestone">close</span></div>
+<div class="line"><span class="at">[13:07:47]</span> <span class="muted">job-started</span> name=close pid=54344 log=.dabbler/runs/s62/driver/jobs/close.log</div>
+<div class="line"><span class="at">[13:07:50]</span> <span class="muted">job-finished</span> name=close exit=<span class="good">0</span> log=.dabbler/runs/s62/driver/jobs/close.log</div>
+<div class="line"><span class="at">[13:07:50]</span> <span class="milestone">phase</span> phase=<span class="milestone">log</span></div>
+<div class="line"><span class="at">[13:07:50]</span> <span class="muted">transcript-rendering</span> carry=outline</div></div>
+<h2>Verification</h2>
+<p>No verification round was recorded.</p>
+<h2>Test runs</h2>
+<table>
+<tr><th>Suite</th><th>Stage</th><th>Outcome</th><th>Duration</th><th>Passed</th><th>Failed</th><th>Skipped</th><th>Command</th></tr>
+<tr><td>engine-integration</td><td>final-full</td><td><span class="good">passed</span></td><td>89s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_tests.py --lilypond-version 2.24</span></td></tr>
+<tr><td>engine-unit</td><td>final-full</td><td><span class="good">passed</span></td><td>1s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_unit.py --lilypond-version 2.24</span></td></tr>
+<tr><td>engine-integration-2.26</td><td>final-full</td><td><span class="good">passed</span></td><td>76s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_tests.py --lilypond-version 2.26</span></td></tr>
+<tr><td>engine-unit-2.26</td><td>final-full</td><td><span class="good">passed</span></td><td>1s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_unit.py --lilypond-version 2.26</span></td></tr>
+<tr><td>engine-musicxml</td><td>final-full</td><td><span class="good">passed</span></td><td>50s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_musicxml.py --lilypond-version 2.24</span></td></tr>
+<tr><td>engine-musicxml-2.26</td><td>final-full</td><td><span class="good">passed</span></td><td>41s</td><td></td><td></td><td></td><td><span class="mono">python tools/run_musicxml.py --lilypond-version 2.26</span></td></tr>
+<tr><td>engine-examples</td><td>final-full</td><td><span class="good">passed</span></td><td>15s</td><td></td><td></td><td></td><td><span class="mono">python tools/build_examples.py --lilypond-version 2.24</span></td></tr>
+<tr><td>engine-examples-2.26</td><td>final-full</td><td><span class="good">passed</span></td><td>11s</td><td></td><td></td><td></td><td><span class="mono">python tools/build_examples.py --lilypond-version 2.26</span></td></tr>
+<tr><td>engine-tooling</td><td>final-full</td><td><span class="good">passed</span></td><td>3s</td><td></td><td></td><td></td><td><span class="mono">python -m unittest discover -s tools -p &quot;test_*.py&quot;</span></td></tr>
+</table>
+<h2>Jobs</h2>
+<div><strong>close</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>publish</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>whole-run-before-release-engine-examples-2-26</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>whole-run-before-release-engine-examples</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>whole-run-before-release-engine-integration-2-26</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>whole-run-before-release-engine-integration</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>whole-run-before-release-engine-musicxml-2-26</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>whole-run-before-release-engine-musicxml</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>whole-run-before-release-engine-tooling</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>whole-run-before-release-engine-unit-2-26</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>whole-run-before-release-engine-unit</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+</main>
+</body>
+</html>

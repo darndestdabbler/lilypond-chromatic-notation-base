@@ -1,0 +1,187 @@
+{
+  "test_name": "The stem's place: cnb:stem-place unset",
+  "input_file": "stem-place.ly",
+  "description": "Session 53. One notation, tests/stem-place-music.ily, rendered with cnb:stem-place unset, 'middle and 'side (tests/stem-place.ly, -middle.ly, -side.ly), on the 4-8 staff (4 semitones a staff space, so a harvest unit is one staff space: staff_height 4). An ellipse 1.6 wide and 1 high carries a side set, its own (place 'side; minims 0.4 above or below the edge's middle), and a middle set, its other (no minim points, so its minims read its crotchet points). With the setting unset each ellipse stem attaches at the record's own set's point: a single head's, a chord's on its lowest head, a beamed eighth's and a repeated minim's on one head (overlap 1/3, so one head is 3/5 of the group; the last head stem up, the first stem down). A point (a . b) is at x = left + (1 + a) / 2 * width and y = centre - b * height / 2 of its head (SVG y grows downward). LilyPond puts a stem whose a is not 0 inside the head by its thickness, so an up stem's right edge and a down stem's left edge are on x; a stem whose a is 0 is centred on x. The stem's near end (an up stem's bbox bottom, a down stem's top) is on y. A solid diamond whose record has one set and no place keeps its own points in every render, at the same place from measure 4's left edge and the staff's top line (measured on each LilyPond version, which round the top line differently). The harvest rounds to 0.001, so the tolerance carries 1e-9 of float slack.",
+  "assertions": [
+    {
+      "_comment": "=== THE ELLIPSE: the record's own set, the side one ==="
+    },
+    {
+      "id": "st-1-0.000-0",
+      "description": "C5 crotchet, stem up: the side point (1 . 0); its right edge on x, its near end at y, within 0.001 staff spaces",
+      "expect": {
+        "visual.bbox.x": [
+          "abs(v + prop('st-1-0.000-0', 'visual.bbox.w') - (prop('nh-1-0.000-72-0', 'visual.bbox.x') + 1.0 * prop('nh-1-0.000-72-0', 'visual.bbox.w'))) <= 0.001 * staff['staff_height'] / 4 + 1e-9"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('st-1-0.000-0', 'visual.bbox.h') - (prop('nh-1-0.000-72-0', 'visual.bbox.y') + prop('nh-1-0.000-72-0', 'visual.bbox.h') / 2 - 0 * prop('nh-1-0.000-72-0', 'visual.bbox.h') / 2)) <= 0.001 * staff['staff_height'] / 4 + 1e-9"
+        ]
+      }
+    },
+    {
+      "id": "st-1-0.250-0",
+      "description": "D5 crotchet, stem up: the side point (1 . 0); its right edge on x, its near end at y, within 0.001 staff spaces",
+      "expect": {
+        "visual.bbox.x": [
+          "abs(v + prop('st-1-0.250-0', 'visual.bbox.w') - (prop('nh-1-0.250-74-0', 'visual.bbox.x') + 1.0 * prop('nh-1-0.250-74-0', 'visual.bbox.w'))) <= 0.001 * staff['staff_height'] / 4 + 1e-9"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('st-1-0.250-0', 'visual.bbox.h') - (prop('nh-1-0.250-74-0', 'visual.bbox.y') + prop('nh-1-0.250-74-0', 'visual.bbox.h') / 2 - 0 * prop('nh-1-0.250-74-0', 'visual.bbox.h') / 2)) <= 0.001 * staff['staff_height'] / 4 + 1e-9"
+        ]
+      }
+    },
+    {
+      "id": "st-1-0.500-0",
+      "description": "C5 repeated minim, on its last head, stem up: the side point (1 . 0.4); its right edge on x, its near end at y, within 0.001 staff spaces",
+      "expect": {
+        "visual.bbox.x": [
+          "abs(v + prop('st-1-0.500-0', 'visual.bbox.w') - ((prop('nh-1-0.500-72-0', 'visual.bbox.x') + prop('nh-1-0.500-72-0', 'visual.bbox.w') * 2 / 5) + 1.0 * prop('nh-1-0.500-72-0', 'visual.bbox.w') * 3 / 5)) <= 0.001 * staff['staff_height'] / 4 + 1e-9"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('st-1-0.500-0', 'visual.bbox.h') - (prop('nh-1-0.500-72-0', 'visual.bbox.y') + prop('nh-1-0.500-72-0', 'visual.bbox.h') / 2 - 0.4 * prop('nh-1-0.500-72-0', 'visual.bbox.h') / 2)) <= 0.001 * staff['staff_height'] / 4 + 1e-9"
+        ]
+      }
+    },
+    {
+      "id": "st-2-0.000-0",
+      "description": "C5 crotchet, stem down: the side point (-1 . 0); its left edge on x, its near end at y, within 0.001 staff spaces",
+      "expect": {
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-2-0.000-72-0', 'visual.bbox.x') + 0.0 * prop('nh-2-0.000-72-0', 'visual.bbox.w'))) <= 0.001 * staff['staff_height'] / 4 + 1e-9"
+        ],
+        "visual.bbox.y": [
+          "abs(v - (prop('nh-2-0.000-72-0', 'visual.bbox.y') + prop('nh-2-0.000-72-0', 'visual.bbox.h') / 2 - 0 * prop('nh-2-0.000-72-0', 'visual.bbox.h') / 2)) <= 0.001 * staff['staff_height'] / 4 + 1e-9"
+        ]
+      }
+    },
+    {
+      "id": "st-2-0.250-0",
+      "description": "D5 crotchet, stem down: the side point (-1 . 0); its left edge on x, its near end at y, within 0.001 staff spaces",
+      "expect": {
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-2-0.250-74-0', 'visual.bbox.x') + 0.0 * prop('nh-2-0.250-74-0', 'visual.bbox.w'))) <= 0.001 * staff['staff_height'] / 4 + 1e-9"
+        ],
+        "visual.bbox.y": [
+          "abs(v - (prop('nh-2-0.250-74-0', 'visual.bbox.y') + prop('nh-2-0.250-74-0', 'visual.bbox.h') / 2 - 0 * prop('nh-2-0.250-74-0', 'visual.bbox.h') / 2)) <= 0.001 * staff['staff_height'] / 4 + 1e-9"
+        ]
+      }
+    },
+    {
+      "id": "st-2-0.500-0",
+      "description": "D5 repeated minim, on its first head, stem down: the side point (-1 . -0.4); its left edge on x, its near end at y, within 0.001 staff spaces",
+      "expect": {
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-2-0.500-74-0', 'visual.bbox.x') + 0.0 * prop('nh-2-0.500-74-0', 'visual.bbox.w') * 3 / 5)) <= 0.001 * staff['staff_height'] / 4 + 1e-9"
+        ],
+        "visual.bbox.y": [
+          "abs(v - (prop('nh-2-0.500-74-0', 'visual.bbox.y') + prop('nh-2-0.500-74-0', 'visual.bbox.h') / 2 - -0.4 * prop('nh-2-0.500-74-0', 'visual.bbox.h') / 2)) <= 0.001 * staff['staff_height'] / 4 + 1e-9"
+        ]
+      }
+    },
+    {
+      "id": "st-3-0.000-0",
+      "description": "chord C5-E5, on its lowest head, stem up: the side point (1 . 0); its right edge on x, its near end at y, within 0.001 staff spaces",
+      "expect": {
+        "visual.bbox.x": [
+          "abs(v + prop('st-3-0.000-0', 'visual.bbox.w') - (prop('nh-3-0.000-72-0', 'visual.bbox.x') + 1.0 * prop('nh-3-0.000-72-0', 'visual.bbox.w'))) <= 0.001 * staff['staff_height'] / 4 + 1e-9"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('st-3-0.000-0', 'visual.bbox.h') - (prop('nh-3-0.000-72-0', 'visual.bbox.y') + prop('nh-3-0.000-72-0', 'visual.bbox.h') / 2 - 0 * prop('nh-3-0.000-72-0', 'visual.bbox.h') / 2)) <= 0.001 * staff['staff_height'] / 4 + 1e-9"
+        ]
+      }
+    },
+    {
+      "id": "st-3-0.250-0",
+      "description": "beamed C5 eighth, stem down: the side point (-1 . 0); its left edge on x, its near end at y, within 0.001 staff spaces",
+      "expect": {
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-3-0.250-72-0', 'visual.bbox.x') + 0.0 * prop('nh-3-0.250-72-0', 'visual.bbox.w'))) <= 0.001 * staff['staff_height'] / 4 + 1e-9"
+        ],
+        "visual.bbox.y": [
+          "abs(v - (prop('nh-3-0.250-72-0', 'visual.bbox.y') + prop('nh-3-0.250-72-0', 'visual.bbox.h') / 2 - 0 * prop('nh-3-0.250-72-0', 'visual.bbox.h') / 2)) <= 0.001 * staff['staff_height'] / 4 + 1e-9"
+        ]
+      }
+    },
+    {
+      "id": "st-3-0.375-0",
+      "description": "beamed D5 eighth, stem down: the side point (-1 . 0); its left edge on x, its near end at y, within 0.001 staff spaces",
+      "expect": {
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-3-0.375-74-0', 'visual.bbox.x') + 0.0 * prop('nh-3-0.375-74-0', 'visual.bbox.w'))) <= 0.001 * staff['staff_height'] / 4 + 1e-9"
+        ],
+        "visual.bbox.y": [
+          "abs(v - (prop('nh-3-0.375-74-0', 'visual.bbox.y') + prop('nh-3-0.375-74-0', 'visual.bbox.h') / 2 - 0 * prop('nh-3-0.375-74-0', 'visual.bbox.h') / 2)) <= 0.001 * staff['staff_height'] / 4 + 1e-9"
+        ]
+      }
+    },
+    {
+      "id": "st-3-0.500-0",
+      "description": "beamed E5 eighth, stem down: the side point (-1 . 0); its left edge on x, its near end at y, within 0.001 staff spaces",
+      "expect": {
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-3-0.500-76-0', 'visual.bbox.x') + 0.0 * prop('nh-3-0.500-76-0', 'visual.bbox.w'))) <= 0.001 * staff['staff_height'] / 4 + 1e-9"
+        ],
+        "visual.bbox.y": [
+          "abs(v - (prop('nh-3-0.500-76-0', 'visual.bbox.y') + prop('nh-3-0.500-76-0', 'visual.bbox.h') / 2 - 0 * prop('nh-3-0.500-76-0', 'visual.bbox.h') / 2)) <= 0.001 * staff['staff_height'] / 4 + 1e-9"
+        ]
+      }
+    },
+    {
+      "id": "st-3-0.625-0",
+      "description": "beamed D5 eighth, stem down: the side point (-1 . 0); its left edge on x, its near end at y, within 0.001 staff spaces",
+      "expect": {
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-3-0.625-74-0', 'visual.bbox.x') + 0.0 * prop('nh-3-0.625-74-0', 'visual.bbox.w'))) <= 0.001 * staff['staff_height'] / 4 + 1e-9"
+        ],
+        "visual.bbox.y": [
+          "abs(v - (prop('nh-3-0.625-74-0', 'visual.bbox.y') + prop('nh-3-0.625-74-0', 'visual.bbox.h') / 2 - 0 * prop('nh-3-0.625-74-0', 'visual.bbox.h') / 2)) <= 0.001 * staff['staff_height'] / 4 + 1e-9"
+        ]
+      }
+    },
+    {
+      "_comment": "=== THE DIAMOND: one set, no place, unmoved by the setting ==="
+    },
+    {
+      "id": "st-4-0.000-0",
+      "description": "F#5 crotchet, stem up: the single point (0.5 . 0.5); its right edge on x, its near end at y, within 0.001 staff spaces; at the same place in all three renders",
+      "expect": {
+        "visual.bbox.x": [
+          "abs(v + prop('st-4-0.000-0', 'visual.bbox.w') - (prop('nh-4-0.000-78-0', 'visual.bbox.x') + 0.75 * prop('nh-4-0.000-78-0', 'visual.bbox.w'))) <= 0.001 * staff['staff_height'] / 4 + 1e-9",
+          "abs(v - measures['4']['left_x'] - 1.46) < 0.0005"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('st-4-0.000-0', 'visual.bbox.h') - (prop('nh-4-0.000-78-0', 'visual.bbox.y') + prop('nh-4-0.000-78-0', 'visual.bbox.h') / 2 - 0.5 * prop('nh-4-0.000-78-0', 'visual.bbox.h') / 2)) <= 0.001 * staff['staff_height'] / 4 + 1e-9",
+          "abs(v - staff['top_line_y'] - (-2.335 if lilypond == '2.24' else -2.333)) < 0.0005"
+        ]
+      }
+    },
+    {
+      "id": "st-4-0.250-0",
+      "description": "G5 crotchet, stem down: the single point (-0.5 . -0.5); its left edge on x, its near end at y, within 0.001 staff spaces; at the same place in all three renders",
+      "expect": {
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-4-0.250-79-0', 'visual.bbox.x') + 0.25 * prop('nh-4-0.250-79-0', 'visual.bbox.w'))) <= 0.001 * staff['staff_height'] / 4 + 1e-9",
+          "abs(v - measures['4']['left_x'] - 3.288) < 0.0005"
+        ],
+        "visual.bbox.y": [
+          "abs(v - (prop('nh-4-0.250-79-0', 'visual.bbox.y') + prop('nh-4-0.250-79-0', 'visual.bbox.h') / 2 - -0.5 * prop('nh-4-0.250-79-0', 'visual.bbox.h') / 2)) <= 0.001 * staff['staff_height'] / 4 + 1e-9",
+          "abs(v - staff['top_line_y'] - (0.499 if lilypond == '2.24' else 0.501)) < 0.0005"
+        ]
+      }
+    },
+    {
+      "id": "st-4-0.500-0",
+      "description": "F#5 repeated minim, on its last head, stem up: the single point (0.5 . 0.5); its right edge on x, its near end at y, within 0.001 staff spaces; at the same place in all three renders",
+      "expect": {
+        "visual.bbox.x": [
+          "abs(v + prop('st-4-0.500-0', 'visual.bbox.w') - ((prop('nh-4-0.500-78-0', 'visual.bbox.x') + prop('nh-4-0.500-78-0', 'visual.bbox.w') * 2 / 5) + 0.75 * prop('nh-4-0.500-78-0', 'visual.bbox.w') * 3 / 5)) <= 0.001 * staff['staff_height'] / 4 + 1e-9",
+          "abs(v - measures['4']['left_x'] - (6.857 if lilypond == '2.24' else 6.856)) < 0.0005"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('st-4-0.500-0', 'visual.bbox.h') - (prop('nh-4-0.500-78-0', 'visual.bbox.y') + prop('nh-4-0.500-78-0', 'visual.bbox.h') / 2 - 0.5 * prop('nh-4-0.500-78-0', 'visual.bbox.h') / 2)) <= 0.001 * staff['staff_height'] / 4 + 1e-9",
+          "abs(v - staff['top_line_y'] - (-2.335 if lilypond == '2.24' else -2.333)) < 0.0005"
+        ]
+      }
+    }
+  ]
+}

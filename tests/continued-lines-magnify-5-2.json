@@ -1,0 +1,271 @@
+{
+  "test_name": "Continued lines at cnb:default-magnify 5/2 (session 48)",
+  "input_file": "continued-lines-magnify-5-2.ly",
+  "description": "At cnb:default-magnify 5/2 each line is the staff line's 0.25 thick and an isolated one 2 head widths long (2 x 4/3 x 5/2), a run half a head beyond its end heads. Kite 4-369 with the Configurator's tables from cnb/fixtures/lines-beyond-the-staff.json. Heights are staff positions from each line's centre, measured from its first head's centre (a Kite head's box is centred on its staff position); x, widths and thicknesses are the harvest's bounding boxes, Kite's straight-sided heads' being their extents.",
+  "assertions": [
+    {
+      "id": "nh-1-0.000-57-0",
+      "description": "12 continued lines in all: no line but these",
+      "expect": {
+        "type": [
+          "count('continued-line') == 12"
+        ]
+      }
+    },
+    {
+      "_comment": "=== THE LINES ==="
+    },
+    {
+      "id": "ll-cl-0--14-0",
+      "description": "m1: a alone: the line at -14",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--14-0', 'visual.bbox.h') / 2 - (prop('nh-1-0.000-57-0', 'visual.bbox.y') + prop('nh-1-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 1.25) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.25) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-1-0.000-57-0', 'visual.bbox.x') - 0.5 * prop('nh-1-0.000-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--14-0', 'visual.bbox.x') + v - (prop('nh-1-0.000-57-0', 'visual.bbox.x') + 1.5 * prop('nh-1-0.000-57-0', 'visual.bbox.w'))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--12-0",
+      "description": "m1: a alone: the line at -12",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--12-0', 'visual.bbox.h') / 2 - (prop('nh-1-0.000-57-0', 'visual.bbox.y') + prop('nh-1-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 1.25) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.25) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-1-0.000-57-0', 'visual.bbox.x') - 0.5 * prop('nh-1-0.000-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--12-0', 'visual.bbox.x') + v - (prop('nh-1-0.000-57-0', 'visual.bbox.x') + 1.5 * prop('nh-1-0.000-57-0', 'visual.bbox.w'))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--10-0",
+      "description": "m1: a alone: the line at -10",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--10-0', 'visual.bbox.h') / 2 - (prop('nh-1-0.000-57-0', 'visual.bbox.y') + prop('nh-1-0.000-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 1.25) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.25) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-1-0.000-57-0', 'visual.bbox.x') - 0.5 * prop('nh-1-0.000-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--10-0', 'visual.bbox.x') + v - (prop('nh-1-0.000-57-0', 'visual.bbox.x') + 1.5 * prop('nh-1-0.000-57-0', 'visual.bbox.w'))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--14-1",
+      "description": "m1: a run of two: the line at -14",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--14-1', 'visual.bbox.h') / 2 - (prop('nh-1-0.500-57-0', 'visual.bbox.y') + prop('nh-1-0.500-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-14)) * 1.25) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.25) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-1-0.500-57-0', 'visual.bbox.x') - 0.5 * prop('nh-1-0.500-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--14-1', 'visual.bbox.x') + v - (prop('nh-1-0.750-57-0', 'visual.bbox.x') + 1.5 * prop('nh-1-0.750-57-0', 'visual.bbox.w'))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--12-1",
+      "description": "m1: a run of two: the line at -12",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--12-1', 'visual.bbox.h') / 2 - (prop('nh-1-0.500-57-0', 'visual.bbox.y') + prop('nh-1-0.500-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-12)) * 1.25) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.25) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-1-0.500-57-0', 'visual.bbox.x') - 0.5 * prop('nh-1-0.500-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--12-1', 'visual.bbox.x') + v - (prop('nh-1-0.750-57-0', 'visual.bbox.x') + 1.5 * prop('nh-1-0.750-57-0', 'visual.bbox.w'))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0--10-1",
+      "description": "m1: a run of two: the line at -10",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0--10-1', 'visual.bbox.h') / 2 - (prop('nh-1-0.500-57-0', 'visual.bbox.y') + prop('nh-1-0.500-57-0', 'visual.bbox.h') / 2) - (-10.0 - (-10)) * 1.25) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.25) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-1-0.500-57-0', 'visual.bbox.x') - 0.5 * prop('nh-1-0.500-57-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0--10-1', 'visual.bbox.x') + v - (prop('nh-1-0.750-57-0', 'visual.bbox.x') + 1.5 * prop('nh-1-0.750-57-0', 'visual.bbox.w'))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0-10-0",
+      "description": "m2: c''' alone: the line at 10",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0-10-0', 'visual.bbox.h') / 2 - (prop('nh-2-0.000-84-0', 'visual.bbox.y') + prop('nh-2-0.000-84-0', 'visual.bbox.h') / 2) - (8.0 - (10)) * 1.25) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.25) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-2-0.000-84-0', 'visual.bbox.x') - 0.5 * prop('nh-2-0.000-84-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0-10-0', 'visual.bbox.x') + v - (prop('nh-2-0.000-84-0', 'visual.bbox.x') + 1.5 * prop('nh-2-0.000-84-0', 'visual.bbox.w'))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0-12-0",
+      "description": "m2: c''' alone: the line at 12",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0-12-0', 'visual.bbox.h') / 2 - (prop('nh-2-0.000-84-0', 'visual.bbox.y') + prop('nh-2-0.000-84-0', 'visual.bbox.h') / 2) - (8.0 - (12)) * 1.25) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.25) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-2-0.000-84-0', 'visual.bbox.x') - 0.5 * prop('nh-2-0.000-84-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0-12-0', 'visual.bbox.x') + v - (prop('nh-2-0.000-84-0', 'visual.bbox.x') + 1.5 * prop('nh-2-0.000-84-0', 'visual.bbox.w'))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0-14-0",
+      "description": "m2: c''' alone: the line at 14",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0-14-0', 'visual.bbox.h') / 2 - (prop('nh-2-0.000-84-0', 'visual.bbox.y') + prop('nh-2-0.000-84-0', 'visual.bbox.h') / 2) - (8.0 - (14)) * 1.25) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.25) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-2-0.000-84-0', 'visual.bbox.x') - 0.5 * prop('nh-2-0.000-84-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0-14-0', 'visual.bbox.x') + v - (prop('nh-2-0.000-84-0', 'visual.bbox.x') + 1.5 * prop('nh-2-0.000-84-0', 'visual.bbox.w'))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0-10-1",
+      "description": "m2: a run of two: the line at 10",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0-10-1', 'visual.bbox.h') / 2 - (prop('nh-2-0.500-84-0', 'visual.bbox.y') + prop('nh-2-0.500-84-0', 'visual.bbox.h') / 2) - (8.0 - (10)) * 1.25) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.25) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-2-0.500-84-0', 'visual.bbox.x') - 0.5 * prop('nh-2-0.500-84-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0-10-1', 'visual.bbox.x') + v - (prop('nh-2-0.750-84-0', 'visual.bbox.x') + 1.5 * prop('nh-2-0.750-84-0', 'visual.bbox.w'))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0-12-1",
+      "description": "m2: a run of two: the line at 12",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0-12-1', 'visual.bbox.h') / 2 - (prop('nh-2-0.500-84-0', 'visual.bbox.y') + prop('nh-2-0.500-84-0', 'visual.bbox.h') / 2) - (8.0 - (12)) * 1.25) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.25) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-2-0.500-84-0', 'visual.bbox.x') - 0.5 * prop('nh-2-0.500-84-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0-12-1', 'visual.bbox.x') + v - (prop('nh-2-0.750-84-0', 'visual.bbox.x') + 1.5 * prop('nh-2-0.750-84-0', 'visual.bbox.w'))) < 0.003"
+        ]
+      }
+    },
+    {
+      "id": "ll-cl-0-14-1",
+      "description": "m2: a run of two: the line at 14",
+      "expect": {
+        "type": [
+          "== 'continued-line'"
+        ],
+        "visual.bbox.y": [
+          "abs(v + prop('ll-cl-0-14-1', 'visual.bbox.h') / 2 - (prop('nh-2-0.500-84-0', 'visual.bbox.y') + prop('nh-2-0.500-84-0', 'visual.bbox.h') / 2) - (8.0 - (14)) * 1.25) < 0.01"
+        ],
+        "visual.bbox.h": [
+          "abs(v - 0.25) < 0.002"
+        ],
+        "visual.bbox.x": [
+          "abs(v - (prop('nh-2-0.500-84-0', 'visual.bbox.x') - 0.5 * prop('nh-2-0.500-84-0', 'visual.bbox.w'))) < 0.003"
+        ],
+        "visual.bbox.w": [
+          "abs(prop('ll-cl-0-14-1', 'visual.bbox.x') + v - (prop('nh-2-0.750-84-0', 'visual.bbox.x') + 1.5 * prop('nh-2-0.750-84-0', 'visual.bbox.w'))) < 0.003"
+        ]
+      }
+    }
+  ]
+}
