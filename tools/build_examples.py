@@ -9,6 +9,9 @@ out/examples/lilypond-X.Y/. A score fails on a non-zero exit, the time
 limit, or an "error:" or "programming error" line in its log, as in
 run_musicxml.py.
 
+Then the sample sheet (sample_sheet.py) is engraved for each notation in
+examples/notations/, into the same folder, and fails on the same lines.
+
 --write also asks LilyPond for a preview (the titles and the first system,
 cropped) as PNG, and copies each score's PDF to examples/pdf/<name>.pdf and
 its preview to docs/images/examples/<name>.png. The committed files are
@@ -29,6 +32,7 @@ import sys
 from harvest_svg import configure_output
 from run_musicxml import error_lines
 from run_tests import PROJECT_ROOT, resolve_lilypond
+from sample_sheet import SHEET_MUSIC, make_sheet
 
 EXAMPLES_DIR = os.path.join(PROJECT_ROOT, "examples")
 PDF_DIR = os.path.join(EXAMPLES_DIR, "pdf")
@@ -40,6 +44,11 @@ ENGRAVE_SECONDS = 300
 def example_scores(folder=EXAMPLES_DIR):
     """The scores: examples/*.ly, sorted (not notations/ or music/)."""
     return sorted(glob.glob(os.path.join(folder, "*.ly")))
+
+
+def example_notations(folder=EXAMPLES_DIR):
+    """The notations the sample sheet is engraved for, sorted."""
+    return sorted(glob.glob(os.path.join(folder, "notations", "*.ly")))
 
 
 def output_dir(version):
@@ -123,8 +132,17 @@ def main():
         print(f"{'ok  ' if passed else 'FAIL'}  {name}"
               + (f": {reason}" if reason else ""))
 
-    print(f"RESULTS: {len(scores) - failed} passed, {failed} failed "
-          f"({len(scores)} scores)")
+    notations = example_notations()
+    for notation in notations:
+        _, problems = make_sheet(lilypond, notation, SHEET_MUSIC, out, "pdf")
+        failed += bool(problems)
+        name = os.path.splitext(os.path.basename(notation))[0]
+        print(f"{'FAIL' if problems else 'ok  '}  sample sheet, {name}"
+              + (f": {'; '.join(problems[:3])}" if problems else ""))
+
+    total = len(scores) + len(notations)
+    print(f"RESULTS: {total - failed} passed, {failed} failed "
+          f"({len(scores)} scores, {len(notations)} sample sheets)")
     return 1 if failed else 0
 
 

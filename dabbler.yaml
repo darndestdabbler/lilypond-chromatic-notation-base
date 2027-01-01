@@ -50,7 +50,9 @@ schema_version: 1
 # PDF in the ignored out/examples/lilypond-X.Y/, with the repository root
 # on the include path, and fails on a non-zero exit or an "error:" or
 # "programming error" line, so an example that stops engraving on a later
-# engine fails a session. The suites never --write: the committed
+# engine fails a session. It then engraves the sample sheet
+# (tools/sample_sheet.py with tools/sample-sheet-music.ily) for each
+# examples/notations/ file, failing on the same lines. The suites never --write: the committed
 # examples/pdf/ and docs/images/examples/ are engraved once with LilyPond
 # 2.24.2, and no suite compares them, because a PDF carries its creation
 # date. Expensive because only they cover examples/, and whole at close
@@ -144,6 +146,8 @@ testing:
       covers:
         - examples/
         - tools/build_examples.py
+        - tools/sample_sheet.py
+        - tools/sample-sheet-music.ily
     - name: engine-examples-2.26
       command: python tools/build_examples.py --lilypond-version 2.26
       expensive: true
@@ -152,6 +156,8 @@ testing:
       covers:
         - examples/
         - tools/build_examples.py
+        - tools/sample_sheet.py
+        - tools/sample-sheet-music.ily
     - name: engine-tooling
       command: python -m unittest discover -s tools -p "test_*.py"
       runs_whole: true

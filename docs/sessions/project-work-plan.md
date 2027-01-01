@@ -70,6 +70,10 @@ The numbered sessions are declared from `session-plan.md`; each one's task is wh
 | 56 | Heads that just touch, in one column | no | 2026-12-24 |
 | 57 | What session 56 left, before the release | no | 2026-12-24 |
 | 58 | Release 1.14.0 (release: 1.14.0) | yes | 2026-12-24 |
+| 59 | A sample sheet for any notation | no | 2027-01-01 |
+| 60 | The guide for a person, the guide for an AI, one spec | — | not declared |
+| 61 | Contributing, CI, and version 1.15.0 | — | not declared |
+| 62 | Release 1.15.0 (release: 1.15.0) | — | not declared |
 
 ### Session 1 — Author or import the solution plan
 
@@ -459,3 +463,9 @@ Finish what session 56 left before release 1.14.0, without touching the engine. 
 **Releasable: yes.**
 
 Release 1.14.0: the framework packs and publishes what is on the trunk.
+
+### Session 59 — A sample sheet for any notation
+
+**Releasable: no.**
+
+Add tools/sample_sheet.py, one command that engraves a sample sheet for any notation's LilyPond file: a built-in page (tools/sample-sheet-music.ily: the chromatic scale over the notation's range with up and down stems, each duration from breve to sixteenth with a rest, the intervals as chords and the close ones in two voices, key signatures in the style the notation sets, eight bars of a tune), a designer's own music with --music, or a MusicXML file with --musicxml, converted as tools/run_musicxml.py converts. It writes PNG, SVG or PDF to an ignored folder, prints the files written, and exits 1 with LilyPond's own lines on an error. The example suites engrave the sheet for each example notation on LilyPond 2.24 and 2.26, and the README's Quick Start shows the command and its Kite 4-369 picture. The engine itself does not change.

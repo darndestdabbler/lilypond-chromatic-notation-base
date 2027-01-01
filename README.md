@@ -196,12 +196,49 @@ For complete scores, see [`examples/`](examples/): eight scores, each a
 notation the Configurator exported and a piece of public domain music, and
 the command that engraves them ([`examples/README.md`](examples/README.md)).
 
+### See a notation on one page
+
+To look at a notation before you engrave a piece in it, give its LilyPond
+file to `tools/sample_sheet.py`:
+
+```bash
+python tools/sample_sheet.py examples/notations/kite-4-369.ly
+```
+
+[![The sample sheet of Kite 4-369: the chromatic scale up and down over two octaves, each duration from the breve to the sixteenth with its rest, the intervals from a minor second to an octave and the close ones in two voices, and eight bars of the Ode to Joy](docs/images/sample-sheet-kite-4-369.png)](docs/images/sample-sheet-kite-4-369.png)
+
+The sheet shows the chromatic scale over the staff's range, each duration
+with its rest, the intervals as chords, the close ones in two voices, the
+twelve major key signatures where the notation draws key signatures (Kite
+4-369 draws none), and a tune. The notation may be anywhere: the command
+puts this repository on LilyPond's include path itself.
+
+| Option | What it does |
+|---|---|
+| `--format png`, `svg` or `pdf` | The kind of file to write (default `png`) |
+| `--out <folder>` | Where to write the score and its engraving (default `out/sample-sheet/`, which git ignores) |
+| `--music <file.ily>` | Engraves your own music in place of the built-in sheet. The file holds music or a `\score`, without the notation's `\include` |
+| `--musicxml <file>` | Converts a MusicXML score and engraves that (see [Starting from MusicXML](#starting-from-musicxml)) |
+| `--lilypond-version 2.24` or `2.26` | Which LilyPond to run, as [the test tools choose it](#choosing-a-lilypond-version) (default: the `lilypond` on `PATH`) |
+
+It prints the files it wrote. When LilyPond reports an error it prints
+LilyPond's own lines and exits 1.
+
 
 ## Starting from MusicXML
 
 A score exported from MuseScore, Finale, Sibelius or Dorico as MusicXML
 needs no converter of its own. `musicxml2ly` ships with LilyPond, and
 [Frescobaldi](https://frescobaldi.org/) wraps it.
+
+In one command, which converts, adds the include and engraves:
+
+```bash
+python tools/sample_sheet.py kite-4-369-from-configurator.ly --musicxml my-score.musicxml --format pdf
+```
+
+The converted score is written beside the PDF, ready to edit. By hand, the
+same steps are:
 
 1. In Frescobaldi, choose **File → Import/Export → Import MusicXML…** and
    keep the dialog's default boxes: *page layout*, *beaming*, *rest
@@ -554,13 +591,16 @@ The bars are drawn first, then every head's ledger lines, then the marks in the 
 │   ├── run_musicxml.py               MusicXML smoke tier runner
 │   ├── run_corpus.py                 Corpus gate over a directory of real scores
 │   ├── build_examples.py             Engraves examples/*.ly (--write: the committed PDFs and pictures)
+│   ├── sample_sheet.py               Engraves a sample sheet, or a MusicXML score, in any notation
+│   ├── sample-sheet-music.ily        The built-in sample sheet
 │   └── test_*.py                     The tools' own tests
 │
 └── docs/
     ├── CNB-LY-EXPORT-SPEC-v1_2.md    Config file format specification
     ├── CNB-PROJECT-PLAN-20260224.md  Architecture plan and roadmap
     ├── INTEGRATION-TESTING.md        How the integration tests render, harvest and assert
-    ├── images/examples/              First system of each example score (README pictures)
+    ├── images/                       The README's sample sheet picture
+    │   └── examples/                 First system of each example score (README pictures)
     ├── planning/                     Project plan, brief, and audits
     ├── runs/                         Corpus gate tables (corpus-<date>.md)
     ├── session-sets/                 Records of earlier development sessions
@@ -592,8 +632,8 @@ The repository declares its test suites in `dabbler.yaml`:
 | `engine-unit-2.26` | `python tools/run_unit.py --lilypond-version 2.26` | The unit suite on LilyPond 2.26 |
 | `engine-musicxml` | `python tools/run_musicxml.py --lilypond-version 2.24` | Converts each `tests/musicxml/` file with LilyPond 2.24's musicxml2ly, adds the Kite include and engraves it (see [MusicXML smoke tier](#musicxml-smoke-tier)) |
 | `engine-musicxml-2.26` | `python tools/run_musicxml.py --lilypond-version 2.26` | The smoke tier on LilyPond 2.26 |
-| `engine-examples` | `python tools/build_examples.py --lilypond-version 2.24` | Engraves every `examples/*.ly` score through LilyPond 2.24 into the ignored `out/examples/lilypond-2.24/` (see [Example scores](#example-scores)) |
-| `engine-examples-2.26` | `python tools/build_examples.py --lilypond-version 2.26` | The example scores on LilyPond 2.26 |
+| `engine-examples` | `python tools/build_examples.py --lilypond-version 2.24` | Engraves every `examples/*.ly` score, and the sample sheet for each example notation, through LilyPond 2.24 into the ignored `out/examples/lilypond-2.24/` (see [Example scores](#example-scores)) |
+| `engine-examples-2.26` | `python tools/build_examples.py --lilypond-version 2.26` | The example scores and sample sheets on LilyPond 2.26 |
 | `engine-tooling` | `python -m unittest discover -s tools -p "test_*.py"` | The Python tooling's own tests (no LilyPond) |
 
 ### Choosing a LilyPond version
@@ -685,7 +725,9 @@ python tools/build_examples.py --lilypond-version 2.26
 ```
 
 Each of the eight [`examples/`](examples/) scores is engraved to PDF with
-the repository root on the include path. A score passes when LilyPond
+the repository root on the include path, then the
+[sample sheet](#see-a-notation-on-one-page) for each of the four notations
+in `examples/notations/`. A score passes when LilyPond
 exits 0 and its log has no `error:` or `programming error` line, so an
 example that stops engraving on a later engine fails the suite. The suites
 compare nothing with the committed PDFs, which carry their creation date:

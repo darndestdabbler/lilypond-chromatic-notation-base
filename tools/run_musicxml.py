@@ -75,7 +75,7 @@ def find_musicxml2ly(lilypond, platform=sys.platform):
     sys.exit(f"musicxml2ly not found: not in {bin_dir} and not on PATH")
 
 
-def _run(argv, seconds):
+def run(argv, seconds):
     """(exit code, combined output) of argv run from the project root; a
     missing program or the time limit is exit None."""
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
@@ -90,21 +90,21 @@ def _run(argv, seconds):
     return result.returncode, result.stdout + result.stderr
 
 
-def add_include(text):
-    """The converted score with the Kite include after its \\version line
+def add_include(text, include=KITE_INCLUDE):
+    """The converted score with the include line after its \\version line
     (at the top when it has none)."""
     lines = text.splitlines(keepends=True)
     for i, line in enumerate(lines):
         if line.lstrip().startswith("\\version"):
-            return "".join(lines[:i + 1] + [KITE_INCLUDE + "\n"] + lines[i + 1:])
-    return KITE_INCLUDE + "\n" + text
+            return "".join(lines[:i + 1] + [include + "\n"] + lines[i + 1:])
+    return include + "\n" + text
 
 
-def convert(converter, xml_path, ly_path):
-    """Convert xml_path to ly_path and add the include: (exit, log)."""
+def convert(converter, xml_path, ly_path, include=KITE_INCLUDE):
+    """Convert xml_path to ly_path and add the include line: (exit, log)."""
     if os.path.exists(ly_path):
         os.remove(ly_path)
-    code, log = _run(converter + CONVERT_FLAGS + ["-o", ly_path, xml_path],
+    code, log = run(converter + CONVERT_FLAGS + ["-o", ly_path, xml_path],
                      CONVERT_SECONDS)
     if code == 0:
         if not os.path.isfile(ly_path):
@@ -112,7 +112,7 @@ def convert(converter, xml_path, ly_path):
         with open(ly_path, encoding="utf-8") as f:
             text = f.read()
         with open(ly_path, "w", encoding="utf-8") as f:
-            f.write(add_include(text))
+            f.write(add_include(text, include))
     return code, log
 
 
@@ -129,7 +129,7 @@ def engrave(lilypond, ly_path):
     base = os.path.splitext(ly_path)[0]
     for page in svg_pages(base):
         os.remove(os.path.join(os.path.dirname(base), page))
-    return _run([lilypond, "-dbackend=svg", "-dno-point-and-click",
+    return run([lilypond, "-dbackend=svg", "-dno-point-and-click",
                  f"--output={base}", ly_path], ENGRAVE_SECONDS)
 
 

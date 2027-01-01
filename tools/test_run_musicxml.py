@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from run_musicxml import (KITE_INCLUDE, add_include, error_lines,
+from run_musicxml import (CONVERT_FLAGS, KITE_INCLUDE, add_include, convert, error_lines,
                           find_musicxml2ly, judge, load_expectations)
 
 
@@ -77,6 +77,33 @@ class AddIncludeTest(unittest.TestCase):
 
     def test_at_top_without_version(self):
         self.assertEqual(add_include("{ c4 }\n"), KITE_INCLUDE + "\n{ c4 }\n")
+
+    def test_another_include_line(self):
+        for text in ('\\version "2.24.2"\n{ c4 }\n', "{ c4 }\n"):
+            added = add_include(text, '\\include "mine.ly"')
+            self.assertIn('\\include "mine.ly"\n{ c4 }\n', added)
+            self.assertNotIn(KITE_INCLUDE, added)
+
+
+class ConvertTest(unittest.TestCase):
+
+    def test_options_and_the_include_line(self):
+        with tempfile.TemporaryDirectory() as folder:
+            ly_path = os.path.join(folder, "a.ly")
+
+            def fake_run(argv, seconds):
+                self.assertEqual(argv, ["musicxml2ly"] + CONVERT_FLAGS
+                                 + ["-o", ly_path, "a.xml"])
+                with open(ly_path, "w", encoding="utf-8") as f:
+                    f.write("{ c4 }\n")
+                return 0, ""
+
+            with mock.patch("run_musicxml.run", side_effect=fake_run):
+                code, _ = convert(["musicxml2ly"], "a.xml", ly_path,
+                                  '\\include "mine.ly"')
+            self.assertEqual(code, 0)
+            with open(ly_path, encoding="utf-8") as f:
+                self.assertEqual(f.read(), '\\include "mine.ly"\n{ c4 }\n')
 
 
 class ErrorLinesTest(unittest.TestCase):

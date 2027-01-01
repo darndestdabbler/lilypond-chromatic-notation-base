@@ -508,7 +508,8 @@ def baseline_dir(version, spec_dir):
 
 
 # The exit code of a LilyPond that Windows stopped for an access violation.
-# 2.24.2 rarely ends so, on any score, and the same score then renders.
+# 2.24.2 and 2.26.0 rarely end so, on any score, and the same score then
+# renders.
 ACCESS_VIOLATION = 3221225477
 
 

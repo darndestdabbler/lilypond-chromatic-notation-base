@@ -12,9 +12,10 @@ from unittest import mock
 
 import build_examples
 from build_examples import (IMAGE_DIR, PDF_DIR, PREVIEW_FLAGS, destinations,
-                            engrave, engrave_argv, example_scores, judge,
-                            output_dir)
+                            engrave, engrave_argv, example_notations,
+                            example_scores, judge, output_dir)
 from run_tests import PROJECT_ROOT
+from sample_sheet import SHEET_MUSIC
 
 
 class ExampleScoresTest(unittest.TestCase):
@@ -29,6 +30,12 @@ class ExampleScoresTest(unittest.TestCase):
             self.assertEqual(
                 [os.path.basename(p) for p in example_scores(folder)],
                 ["a.ly", "b.ly"])
+
+    def test_the_notations_are_those_in_their_folder(self):
+        self.assertEqual(
+            [os.path.basename(p) for p in example_notations()],
+            ["kite-4-369.ly", "oval-3-3579.ly", "oval-3-48.ly",
+             "oval-4-369.ly"])
 
 
 class EngraveArgvTest(unittest.TestCase):
@@ -118,6 +125,7 @@ class MainWriteTest(unittest.TestCase):
                     resolve_lilypond=mock.Mock(return_value="lilypond"),
                     output_dir=mock.Mock(return_value=out),
                     example_scores=mock.Mock(return_value=[score]),
+                    example_notations=mock.Mock(return_value=[]),
                     engrave=fake_engrave), \
                     mock.patch.object(sys, "argv", ["build_examples.py",
                                                     "--lilypond-version", "2.24",
@@ -129,6 +137,39 @@ class MainWriteTest(unittest.TestCase):
                 self.assertEqual(f.read(), b"%PDF-score")
             with open(os.path.join(image_dir, "piece-kite.png"), "rb") as f:
                 self.assertEqual(f.read(), b"\x89PNG-preview")
+
+
+class MainSampleSheetTest(unittest.TestCase):
+
+    def run_main(self, problems):
+        """main() with one clean score and one notation whose sheet has
+        problems: (exit code, output)."""
+        out = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.multiple(
+                    build_examples, configure_output=mock.DEFAULT,
+                    output_dir=mock.Mock(return_value=tmp),
+                    example_scores=mock.Mock(return_value=["piece.ly"]),
+                    example_notations=mock.Mock(return_value=["n/kite.ly"]),
+                    engrave=mock.Mock(return_value=(0, "")),
+                    make_sheet=mock.Mock(return_value=([], problems))), \
+                mock.patch.object(sys, "argv", ["build_examples.py"]), \
+                redirect_stdout(out):
+            code = build_examples.main()
+            build_examples.make_sheet.assert_called_once_with(
+                "lilypond", "n/kite.ly", SHEET_MUSIC, tmp, "pdf")
+        return code, out.getvalue()
+
+    def test_a_clean_sheet_passes(self):
+        code, out = self.run_main([])
+        self.assertEqual(code, 0)
+        self.assertIn("ok    sample sheet, kite\n", out)
+        self.assertIn("2 passed, 0 failed", out)
+
+    def test_an_error_line_fails_the_run(self):
+        code, out = self.run_main(["x.ly:3:1: error: bad"])
+        self.assertEqual(code, 1)
+        self.assertIn("FAIL  sample sheet, kite: x.ly:3:1: error: bad", out)
 
 
 if __name__ == "__main__":
