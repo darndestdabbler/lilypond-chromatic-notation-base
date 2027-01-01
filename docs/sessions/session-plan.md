@@ -2116,3 +2116,38 @@ The framework packs and publishes what is on the trunk.
 
 **After it:** the Configurator's `render --engrave` and the Trainer's
 session 143 may name this release.
+
+---
+
+## After 1.15.0: upkeep (session 63)
+
+From the operator's request of 2027-01-01, after session 61's first CI
+runs.
+
+### Session 63: The CI workflow's actions, at their current versions
+
+**Why.** Every CI run carries GitHub's warning that
+`actions/checkout@v4` and `actions/setup-python@v5` target Node.js 20,
+which is deprecated, and are forced to run on Node.js 24. The runs pass
+today; they stop passing when GitHub drops the workaround. No release:
+nothing a user of the engine receives changes.
+
+1. Register.
+2. **`.github/workflows/tests.yml`**: `actions/checkout` and
+   `actions/setup-python` move to their current major versions, `v7` of
+   each on 2027-01-01, both of which run on Node.js 24. Read each
+   action's release notes from the version used now to the new one, for a
+   change that touches what the workflow uses: a plain checkout, and
+   `python-version: "3.11"`. Nothing else in the workflow changes.
+
+**Non-goals.** No change to `cnb/`, to what CI runs, to the runner or to
+the Python version. No tool that updates actions by itself. No changelog
+entry and no new version.
+
+**Tests.** `tools/test_docs.py` already holds the workflow's command and
+its triggers to `dabbler.yaml`; no new test, since one that named the
+versions would only repeat the file. Suite `engine-tooling`, whole.
+
+**After it:** the workflow is proved by its own run on the push to
+`main`, which comes after the session closes: that run passes and carries
+no Node.js warning.
