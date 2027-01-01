@@ -73,7 +73,7 @@ The numbered sessions are declared from `session-plan.md`; each one's task is wh
 | 59 | A sample sheet for any notation | no | 2027-01-01 |
 | 60 | The guide for a person, the guide for an AI, one spec | no | 2027-01-01 |
 | 61 | Contributing, CI, and version 1.15.0 | no | 2027-01-01 |
-| 62 | Release 1.15.0 (release: 1.15.0) | — | not declared |
+| 62 | Release 1.15.0 (release: 1.15.0) | yes | 2027-01-01 |
 
 ### Session 1 — Author or import the solution plan
 
@@ -481,3 +481,9 @@ Give the engine one page for the person who uses it, one for its maintainer and 
 **Releasable: no.**
 
 Write the community files for the engine, modelled on the Music Glyph Toolkit's: CONTRIBUTING.md with the same opening, section list, sections and order, ending in a short map of cnb/; CODE_OF_CONDUCT.md (Contributor Covenant 2.1); SECURITY.md; GitHub issue forms, a pull request template and a workflow that runs the engine-tooling suite on every pull request and every push to main. Add to AGENTS.md, outside the managed fence, and to CLAUDE.md's tail, a paragraph for an AI that Dabbler did not start, and check that dabbler bootstrap leaves it. Hold the workflow's command and CONTRIBUTING.md's suite table to dabbler.yaml with tests in tools/test_docs.py. Write the 1.15.0 changelog entry and set the version to 1.15.0. Nothing in cnb/ changes, and nothing is released.
+
+### Session 62 — Release 1.15.0 (release: 1.15.0)
+
+**Releasable: yes.**
+
+Release 1.15.0: the framework packs and publishes what is on the trunk.

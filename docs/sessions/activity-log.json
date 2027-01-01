@@ -540,6 +540,13 @@
       "dateTime": "2027-01-01T07:52:20.204000-05:00",
       "task": "Write the community files for the engine, modelled on the Music Glyph Toolkit's: CONTRIBUTING.md with the same opening, section list, sections and order, ending in a short map of cnb/; CODE_OF_CONDUCT.md (Contributor Covenant 2.1); SECURITY.md; GitHub issue forms, a pull request template and a workflow that runs the engine-tooling suite on every pull request and every push to main. Add to AGENTS.md, outside the managed fence, and to CLAUDE.md's tail, a paragraph for an AI that Dabbler did not start, and check that dabbler bootstrap leaves it. Hold the workflow's command and CONTRIBUTING.md's suite table to dabbler.yaml with tests in tools/test_docs.py. Write the 1.15.0 changelog entry and set the version to 1.15.0. Nothing in cnb/ changes, and nothing is released.",
       "releasable": false
+    },
+    {
+      "kind": "task-declaration",
+      "sessionNumber": 62,
+      "dateTime": "2027-01-01T08:02:47.342000-05:00",
+      "task": "Release 1.15.0: the framework packs and publishes what is on the trunk.",
+      "releasable": true
     }
   ]
 }
