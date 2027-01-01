@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 064 transcript</title>
+<style>
+:root {
+  --page: #ffffff;
+  --ink: #1f1f1f;
+  --faint: #e4e4e4;
+  --panel: #f6f6f6;
+  --tone-milestone: #2a5db0;
+  --tone-good: #256029;
+  --tone-warn: #8a6100;
+  --tone-bad: #a31515;
+  --tone-muted: #6b6b6b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #1e1e1e;
+    --ink: #d4d4d4;
+    --faint: #3a3a3a;
+    --panel: #252526;
+  --tone-milestone: #3874db;
+  --tone-good: #54a33b;
+  --tone-warn: #b79427;
+  --tone-bad: #f14c4c;
+  --tone-muted: #8c8c8c;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px 16px 64px;
+  background: var(--page);
+  color: var(--ink);
+  font: 14px/1.6 ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+}
+main { max-width: 68rem; margin: 0 auto; }
+h1 { font-size: 1.4rem; margin: 0 0 .25rem; }
+h2 { font-size: 1.05rem; margin: 2.5rem 0 .75rem; border-bottom: 1px solid var(--faint); padding-bottom: .3rem; }
+.stamp { color: var(--tone-muted); font-size: .85rem; margin: 0 0 .25rem; }
+.mono, pre, code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+.lines { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13px; }
+.line { white-space: pre-wrap; word-break: break-word; padding-left: 10.5ch; text-indent: -10.5ch; }
+.at { color: var(--tone-muted); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid var(--faint); vertical-align: top; }
+th { color: var(--tone-muted); font-weight: 600; }
+details { margin: .5rem 0; }
+summary { cursor: pointer; }
+td details { margin: 0; }
+tr:has(details:not([open])) + tr.findings { display: none; }
+tr.findings > td { padding: 0 0 .5rem 1.5rem; }
+pre { background: var(--panel); padding: .75rem; overflow-x: auto; white-space: pre-wrap; word-break: break-word; font-size: 12.5px; }
+.stop, .cancelled { border-left: 3px solid var(--tone-bad); background: var(--panel); padding: .6rem .9rem; }
+.milestone { color: var(--tone-milestone); }
+.good { color: var(--tone-good); }
+.warn { color: var(--tone-warn); }
+.bad { color: var(--tone-bad); }
+.muted { color: var(--tone-muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Session 064 transcript</h1>
+<p class="stamp">Rendered 2027-01-01T18:58:38.526Z by dabbler-ai-router 4.3.0 at f9c1d4ee9704767fab0c169870b7c7363b4117f7.</p>
+<p class="stamp">Engine cli, last phase <span class="milestone">log</span>, started 2027-01-01T13:57:10.994-05:00.</p>
+<h2>Session Plan</h2>
+<h3>Session 64: The Trainer as it is, in the README</h3>
+<p><strong>Why.</strong> The README's table of companions says that the Trainer &quot;drills a student a bar or two at a time, above a piano keyboard or a mandolin fretboard&quot;. That was written before the Trainer's 1.0.0. At its 1.1.0 it teaches four instruments (mandolin, piano, soprano recorder and ukulele) and Touch, an instrument on the screen, through a training program, songs and a teacher's own programs. The sentence under the table calls <code>https://notationtrainer.darndestdabbler.org/guide/</code> the guide that joins the four tools; the page there that does so is <code>https://notationtrainer.darndestdabbler.org/guide/make-your-own.html</code>, *Make your own notation and lessons*. No release: nothing a user of the engine receives changes, and the next release carries the words.</p>
+<ol><li>Register.</li><li><strong>The Trainer's row.</strong> Read the Trainer's <code>README.md</code>, in its repository beside this one or on GitHub, for what it does now. The row says it in one sentence that names no count of instruments or notations, so it does not go out of date at the Trainer's next release. Proposed: &quot;An app for the phone and the web that reads the same configuration and teaches a student to play from the notation on their own instrument: each bar is heard and then played, with the fingering shown on a picture of the instrument.&quot;</li><li><strong>The guide's link.</strong> The sentence under the table links *Make your own notation and lessons* at its own address, as the page that takes a reader through the four tools; the guide's front page may stay linked beside it, as the Trainer's guide.</li><li><strong>The same words elsewhere.</strong> Look through <code>README.md</code>, <code>CONTRIBUTING.md</code>, <code>docs/using-with-ai.md</code>, <code>docs/maintaining.md</code> and <code>examples/README.md</code> for another description of the Trainer, and bring each into line with the row. *How the four tools fit together* says only that the Trainer reads the same configuration, which holds.</li></ol>
+<p><strong>Non-goals.</strong> No change to <code>cnb/</code>, to the tools or to any test's baseline. No change to what the README says of the engine, the Configurator or the Toolkit. No changelog entry and no new version. Nothing is written in the Trainer's repository.</p>
+<p><strong>Tests.</strong> <code>tools/test_docs.py</code> already holds the README's links and headings; no new test, since one that named the row's words would only repeat the file. Suite <code>engine-tooling</code>, whole.</p>
+<p><strong>After it:</strong> the operator opens the README on GitHub and follows the guide's link to the page with the four tools.</p>
+<h2>Work Plan</h2>
+<p>Bring the README's description of the Chromatic Notation Trainer up to date: its row in the table of companions says in one sentence what the Trainer does now, with no count of instruments or notations, and the sentence under the table links the Trainer guide's page 'Make your own notation and lessons' as the one that takes a reader through the four tools. README.md, CONTRIBUTING.md, docs/using-with-ai.md, docs/maintaining.md and examples/README.md are searched for any other description of the Trainer. Documentation only: no change to cnb/, the tools, the tests, the changelog or the version.</p>
+<p>Landed <a href="https://github.com/darndestdabbler/lilypond-chromatic-notation-base/commit/5b2948f3a2ca5890666d96cbcd34851d3c785c15"><code>5b2948f3a2ca5890666d96cbcd34851d3c785c15</code></a>.</p>
+<table>
+<tr><th>Step</th><th>Ask</th><th>Files</th><th>Reported</th></tr>
+<tr><td>Trainer row</td><td><p>In README.md's table of companions, replace the Trainer's sentence with the one the session plan proposes, checked against the Trainer's own README.</p></td><td><span class="mono">README.md</span></td><td>done</td></tr>
+<tr><td>Guide link</td><td><p>In the sentence under that table, link 'Make your own notation and lessons' at https://notationtrainer.darndestdabbler.org/guide/make-your-own.html as the page that takes a reader through the four tools, keeping the guide's front page linked beside it as the Trainer's guide.</p></td><td><span class="mono">README.md</span></td><td>done</td></tr>
+<tr><td>Same words elsewhere</td><td><p>Search README.md, CONTRIBUTING.md, docs/using-with-ai.md, docs/maintaining.md and examples/README.md for other descriptions of the Trainer, bring any into line with the row, and run tools/test_docs.py.</p></td><td></td><td>done</td></tr>
+</table>
+<h2>What the framework said</h2>
+<div class="lines"><div class="line"><span class="at">[18:57:11]</span> <span class="muted">run-started</span> session=064 mode=pull model=claude-opus-5-6 effort=engine default context_size=engine default</div>
+<div class="line"><span class="at">[18:57:11]</span> <span class="muted">instruction-issued</span> seq=1 kind=step step=plan</div>
+<div class="line"><span class="at">[18:57:23]</span> <span class="muted">run-resumed</span> session=064 phase=<span class="milestone">plan</span> mode=pull</div>
+<div class="line"><span class="at">[18:57:23]</span> <span class="muted">answer-taken</span> seq=1 steps=3</div>
+<div class="line"><span class="at">[18:57:23]</span> <span class="muted">plan-accepted</span> steps=[&quot;trainer-row&quot;,&quot;guide-link&quot;,&quot;same-words-elsewhere&quot;]</div>
+<div class="line"><span class="at">[18:57:23]</span> <span class="milestone">phase</span> phase=<span class="milestone">work</span></div>
+<div class="line"><span class="at">[18:57:23]</span> <span class="muted">instruction-issued</span> seq=2 kind=step step=trainer-row</div>
+<div class="line"><span class="at">[18:57:32]</span> <span class="muted">run-resumed</span> session=064 phase=<span class="milestone">work</span> mode=pull</div>
+<div class="line"><span class="at">[18:57:32]</span> <span class="muted">answer-taken</span> seq=2 step=trainer-row status=done notes=README.md: the Trainer's row now carries the plan's proposed sentence, checked against the Trainer's README at 1.1.0</div>
+<div class="line"><span class="at">[18:57:32]</span> <span class="muted">report-accepted</span> seq=2 step=trainer-row files=[&quot;README.md&quot;] notes=README.md: the Trainer's row now carries the plan's proposed sentence, checked against the Trainer's README at 1.1.0</div>
+<div class="line"><span class="at">[18:57:32]</span> <span class="muted">instruction-issued</span> seq=3 kind=step step=guide-link</div>
+<div class="line"><span class="at">[18:57:41]</span> <span class="muted">run-resumed</span> session=064 phase=<span class="milestone">work</span> mode=pull</div>
+<div class="line"><span class="at">[18:57:41]</span> <span class="muted">answer-taken</span> seq=3 step=guide-link status=done notes=README.md: the sentence under the table links Make your own notation and lessons, with the guide's front page beside it; both addresses answer</div>
+<div class="line"><span class="at">[18:57:41]</span> <span class="muted">report-accepted</span> seq=3 step=guide-link files=[&quot;README.md&quot;] notes=README.md: the sentence under the table links Make your own notation and lessons, with the guide's front page beside it; both addresses answer</div>
+<div class="line"><span class="at">[18:57:41]</span> <span class="muted">instruction-issued</span> seq=4 kind=step step=same-words-elsewhere</div>
+<div class="line"><span class="at">[18:57:52]</span> <span class="muted">run-resumed</span> session=064 phase=<span class="milestone">work</span> mode=pull</div>
+<div class="line"><span class="at">[18:57:52]</span> <span class="muted">answer-taken</span> seq=4 step=same-words-elsewhere status=done notes=No other description of the Trainer in the five files; README's 'How the four tools fit together' says only that it reads the same configuration, which holds. No file changed in this step; test_docs.py passes (13)</div>
+<div class="line"><span class="at">[18:57:52]</span> <span class="muted">report-accepted</span> seq=4 step=same-words-elsewhere files=[] notes=No other description of the Trainer in the five files; README's 'How the four tools fit together' says only that it reads the same configuration, which holds. No file changed in this step; test_docs.py passes (13)</div>
+<div class="line"><span class="at">[18:57:52]</span> <span class="milestone">phase</span> phase=<span class="milestone">preverify</span></div>
+<div class="line"><span class="at">[18:57:52]</span> <span class="milestone">phase</span> phase=<span class="milestone">verify</span></div>
+<div class="line"><span class="at">[18:57:53]</span> <span class="muted">job-started</span> name=verification pid=26004 log=.dabbler/runs/s64/driver/jobs/verification.log</div>
+<div class="line"><span class="at">[18:58:22]</span> <span class="muted">job-finished</span> name=verification exit=<span class="good">0</span> log=.dabbler/runs/s64/driver/jobs/verification.log</div>
+<div class="line"><span class="at">[18:58:22]</span> <span class="muted">verification-passed</span></div>
+<div class="line"><span class="at">[18:58:22]</span> <span class="milestone">phase</span> phase=<span class="milestone">run-of-record</span></div>
+<div class="line"><span class="at">[18:58:23]</span> <span class="muted">run-of-record</span> suite=engine-tooling stage=final-full why=engine-tooling declares whole_at_close command=python -m unittest discover -s tools -p &quot;test_*.py&quot;</div>
+<div class="line"><span class="at">[18:58:23]</span> <span class="muted">job-started</span> name=run of record: engine-tooling pid=16348 log=.dabbler/runs/s64/driver/jobs/run-of-record-engine-tooling.log usual=0:03</div>
+<div class="line"><span class="at">[18:58:28]</span> <span class="muted">job-finished</span> name=run of record: engine-tooling exit=<span class="good">0</span> log=.dabbler/runs/s64/driver/jobs/run-of-record-engine-tooling.log</div>
+<div class="line"><span class="at">[18:58:29]</span> <span class="muted">suite-not-run</span> suite=engine-integration reason=the session changed no file it covers</div>
+<div class="line"><span class="at">[18:58:29]</span> <span class="muted">suite-not-run</span> suite=engine-unit reason=the session changed no file it covers</div>
+<div class="line"><span class="at">[18:58:29]</span> <span class="muted">suite-not-run</span> suite=engine-integration-2.26 reason=the session changed no file it covers</div>
+<div class="line"><span class="at">[18:58:29]</span> <span class="muted">suite-not-run</span> suite=engine-unit-2.26 reason=the session changed no file it covers</div>
+<div class="line"><span class="at">[18:58:29]</span> <span class="muted">suite-not-run</span> suite=engine-musicxml reason=the session changed no file it covers</div>
+<div class="line"><span class="at">[18:58:29]</span> <span class="muted">suite-not-run</span> suite=engine-musicxml-2.26 reason=the session changed no file it covers</div>
+<div class="line"><span class="at">[18:58:29]</span> <span class="muted">suite-not-run</span> suite=engine-examples reason=the session changed no file it covers</div>
+<div class="line"><span class="at">[18:58:29]</span> <span class="muted">suite-not-run</span> suite=engine-examples-2.26 reason=the session changed no file it covers</div>
+<div class="line"><span class="at">[18:58:29]</span> <span class="milestone">phase</span> phase=<span class="milestone">land</span></div>
+<div class="line"><span class="at">[18:58:30]</span> <span class="muted">committing</span> subject=Session 64: The Trainer as it is, in the README</div>
+<div class="line"><span class="at">[18:58:30]</span> <span class="muted">pushing</span></div>
+<div class="line"><span class="at">[18:58:32]</span> <span class="muted">landed</span> commit=5b2948f3a2ca5890666d96cbcd34851d3c785c15</div>
+<div class="line"><span class="at">[18:58:32]</span> <span class="milestone">phase</span> phase=<span class="milestone">publish</span></div>
+<div class="line"><span class="at">[18:58:32]</span> <span class="muted">publish-skipped</span> reason=an ordinary session never publishes</div>
+<div class="line"><span class="at">[18:58:32]</span> <span class="milestone">phase</span> phase=<span class="milestone">close</span></div>
+<div class="line"><span class="at">[18:58:32]</span> <span class="muted">job-started</span> name=close pid=48852 log=.dabbler/runs/s64/driver/jobs/close.log</div>
+<div class="line"><span class="at">[18:58:38]</span> <span class="muted">job-finished</span> name=close exit=<span class="good">0</span> log=.dabbler/runs/s64/driver/jobs/close.log</div>
+<div class="line"><span class="at">[18:58:38]</span> <span class="milestone">phase</span> phase=<span class="milestone">log</span></div>
+<div class="line"><span class="at">[18:58:38]</span> <span class="muted">transcript-rendering</span> carry=outline</div></div>
+<h2>Verification</h2>
+<table>
+<tr><th>Round</th><th>Phase</th><th>Verdict</th><th>Reviewer</th><th>Provider</th><th>Transport</th><th>Findings</th></tr>
+<tr><td>1</td><td>full</td><td><span class="good">VERIFIED</span></td><td>mai-code-2</td><td>microsoft</td><td>copilot-cli</td><td>0</td></tr>
+</table>
+<h2>Test runs</h2>
+<table>
+<tr><th>Suite</th><th>Stage</th><th>Outcome</th><th>Duration</th><th>Passed</th><th>Failed</th><th>Skipped</th><th>Command</th></tr>
+<tr><td>engine-tooling</td><td>final-full</td><td><span class="good">passed</span></td><td>3s</td><td></td><td></td><td></td><td><span class="mono">python -m unittest discover -s tools -p &quot;test_*.py&quot;</span></td></tr>
+</table>
+<h2>Jobs</h2>
+<div><strong>close</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>run-of-record-engine-tooling</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+<div><strong>verification</strong> exit <span class="good">0</span> <span class="muted">(passed -- output not carried; dabbler transcript --full carries it)</span></div>
+</main>
+</body>
+</html>
