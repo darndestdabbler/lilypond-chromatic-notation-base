@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.15.0
+
+A tool and documents; the engine itself is unchanged, and every score
+engraves as it does in 1.14.0.
+
+- **A sample sheet of any notation, in one command:**
+  `python tools/sample_sheet.py <notation.ly>` engraves the chromatic
+  scale, the durations and rests, the intervals, the key signatures and a
+  tune on one page, as PNG, SVG or PDF. `--music` engraves your own music
+  in the notation instead, and `--musicxml` converts a MusicXML score and
+  engraves that.
+- **The README is the user's guide**: what the engine is, the quick start
+  and the reference. What is for the person who changes the engine moved
+  to [`docs/maintaining.md`](docs/maintaining.md).
+- **Using the engine with an AI**,
+  [`docs/using-with-ai.md`](docs/using-with-ai.md): what to give the AI,
+  the loop it works in, and three prompts, whose results are in
+  `examples/ai/`.
+- **One export spec.** `docs/CNB-LY-EXPORT-SPEC-v1_2.md` is now a pointer
+  to the one the Configurator's repository keeps. The README's reference
+  is the engine's own account of the settings it reads.
+- **For contributors:** [`CONTRIBUTING.md`](CONTRIBUTING.md), a
+  [Code of Conduct](CODE_OF_CONDUCT.md), [`SECURITY.md`](SECURITY.md),
+  forms for a fault and an idea, a pull request template, and a workflow
+  that runs the tooling tests on every pull request and every push to
+  `main`. `AGENTS.md` and `CLAUDE.md` tell an AI that opens a clone where
+  to start.
+
 ## 1.14.0
 
 - **New setting `cnb:collision-semitones`**, `#f` by default: how far apart

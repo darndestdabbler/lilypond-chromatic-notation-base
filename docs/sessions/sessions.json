@@ -1179,14 +1179,14 @@
         "contextSizeUsed": "engine default"
       },
       "verificationVerdict": "VERIFIED",
-      "startCommit": "c5d9035a0d2d124c0b3d4c70a6f157af59ef87bf",
-      "frameworkVersion": "4.3.0",
       "verification": {
         "rounds": 3,
         "verifierModel": "gpt-5.6-sol",
         "verifierProvider": "openai",
         "transport": "copilot-cli"
       },
+      "frameworkVersion": "4.3.0",
+      "startCommit": "c5d9035a0d2d124c0b3d4c70a6f157af59ef87bf",
       "outcome": {
         "finished": true,
         "passed": true,
@@ -1198,11 +1198,26 @@
     {
       "number": 61,
       "title": "Contributing, CI, and version 1.15.0",
-      "status": "not-started",
-      "startedAt": null,
+      "status": "in-progress",
+      "startedAt": "2027-01-01T07:51:28.831000-05:00",
       "completedAt": null,
-      "orchestrator": null,
-      "verificationVerdict": null
+      "orchestrator": {
+        "engine": "claude-code",
+        "provider": "anthropic",
+        "model": "claude-opus-5-6",
+        "identityProvenance": "direct",
+        "effortUsed": "engine default",
+        "contextSizeUsed": "engine default"
+      },
+      "verificationVerdict": "VERIFIED",
+      "startCommit": "c06a905d0007c4247c511b9cf85db8470106ceba",
+      "frameworkVersion": "4.3.0",
+      "verification": {
+        "rounds": 1,
+        "verifierModel": "mai-code-2",
+        "verifierProvider": "microsoft",
+        "transport": "copilot-cli"
+      }
     },
     {
       "number": 62,
@@ -1215,7 +1230,7 @@
     }
   ],
   "outsideCommits": {
-    "lookedAt": "9fd8e254a11013d353b22dbffe04f921a6de5b93",
+    "lookedAt": "c06a905d0007c4247c511b9cf85db8470106ceba",
     "commits": []
   }
 }

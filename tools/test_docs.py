@@ -1,6 +1,7 @@
 """Tests that the documents agree with the repository: the README's version,
-the links and pictures, and the settings the README's reference names (no
-LilyPond needed). Links to other sites are fetched, so the tests need a
+the links and pictures, the settings the README's reference names, and the
+test suites as CONTRIBUTING.md and the CI workflow give them (no LilyPond
+needed). Links to other sites are fetched, so the tests need a
 network: one that answers 404 or 410, or cannot be reached, fails."""
 
 import glob
@@ -16,7 +17,8 @@ from urllib.request import Request, urlopen
 
 from run_tests import PROJECT_ROOT
 
-PAGES = ["README.md", "docs/maintaining.md", "docs/using-with-ai.md",
+PAGES = ["README.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md",
+         "SECURITY.md", "docs/maintaining.md", "docs/using-with-ai.md",
          "docs/CNB-LY-EXPORT-SPEC-v1_2.md", "examples/README.md"]
 # The variables of cnb/ that are the engine's own working state, and not
 # settings. Any other variable defined there has to be in the README's
@@ -113,6 +115,12 @@ def other_sites(pages):
                    if link.startswith("http") and not OWN_PAGES.match(link)})
 
 
+def suites():
+    """The command of each suite dabbler.yaml names, by the suite's name."""
+    return dict(re.findall(r"^    - name: (\S+)\n      command: (.+)$",
+                           read("dabbler.yaml"), flags=re.M))
+
+
 def engine_files():
     """What is in each file of cnb/, by its name."""
     return {os.path.basename(path): read(path) for path in
@@ -179,6 +187,27 @@ class LinksTest(unittest.TestCase):
         self.assertEqual(
             anchors("# A `b`, c: d\n```\n# not this\n```\n## Two\n## Two\n"),
             {"a-b-c-d", "two", "two-1"})
+
+
+class ContributingTest(unittest.TestCase):
+
+    def test_the_table_has_every_suite_and_its_command(self):
+        rows = re.findall(r"^\| `(engine-\S+)` \|.*\| `(.+)` \|$",
+                          read("CONTRIBUTING.md"), flags=re.M)
+        self.assertEqual(rows, list(suites().items()))
+
+
+class WorkflowTest(unittest.TestCase):
+
+    def test_ci_runs_the_tooling_suite_with_its_own_command(self):
+        text = read(".github/workflows/tests.yml")
+        self.assertEqual(re.findall(r"^ +run: (.+)$", text, flags=re.M),
+                         [suites()["engine-tooling"]])
+
+    def test_ci_runs_on_pull_requests_and_pushes_to_main(self):
+        self.assertIn("\non:\n  pull_request:\n  push:\n"
+                      "    branches: [main]\n",
+                      read(".github/workflows/tests.yml"))
 
 
 class SettingsReferenceTest(unittest.TestCase):

@@ -1,0 +1,59 @@
+name: A fault
+description: The engine engraved something wrong, or LilyPond stopped when it should not have.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting it. A security fault is reported privately, as SECURITY.md says, not here.
+  - type: input
+    id: engine-version
+    attributes:
+      label: Engine version
+      description: The file version.json in the engine's folder says it.
+      placeholder: "1.15.0"
+    validations:
+      required: true
+  - type: input
+    id: lilypond-version
+    attributes:
+      label: LilyPond version
+      description: The first line `lilypond --version` prints. The engine is tested on 2.24 and 2.26.
+      placeholder: "2.24.2"
+    validations:
+      required: true
+  - type: input
+    id: operating-system
+    attributes:
+      label: Operating system
+      placeholder: Windows 11, macOS 15, Ubuntu 24.04
+    validations:
+      required: true
+  - type: textarea
+    id: notation
+    attributes:
+      label: The notation
+      description: The name of one in examples/notations/, or your own notation's .ly file, attached (zipped if GitHub refuses it) or pasted.
+    validations:
+      required: true
+  - type: textarea
+    id: score
+    attributes:
+      label: A small score that shows it
+      description: As few notes as still show the fault, from \version to the last brace.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: A picture of the engraving, or the lines LilyPond printed.
+    validations:
+      required: true

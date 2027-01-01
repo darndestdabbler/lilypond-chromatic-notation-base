@@ -72,7 +72,7 @@ The numbered sessions are declared from `session-plan.md`; each one's task is wh
 | 58 | Release 1.14.0 (release: 1.14.0) | yes | 2026-12-24 |
 | 59 | A sample sheet for any notation | no | 2027-01-01 |
 | 60 | The guide for a person, the guide for an AI, one spec | no | 2027-01-01 |
-| 61 | Contributing, CI, and version 1.15.0 | — | not declared |
+| 61 | Contributing, CI, and version 1.15.0 | no | 2027-01-01 |
 | 62 | Release 1.15.0 (release: 1.15.0) | — | not declared |
 
 ### Session 1 — Author or import the solution plan
@@ -475,3 +475,9 @@ Add tools/sample_sheet.py, one command that engraves a sample sheet for any nota
 **Releasable: no.**
 
 Give the engine one page for the person who uses it, one for its maintainer and one for an AI, and one export spec: the README is rewritten for the user with its status held to version.json; the suites, the corpus gate and the goldens move to docs/maintaining.md; the stale export spec becomes a pointer to the Configurator's one document; docs/using-with-ai.md gives an AI the files, the loop and three prompts run in the session with their output under examples/ai/; examples/README.md says what each score shows and where each notation's JSON is; and tools/test_docs.py holds the status, the links and the settings reference to the repository. Nothing in cnb/ changes and nothing is released.
+
+### Session 61 — Contributing, CI, and version 1.15.0
+
+**Releasable: no.**
+
+Write the community files for the engine, modelled on the Music Glyph Toolkit's: CONTRIBUTING.md with the same opening, section list, sections and order, ending in a short map of cnb/; CODE_OF_CONDUCT.md (Contributor Covenant 2.1); SECURITY.md; GitHub issue forms, a pull request template and a workflow that runs the engine-tooling suite on every pull request and every push to main. Add to AGENTS.md, outside the managed fence, and to CLAUDE.md's tail, a paragraph for an AI that Dabbler did not start, and check that dabbler bootstrap leaves it. Hold the workflow's command and CONTRIBUTING.md's suite table to dabbler.yaml with tests in tools/test_docs.py. Write the 1.15.0 changelog entry and set the version to 1.15.0. Nothing in cnb/ changes, and nothing is released.

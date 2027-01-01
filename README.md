@@ -33,7 +33,7 @@ Configurator, and not writing rendering code.
 joins the four. [How the four tools fit together](#how-the-four-tools-fit-together)
 says which files they pass.
 
-**Status: 1.14.0.** Stable, and tested on LilyPond 2.24 and 2.26, on
+**Status: 1.15.0.** Stable, and tested on LilyPond 2.24 and 2.26, on
 Windows. [CHANGELOG.md](CHANGELOG.md) says what each version changed.
 
 ## Contents
@@ -47,7 +47,7 @@ Windows. [CHANGELOG.md](CHANGELOG.md) says what each version changed.
 - The reference: [Configuration Model](#configuration-model), [Registration API](#registration-api), [Engine Settings](#engine-settings), [Accessible Colors](#accessible-colors), [Chords of close notes](#chords-of-close-notes), [Key signatures from a mark list](#key-signatures-from-a-mark-list)
 - [Known limitations](#known-limitations) and [known issues](#known-issues)
 - [How the four tools fit together](#how-the-four-tools-fit-together)
-- [Maintaining the engine](#maintaining-the-engine)
+- [Maintaining the engine](#maintaining-the-engine) and [contributing](#contributing)
 - [Acknowledgments](#acknowledgments) and [license](#license)
 
 
@@ -578,6 +578,15 @@ author has reviewed or endorsed this project.
 The layout of the repository, the test suites, the corpus gate and how the
 committed baselines and pictures are made are in
 [docs/maintaining.md](docs/maintaining.md).
+
+
+## Contributing
+
+Questions, faults, ideas and changes are welcome.
+[CONTRIBUTING.md](CONTRIBUTING.md) says where to ask, how to set up and run
+the tests, and how a pull request is taken. You may also clone the engine
+and make something else of it: it is in the public domain, and no
+permission is needed.
 
 
 ## Acknowledgments

@@ -61,10 +61,11 @@ schema_version: 1
 # The tooling suite is the Python tooling's own tests (stdlib unittest, no
 # LilyPond): tools/test_<name>.py tests tools/<name>.py, and
 # tools/test_docs.py holds the documents to the repository (the README's
-# version, every link, the settings reference); it fetches the links to
-# other sites, so it needs a network. It takes seconds, and is
-# declared expensive only because it alone covers those documents, so its
-# run must be a run of record.
+# version, every link, the settings reference, and the suites as
+# CONTRIBUTING.md and .github/workflows/tests.yml give them); it fetches the
+# links to other sites, so it needs a network. CI runs this suite alone.
+# It takes seconds, and is declared expensive only because it alone covers
+# those documents, so its run must be a run of record.
 testing:
   suites:
     - name: engine-integration
@@ -171,6 +172,11 @@ testing:
       covers:
         - tools/
         - README.md
+        - CONTRIBUTING.md
+        - CODE_OF_CONDUCT.md
+        - SECURITY.md
+        - .github/
+        - dabbler.yaml
         - version.json
         - docs/maintaining.md
         - docs/using-with-ai.md

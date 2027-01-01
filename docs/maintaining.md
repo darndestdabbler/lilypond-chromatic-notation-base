@@ -3,7 +3,8 @@
 This page is for the person who changes the engine: how the repository is
 laid out, which tests there are and how to run them, and how the committed
 baselines and pictures are made again. To use the engine, read the
-[README](../README.md).
+[README](../README.md). To send a change from outside, read
+[CONTRIBUTING.md](../CONTRIBUTING.md) first.
 
 ## Contents
 
@@ -22,10 +23,16 @@ baselines and pictures are made again. To use the engine, read the
 ├── joy-to-the-world.ly               Example score (tests/ holds the copy the tests render)
 ├── test-unit.ly                      Unit test suite
 ├── README.md                         The guide for the user
+├── CONTRIBUTING.md                   How to ask, set up, test and send a change
+├── CODE_OF_CONDUCT.md                The Contributor Covenant
+├── SECURITY.md                       What the engine touches, and how to report a security fault
+├── AGENTS.md, CLAUDE.md              Instructions for an AI that works in this repository
 ├── CHANGELOG.md                      Release notes
 ├── LICENSE
 ├── version.json                      Engine version
 ├── dabbler.yaml                      Test suites and packaging, as the repository declares them
+│
+├── .github/                          Issue forms, pull request template, and the CI workflow
 │
 ├── examples/                         Example scores (see examples/README.md)
 │   ├── *.ly                          Eight scores: one notation and one piece each
@@ -115,7 +122,7 @@ The repository declares its test suites in `dabbler.yaml`:
 | `engine-musicxml-2.26` | `python tools/run_musicxml.py --lilypond-version 2.26` | The smoke tier on LilyPond 2.26 |
 | `engine-examples` | `python tools/build_examples.py --lilypond-version 2.24` | Engraves every `examples/*.ly` score, and the sample sheet for each example notation, through LilyPond 2.24 into the ignored `out/examples/lilypond-2.24/` (see [Example scores](#example-scores)) |
 | `engine-examples-2.26` | `python tools/build_examples.py --lilypond-version 2.26` | The example scores and sample sheets on LilyPond 2.26 |
-| `engine-tooling` | `python -m unittest discover -s tools -p "test_*.py"` | The Python tooling's own tests, and that the documents agree with the repository: the README's version, every link, and the settings its reference names (no LilyPond; the links to other sites need a network) |
+| `engine-tooling` | `python -m unittest discover -s tools -p "test_*.py"` | The Python tooling's own tests, and that the documents agree with the repository: the README's version, every link, the settings its reference names, and the suites as `CONTRIBUTING.md` and CI give them (no LilyPond; the links to other sites need a network). CI runs it on every pull request and push to `main` |
 
 ### Choosing a LilyPond version
 

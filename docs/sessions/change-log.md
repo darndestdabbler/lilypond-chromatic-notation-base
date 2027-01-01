@@ -289,3 +289,10 @@
 
 - Judged by: gpt-5.6-sol (openai) over copilot-cli
 - Round 3 finding 0: OVERRULED — the cited guard covers valid configurable variables: defaults defined in `cnb/config.ly` and optional predefinitions detected via `defined?`; the proposed bare read is unbound invalid engine code, not an undocumented working setting.
+
+## Session 61 verification — VERIFIED after 1 round(s)
+
+- Verifier: mai-code-2 (microsoft) over copilot-cli
+- Orchestrator provider (excluded): anthropic
+- Verifier's read surface: agency: 17 read(s), 0 search(es), 0 listing(s); 1 read(s) of the transport's own handoff file, not counted
+- Raw round output: `.dabbler/runs/s61/`
