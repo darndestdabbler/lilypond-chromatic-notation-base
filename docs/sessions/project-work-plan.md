@@ -74,6 +74,7 @@ The numbered sessions are declared from `session-plan.md`; each one's task is wh
 | 60 | The guide for a person, the guide for an AI, one spec | no | 2027-01-01 |
 | 61 | Contributing, CI, and version 1.15.0 | no | 2027-01-01 |
 | 62 | Release 1.15.0 (release: 1.15.0) | yes | 2027-01-01 |
+| 63 | The CI workflow's actions, at their current versions | no | 2027-01-01 |
 
 ### Session 1 — Author or import the solution plan
 
@@ -487,3 +488,9 @@ Write the community files for the engine, modelled on the Music Glyph Toolkit's:
 **Releasable: yes.**
 
 Release 1.15.0: the framework packs and publishes what is on the trunk.
+
+### Session 63 — The CI workflow's actions, at their current versions
+
+**Releasable: no.**
+
+Move the CI workflow's two actions, actions/checkout and actions/setup-python in .github/workflows/tests.yml, from v4 and v5 to their current major version v7, which runs on Node.js 24, after reading each action's release notes for a change that touches a plain checkout or python-version: "3.11". Nothing else in the workflow changes, and no test, changelog entry or version is added.
